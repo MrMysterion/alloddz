@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.54</title>
+<title>All Oddz – Prototyp 0.55</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2548,6 +2548,11 @@ body.mob #hand { width: 100vw; box-sizing: border-box; margin-left: calc(50% - 5
 #tut .tsyn::before { content: ""; position: absolute; left: -11px; width: 14px; top: 50%; height: 5px; border-radius: 3px; background: #2d76a8; z-index: 2; }
 .tfoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .tfoot button:only-child { margin-right: auto; }
+
+#menuBox .rbox, #modeSel .rbox { padding-top: 46px !important; }
+.handsec { box-sizing: border-box; min-width: 0; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; justify-self: start; }
+#hand, body.mob #hand { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box; }
+#aiBtn { width: auto !important; font-size: 14px !important; padding: 0 14px !important; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -7489,7 +7494,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v54 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v55 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7637,7 +7642,7 @@ replay = function (frames, o) {
 	const g = state, steps = [];
 	let seen = frames[0]?.n || 0, ev = [];
 	frames.slice(1).forEach((f) => {
-		ev = ev.concat(f.ev.filter((e) => e.atk || e.card));
+		ev = ev.concat(f.ev.filter((e) => e.atk || e.card || e.fx));
 		const text = (g.full || []).slice(seen, f.n).map((t) => t.replace(/^R\d+ \S+: /, ""));
 		seen = f.n;
 		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
@@ -7838,8 +7843,52 @@ function play(frames, o) {
 		const shots = f.ev.filter((e) => e.atk);
 		shots.forEach((e) => { const to = document.querySelector(e.to)?.getBoundingClientRect(); e.atk.forEach((q) => lunge(snap(document.querySelector(q)), to)); });
 		o.querySelector("span").textContent = f.text.join(" ");
-		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => e.card && showPlay(...e.card)); t = setTimeout(step, 1500); }, shots.length ? 700 : 0);
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.card) showPlay(...e.card); if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, shots.length ? 700 : 0);
 	};
 	t = setTimeout(step, 900);
 }
+
+/* v55: Angriffspfeil und Treffertext im Replay */
+for (const name of ["fxAttack", "fxHero"]) {
+	const base = window[name];
+	window[name] = function (...args) {
+		const last = !AI && !replaying && state.frames?.[state.frames.length - 1];
+		if (last) last.ev.push({ fx: [name, JSON.parse(JSON.stringify(args))] });
+		return base.apply(this, args);
+	};
+}
+/* Computerzug läuft von selbst ab */
+let aiT2;
+const aiNext = () => { $("aiBox").hidden = true; aiStep(); };
+const showAi54 = showAi;
+showAi = function (t, x) {
+	showAi54(t, x);
+	clearTimeout(aiT2);
+	if (AI) { $("aiBtn").textContent = "Überspringen"; aiT2 = setTimeout(aiNext, 2600); }
+};
+document.addEventListener("click", (e) => {
+	if (!AI || !e.target.closest("#aiBtn")) return;
+	e.stopPropagation(); clearTimeout(aiT2);
+	const quiet = showAi; showAi = () => {};
+	for (let i = 0; i < 60 && state.turn === 1 && !state.gameOver; i++) { state.busy = false; aiStep(); }
+	showAi = quiet; $("aiBox").hidden = true; render();
+}, true);
+/* Bild im Infofenster; Handkarten bis zum Fensterrand */
+function bleedHand() {
+	const hand = $("hand"), sec = hand.parentElement;
+	Object.assign(sec.style, { marginLeft: "0px", width: "auto" });
+	const r = sec.getBoundingClientRect(); if (!r.width) return;
+	const k = zoomBox().k;
+	Object.assign(sec.style, { marginLeft: -r.left / k + "px", width: document.documentElement.clientWidth / k + "px" });
+	hand.style.paddingLeft = hand.style.paddingRight = Math.max(10, r.left / k) + "px";
+}
+const render54 = render;
+render = function () {
+	const out = render54.apply(this, arguments);
+	const big = $("ibig"), img = big && ART[big.textContent.trim()];
+	if (img) big.innerHTML = img;
+	bleedHand();
+	return out;
+};
+window.addEventListener("resize", () => setTimeout(bleedHand, 100));
 </script></body></html>
