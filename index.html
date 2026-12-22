@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.56</title>
+<title>All Oddz – Prototyp 0.57</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2556,6 +2556,19 @@ body.mob #hand { width: 100vw; box-sizing: border-box; margin-left: calc(50% - 5
 
 body.mob #menuBox .brand { margin-bottom: 22px !important; }
 .art { max-width: none; }
+
+.card .emo .art { width: 1.5em !important; height: 1.5em !important; margin: -0.22em 0 !important; }
+#handover.watch { align-items: start !important; padding: calc(env(safe-area-inset-top, 0px) + 54px) 0 0 !important; }
+body #aiBox { top: calc(env(safe-area-inset-top, 0px) + 54px) !important; bottom: auto !important; }
+#tut .board { gap: 9px; }
+#tut .tsyn::before { content: none; }
+.tline { position: absolute; left: -12px; width: 13px; top: calc(50% - 3px); height: 6px; background: #3659a8; z-index: 3; }
+.tbar { justify-content: flex-end !important; }
+.tbar > b { margin: 0 auto; }
+#tut .card { position: relative; flex-basis: 108px !important; padding-bottom: 36px !important; }
+#tut .card .tchips { position: absolute !important; left: 3px; right: 3px; bottom: 7px; top: auto !important; display: flex !important; justify-content: center; gap: 3px; margin: 0; }
+#tut .card .tchips span { position: static !important; padding: 2px 5px !important; font-size: 11px !important; margin: 0; }
+.tok { color: #1d8a4a; font-weight: 900; font-size: 1.3em; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -7497,7 +7510,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v56 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v57 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7698,15 +7711,15 @@ const TUT = [
 	]],
 	["2 · Kampf", [
 		T("Angriff: Tippe zuerst deine Kreatur an.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], tap: "m1" }),
-		T("Sie ist ausgewählt. Tippe auf „Angreifen“.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
+		T("Sie ist ausgewählt. Tippe auf „Angriff“.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
 		T("Jetzt das Ziel: Dein ATK 3 ist größer als sein DEF 2.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], sel: ["m1"], tap: "f1" }),
 		T("Besiegt! Bei Gleichstand verlieren beide dauerhaft 1 DEF, bei weniger passiert nichts.", { m: ["", "🌮 3 3"] }),
 		T("Zwei Kreaturen dürfen gemeinsam angreifen. Wähle die erste aus.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], tap: "m0" }),
 		T("Nun zusätzlich die zweite.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0"], tap: "m1" }),
-		T("Beide sind ausgewählt. Tippe auf „Angreifen“.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0", "m1"], tap: "atk" }),
+		T("Beide sind ausgewählt. Tippe auf „Angriff“.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0", "m1"], tap: "atk" }),
 		T("Zusammen ATK 5 gegen DEF 4. Tippe das Ziel an.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0", "m1"], tap: "f1" }),
 		T("Nächster Zug, das gegnerische Feld ist leer: Der Held ist angreifbar. Wähle zuerst eine Kreatur, die noch angreifen kann.", { m: ["🦆 2 2", "🌮 3 3"], tap: "m1" }),
-		T("Tippe auf „Angreifen“.", { m: ["🦆 2 2", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
+		T("Tippe auf „Angriff“.", { m: ["🦆 2 2", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
 		T("Jetzt den gegnerischen Helden antippen.", { m: ["🦆 2 2", "🌮 3 3"], sel: ["m1"], tap: "hero" }),
 		T("Jeder Angreifer kostet 1 LP, egal wie stark. Bei 0 LP kämpft der Held selbst als Kreatur mit. Wird er besiegt, hast du gewonnen.", { m: ["🦆 2 2", "🌮 3 3"], lp: 4 }),
 	]],
@@ -7738,7 +7751,7 @@ function tutStep() {
 	const mark = (key) => (x.tap === key ? " tap' data-next='1" : (x.sel || []).includes(key) ? " tsel" : "");
 	const slot = (v, key) => {
 		const [e, a, d] = (v || "").split(" "), [n, ty] = TN[e] || [];
-		return "<div class='slot " + (v ? "filled" : "emptyslot") + (x.plus && key === "m1" && x.syn ? " tsyn" : "") + mark(key) + "'>" + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>" + (x.ptext || "+1 ⚔ +1 🛡") + "</b>" : "") + "</div>";
+		return "<div class='slot " + (v ? "filled" : "emptyslot") + (x.plus && key === "m1" && x.syn ? " tsyn" : "") + mark(key) + "'>" + (x.syn && key === "m1" ? "<i class='tline'></i>" : "") + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>" + (x.ptext || "+1 ⚔ +1 🛡") + "</b>" : "") + "</div>";
 	};
 	const acc = (kind, key, full, empty) => "<button class='accessory " + kind + (full ? " occupied" : "") + mark(key) + "'>" + (full || "＋ " + empty) + "</button>";
 	const side = (own) => "<section class='player " + (own ? "blue" : "red") + "'><div class='playerhead'><h2><button class='herocard" + mark(own ? "me" : "hero") + "'><span class='hav'>🦸</span><span class='hl'><b>" + (own ? "Dein Held" + (x.star ? " <span class='hstar'>✦</span>" : "") : "Gegner") + "</b></span><span class='hr'><span class='hp'>" + "♥".repeat(own ? 5 : (x.lp ?? 5)) + "</span>" + (own && x.k !== undefined ? " 🍪 " + x.k : "") + "</span></button></h2></div><div class='board'>" +
@@ -7751,8 +7764,8 @@ function tutStep() {
 		const [e, a, d] = v.split(" "), k = TK[e], [n, ty] = k || TN[e];
 		return "<button class='card card-" + (k ? k[1] : "creature") + mark("h" + i) + "' style='--tc:" + (k ? k[3] : TC[ty]) + "'><span class='ctag'>" + (k ? k[2] : ty) + "</span><span class='cname'>" + n + "</span><span class='emo'>" + e + "</span>" + (k ? "<span class='short'>" + k[4] + "</span>" : "<span class='tchips'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span>") + "</button>";
 	}).join("") + "</div>" : "";
-	const act = { atk: ["attack", "⚔ Angreifen"], lvl: ["develop", "↗ 2"], skill: ["hero", "🦸 Heldenfähigkeit"] }[x.tap];
-	const bar = act ? "<div class='actions'><button data-act='" + act[0] + "' class='primary tap' data-next='1'>" + act[1] + "</button></div>" : x.tap && x.tap !== "end" ? "<b>👆 Tippe das leuchtende Feld</b>" : "";
+	const act = { atk: ["attack", "Angriff (1x)"], lvl: ["develop", "↗ 2"], skill: ["hero", "🦸 Heldenfähigkeit"] }[x.tap];
+	const bar = act ? "<div class='actions'><button data-act='" + act[0] + "' class='primary tap' data-next='1'>" + (act[0] === "attack" && x.sel.length > 1 ? "Angriff (2x)" : act[1]) + "</button></div>" : x.tap && x.tap !== "end" ? "<b>👆 Tippe das leuchtende Feld</b>" : "";
 	const next = x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : !x.tap ? "<button class='primary' data-next='1'>Weiter</button>" : "";
 	tut.innerHTML = "<div class='tbox'><h3>Tutorial (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'>" + bar + "</div>" + side(false) + side(true) + hand + "<div class='tfoot'><button data-x>Beenden</button>" + next + "</div></div>";
 	tut.scrollTop = 0;
@@ -7765,7 +7778,7 @@ showStart();
 tut.addEventListener("click", (e) => {
 	const b = e.target.closest("[data-next], button"); if (!b) return;
 	if (b.dataset.ch) { tc = +b.dataset.ch; ti = 0; tutStep(); }
-	else if (b.dataset.next) { if (++ti < TUT[tc][1].length) tutStep(); else if (tc < TUT.length - 1) { tc++; ti = 0; tutStep(); } else { tut.hidden = true; if (document.body.classList.contains("start")) showStart(); } }
+	else if (b.dataset.next) { if (++ti < TUT[tc][1].length) tutStep(); else tutFinish(); }
 	else if (b.hasAttribute("data-menu")) tutMenu();
 	else if (b.hasAttribute("data-x")) { tut.hidden = true; if (document.body.classList.contains("start")) showStart(); }
 });
@@ -7846,7 +7859,9 @@ function play(frames, o) {
 		const shots = f.ev.filter((e) => e.atk);
 		shots.forEach((e) => { const to = document.querySelector(e.to)?.getBoundingClientRect(); e.atk.forEach((q) => lunge(snap(document.querySelector(q)), to)); });
 		o.querySelector("span").textContent = f.text.join(" ");
-		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.card) showPlay(...e.card); if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, 0);
+		const trick = f.ev.some((e) => e.card && e.card[0] === "trick");
+		if (trick) f.ev.forEach((e) => e.fx && window[e.fx[0]](...e.fx[1].slice(0, -1), ""));
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.card) showPlay(...e.card); if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, trick ? 900 : 0);
 	};
 	t = setTimeout(step, 900);
 }
@@ -7914,4 +7929,46 @@ for (const file of ["appicon-180.png", "appicon-192.png", "appicon.png", "appico
 	im.onload = () => { const l = document.querySelector('link[rel="apple-touch-icon"]'); if (l && l.href.startsWith("data:")) l.href = file; };
 	im.src = file;
 }
+
+/* v57: Trick löst sichtbar erst nach dem Angriffspfeil aus */
+{
+	let queue = null;
+	const later = (name) => {
+		const base = window[name];
+		window[name] = function (...a) { if (queue) { queue.push([name, a]); return; } return base.apply(this, a); };
+	};
+	["render", "showPlay", "notify", "fxAttack"].forEach(later);
+	const attack = window.doAttack;
+	window.doAttack = function (tc, tr) {
+		const S = (state.selectedCreatures || []).map((q) => ({ ...q })), pi = state.turn;
+		if (!S.length || !state.players[1 - pi].board[tc]?.trick) return attack.apply(this, arguments);
+		queue = [];
+		let out, q;
+		try { out = attack.apply(this, arguments); } finally { q = queue; queue = null; }
+		const flush = () => q.forEach(([n, a]) => window[n](...a));
+		if (!q.some(([n, a]) => n === "showPlay" && a[0] === "trick")) { flush(); return out; }
+		const was = replaying; replaying = true; fxAttack(S, pi, tc, tr, ""); replaying = was;
+		const block = document.createElement("div"); block.style.cssText = "position:fixed;inset:0;z-index:300"; document.body.appendChild(block);
+		setTimeout(() => { block.remove(); flush(); }, 900);
+		return out;
+	};
+}
+/* Tutorial in zwei Teilen mit Haken */
+{
+	const all = TUT[0][1], cut = all.findIndex((x) => x.t.startsWith("Jede Spalte hat Front"));
+	TUT.splice(0, TUT.length, ["1 · Grundlagen", all.slice(0, cut)], ["2 · Strategie", all.slice(cut)]);
+	const swap = (v) => (v || "").replace(/🧽/g, "🌵").replace(/🌮/g, "🧽");
+	all.forEach((x) => {
+		for (const key of ["f", "fs", "m", "ms", "h"]) if (x[key]) x[key] = x[key].map(swap);
+		x.t = x.t.replace(/Taco/g, "Schwamm").replace("Kreaturen können aufsteigen", "Kreaturen können entwickelt werden").replace("um sie auf Level 2 zu bringen", "um sie auf Level 2 zu entwickeln");
+	});
+	TN["🌵"] = ["Kaktus", "Unterwelt"]; TN["🧽"] = ["Schwamm", "Wasser"];
+}
+let tutDone = [];
+try { tutDone = JSON.parse(localStorage.getItem("oddzTut")) || []; } catch (e) {}
+tutMenu = () => {
+	tut.hidden = false;
+	tut.innerHTML = "<div class='tbox'><h2>Tutorial</h2>" + TUT.map((c, i) => "<button data-ch='" + i + "'>" + c[0] + (tutDone[i] ? " <span class='tok'>✓</span>" : "") + "</button>").join("") + "<button data-x>Schließen</button></div>";
+};
+const tutFinish = () => { tutDone[tc] = 1; try { localStorage.setItem("oddzTut", JSON.stringify(tutDone)); } catch (e) {} tutMenu(); };
 </script></body></html>
