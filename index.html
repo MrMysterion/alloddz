@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.42</title>
+<title>All Oddz – Prototyp 0.53</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1000,7 +1000,7 @@ button:active {
 .actions button.primary,
 button.primary,
 body[data-t="1"] .actions button.primary {
-	background: linear-gradient(#f4be72, #ebaa55);
+	background: #EFC477;
 	color: #3a2a10;
 }
 body[data-t="1"] .actions button:not(.primary) {
@@ -2426,6 +2426,106 @@ button.dtile:active{transform:scale(.97)}
 /* ===== v42 ===== */
 .subt{font-size:20px!important;margin-bottom:18px!important}
 .card .cname{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+
+.card .cname { overflow-wrap: normal !important; word-break: normal !important; }
+.bubc { display: inline-block; min-width: 16px; height: 16px; border-radius: 50%; background: #ffd23f; color: #303b4a; font: 900 11px/16px sans-serif; text-align: center; vertical-align: middle; }
+#toss { background: #f5f1e8; }
+#menuBox .brand { margin-bottom: 20px; }
+body.mob #menuBox .rbox { width: min(330px, 100%); box-sizing: border-box; padding: 34px 24px 24px; }
+body.mob #menuBox .brand { font-size: 52px; line-height: 1.1; margin-bottom: 36px; }
+
+#disc:not([hidden]) { display: flex; flex-direction: column; align-items: center; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#disc .rbox { max-height: none; overflow: visible; margin: auto 0; flex: none; box-sizing: border-box; max-width: 100%; }
+#disc #discO, #disc .dgrid { max-height: none; overflow: visible; }
+.playcard { position: fixed; z-index: 80; left: 50%; top: 45%; width: 200px; box-sizing: border-box; transform: translate(-50%, -50%); background: #fff; color: #303b4a; border: 6px solid #3db5a6; border-radius: 16px; padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 12px 40px #0006; pointer-events: none; animation: playcard 1.7s both; }
+.playcard.trick { border-color: #bd6fa3; }
+.playcard small { font-weight: 800; color: #2d76a8; }
+.playcard.p1 small { color: #c0503f; }
+.playcard i { font-style: normal; font-size: 54px; }
+.floatfx { position: fixed; z-index: 75; transform: translate(-50%, -50%); font: 900 18px sans-serif; white-space: nowrap; padding: 3px 9px; border-radius: 20px; background: #fff; box-shadow: 0 3px 10px #0004; pointer-events: none; animation: floatfx 1.6s both; }
+.floatfx.up { color: #1d8a4a; }
+.floatfx.down { color: #c0392b; }
+.ghost { position: fixed !important; z-index: 70; margin: 0; pointer-events: none; box-sizing: border-box; }
+@keyframes playcard { 0% { opacity: 0; scale: 0.5; } 12%, 85% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.8; } }
+@keyframes floatfx { 0% { opacity: 0; translate: 0 10px; } 15%, 70% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -30px; } }
+
+header { flex-wrap: nowrap !important; }
+#menuBtn { flex: none; white-space: nowrap; margin-left: 0; }
+#endTurn { white-space: nowrap; }
+.infoline { display: flex; align-items: center; gap: 8px; }
+.infoline #message { flex: 1; min-width: 0; }
+.infoline #roundLbl { white-space: nowrap; }
+.creature .stats, .creature .stats > span, .card [style*="background"] > span { white-space: nowrap; }
+body.mob header { gap: 6px; }
+body.mob .creature .stats > span { font-size: 11px; padding-left: 3px; padding-right: 3px; }
+body.mob .card [style*="background"] > span { font-size: 11px; padding: 3px 5px; }
+body.mob #hand { margin-left: -8px; margin-right: -8px; padding-left: 8px; padding-right: 8px; scroll-padding-inline: 8px; }
+@media (max-width: 420px) { body.mob #menuBtn { font-size: 14px; padding-left: 6px; padding-right: 6px; } body.mob #endTurn { font-size: 13px; padding-left: 10px; padding-right: 10px; } }
+
+.art { width: 1.2em; height: 1.2em; object-fit: contain; vertical-align: -0.2em; }
+button.primary { background: #efc477 !important; }
+#pillDeck, #pillDisc { box-shadow: 0 3px 0 #303b4a24 !important; }
+.creature[style*="--tx:#303B4A"] .abilitymark { color: #b87400 !important; }
+#handover { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; text-align: center; background: #f5f1e8; color: #303b4a; }
+#handover button { font-size: 18px; padding: 12px 34px; }
+#handover.watch { background: transparent; align-items: end; padding-bottom: 30px; }
+
+body.replay #aiBox { z-index: 210 !important; }
+#modeSel, #pick, #toss { position: fixed !important; inset: 0 !important; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a17 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8 !important; }
+#pick { overflow-y: auto; }
+
+#tut { position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 14px 10px; background: #f5f1e8; color: #303b4a; }
+#tut[hidden] { display: none; }
+.tbox { width: min(360px, 100%); margin: auto 0; display: flex; flex-direction: column; gap: 7px; text-align: center; }
+.tbox h2, .tbox h3, .tbox p { margin: 0; }
+.tbox p { min-height: 4.5em; font-size: 14px; }
+.tbox hr { width: 100%; border: 0; border-top: 2px dashed #303b4a33; }
+.trow { display: flex; justify-content: center; gap: 7px; }
+.tbox .tc { width: 82px; height: 58px; padding: 2px; display: grid; place-content: center; background: #fff8; border: 2px dashed #303b4a33; border-radius: 10px; color: #303b4a; }
+.tbox .tc.full { background: #fff; border-style: solid; }
+.tc i { font-style: normal; font-size: 24px; }
+.tc small { white-space: nowrap; font-size: 11px; }
+.tbox .tap { outline: 4px solid #ffc83d; animation: tap 1s infinite alternate; }
+@keyframes tap { to { outline-offset: 3px; } }
+
+body.start #menuBox { z-index: 65; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a17 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8; }
+#rules { z-index: 70; }
+#tut .tbox { width: min(390px, 100%); }
+#tut .player { padding: 8px; }
+#tut .playerhead { margin: -8px -8px 6px; padding: 4px 8px; }
+#tut .playerhead h2 { margin: 0; }
+#tut .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+#tut .col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#tut .slot { height: 58px; min-height: 0; overflow: hidden; }
+#tut .creature { font-size: 11px; height: 100%; box-sizing: border-box; }
+#tut .accessory { font-size: 10px; min-height: 0; padding: 1px; }
+#tut .hand { display: flex; justify-content: center; gap: 6px; }
+#tut .card { flex: 0 0 96px; min-height: 0; height: auto; }
+.tbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 36px; }
+
+#message { flex: 1; min-width: 0; }
+header { justify-content: flex-start !important; }
+#menuBtn { margin-right: 0 !important; }
+#roundLbl { flex: none; white-space: nowrap; min-width: 4.8em; text-align: left; }
+header .actions { margin-left: auto !important; flex: none; }
+@media (max-width: 440px) {
+	body.mob header { gap: 4px; padding-left: 6px; padding-right: 8px; }
+	body.mob #menuBtn { font-size: 14px; padding-left: 4px; padding-right: 2px; }
+	body.mob #roundLbl { font-size: 11px; }
+	body.mob header .actions { gap: 4px; }
+	body.mob header .pill { padding: 3px 5px; font-size: 11px; }
+	body.mob #endTurn { font-size: 12px; padding-left: 8px; padding-right: 8px; }
+}
+
+#tut .slot { height: auto; min-height: 66px; overflow: visible; }
+#tut .creature { height: auto; min-height: 66px; padding: 4px 2px; gap: 2px; line-height: 1.2; display: flex; flex-direction: column; justify-content: center; }
+#tut .creature > span { position: static; margin: 0; }
+#tut .creature .name, #tut .creature .type { font-size: 11px; }
+#tut .creature .type { font-size: 9px; }
+#tut .tsel { outline: 4px solid #2d76a8; outline-offset: 1px; border-radius: 10px; }
+
+#tut .slot { position: relative; }
+.tplus { position: absolute; top: -9px; left: 50%; translate: -50% 0; white-space: nowrap; font-size: 11px; color: #1d8a4a; background: #fff; border-radius: 12px; padding: 1px 6px; box-shadow: 0 2px 0 #303b4a33; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -2434,11 +2534,11 @@ button.dtile:active{transform:scale(.97)}
 <h3>Zugablauf</h3><ul><li>+1 Keks (bis 5), 1 Karte ziehen (bei leerer Hand 3). Der zweite Spieler zieht in seinem ersten Zug keine Karte. Maximal 7 Handkarten. Ist der Stapel leer, wird die Ablage neu gemischt. Ereigniskarten wirken sofort beim Ziehen.</li><li>Zauber und Tricks kosten keine Kekse. Wer beginnt, wird ausgelost. Weitere Kekse (max. 5): Geldsegen (+2), Münzmaulwurf und Sparschwein-Weste (+1 pro Zug), Goldregen (+2).</li></ul>
 <h3>Feld</h3><ul><li>3 Spalten mit Front- und Supportreihe, je 1 Rüstung und 1 Trick. Supportkreaturen greifen erst an bzw. sind erst angreifbar, wenn kein Vordermann steht.</li><li>Beschwörung kostet so viele Kekse wie das Einstiegslevel. Entwickeln: 1 Keks pro Level. Pro Zug dürfen höchstens 2 Kreaturen gelegt werden. Neue Kreaturen dürfen sofort angreifen (außer der Gegner hatte bei der Beschwörung keine Kreaturen). Vorder- und Hintermann einer Spalte dürfen 1× pro Zug die Plätze tauschen.</li></ul>
 <h3>Angriff</h3><ul><li>Bis zu 2 Kreaturen kombinieren ihre ATK. ATK &gt; DEF: Ziel besiegt. Gleichstand: beide verlieren dauerhaft 1 DEF. Weniger: nichts passiert.</li><li>Der Held ist nur angreifbar, wenn das gegnerische Feld leer ist – Flieger (Bruchpilot) dürfen ihn immer angreifen, das Geflügelte Schwein trifft geschützte Supportkreaturen. Die Doppelte Ente greift 2× pro Zug an.</li></ul>
-<h3>Helden</h3><ul><li>Zu Beginn wählt jeder Spieler 1 von 3 zufälligen Helden mit eigener LP-Zahl und Fähigkeit. Ein ✦ hinter dem Heldennamen zeigt, dass die Fähigkeit noch bereit ist.</li></ul><h3>Typen</h3><ul><li>In jeder Partie sind nur 3 zufällige Typen (plus Freigeiste und neutrale Karten) im Stapel. Passende Typ-Zauber gibt es nur für diese Typen.</li><li>Manche Zauber und Ereignisse wirken nur auf bestimmte Typen (z. B. Disco-Kugel auf Licht, Wolkenbruch auf Wasser und Himmel).</li><li>Passive Fähigkeiten nutzen die Spalte: Beschützer (Supportreihe stärkt den Vordermann), Team (Licht) und Eigenbrötler (allein in der Spalte).</li><li>Gleicher Typ direkt nebeneinander in einer Reihe: Beide Kreaturen erhalten solange +1 ATK und +1 DEF.</li></ul><h3>Tricks</h3><ul><li>Verdeckt gelegt, lösen aus, wenn die Spalte angegriffen wird (Blockieren, Umleiten, Angreifer schwächen). Das Auslösen wird groß angezeigt.</li><li>Manche Tricks reagieren auf den Trick des Gegners und machen ihn wirkungslos.</li></ul>
+<h3>Helden</h3><ul><li>Zu Beginn wählt jeder Spieler 1 von 3 zufälligen Helden mit eigener LP-Zahl und Fähigkeit. Ein ✦ hinter dem Heldennamen zeigt, dass die Fähigkeit noch bereit ist.</li></ul><h3>Typen</h3><ul><li>In jeder Partie sind nur 3 zufällige Typen (plus Freigeiste und neutrale Karten) im Stapel. Passende Typ-Zauber gibt es nur für diese Typen.</li><li>Manche Zauber und Ereignisse wirken nur auf bestimmte Typen (z. B. Disco-Kugel auf Licht, Wolkenbruch auf Wasser und Himmel).</li><li>Passive Fähigkeiten nutzen die Spalte: Beschützer (Supportreihe stärkt den Vordermann), Team (Licht) und Eigenbrötler (allein in der Spalte).</li><li>Gleicher Typ direkt nebeneinander in einer Reihe: Beide Kreaturen erhalten solange ATK +1 und DEF +1.</li></ul><h3>Tricks</h3><ul><li>Verdeckt gelegt, lösen aus, wenn die Spalte angegriffen wird (Blockieren, Umleiten, Angreifer schwächen). Das Auslösen wird groß angezeigt.</li><li>Manche Tricks reagieren auf den Trick des Gegners und machen ihn wirkungslos.</li></ul>
 <button id="rulesClose" class="primary" style="margin-top:12px">Schließen</button></div></div>
 <div id="modeSel" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><h2 class="subt">Spielmodus wählen</h2><button class="primary" data-m="" style="display:block;width:100%;margin:6px 0">2 Spieler (am selben Bildschirm)</button><button class="primary" data-m="normal" style="display:block;width:100%;margin:6px 0">Gegen Computer – mittel</button><button class="primary" data-m="hard" style="display:block;width:100%;margin:6px 0">Gegen Computer – schwer</button></div></div>
 <div id="aiBox" hidden><div id="aiT"></div><button id="aiBtn" class="primary" title="Weiter">▶</button></div>
-<div id="menuBox" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><button id="mNew" class="primary" style="display:block;width:100%;margin:6px 0">Neues Spiel</button><button id="mRules" style="display:block;width:100%;margin:6px 0">Regeln</button></div></div>
+<div id="menuBox" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><button id="mNew" class="primary" style="display:block;width:100%;margin:6px 0">Neues Spiel</button><button id="mTut" style="display:block;width:100%;margin:6px 0">Tutorial</button><button id="mRules" style="display:block;width:100%;margin:6px 0">Regeln</button></div></div>
 <div id="logBox" hidden><div class="rbox"><h2 style="margin:0 0 8px">Spielprotokoll</h2><div class="log" id="logList"></div><button id="logClose" class="primary" style="margin-top:10px">Schließen</button></div></div>
 <div id="ask" hidden><div class="rbox"><h2 id="askT" style="margin:0 0 12px"></h2><button id="askYes" class="primary">Ja, opfern</button> <button id="askNo">Abbrechen</button></div></div>
 <div id="disc" hidden><div class="rbox"><h2 id="discT" style="margin:0 0 8px"></h2><div id="discO"></div><button id="discClose" class="primary" style="margin-top:10px">Schließen</button></div></div>
@@ -2462,11 +2562,11 @@ const defs = [
 {id:"uhu",name:"Schlafmangel-Uhu",type:"Schatten",levels:[{a:2,d:2},{a:3,d:3},{a:5,d:3}],desc:"Ist nachts wach. Tagsüber auch."},
 {id:"stinktier",name:"Staubwolken-Stinktier",type:"Schatten",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:5}],desc:"Riecht nach Ärger."},
 {id:"bueroklammer",name:"Verirrte Büroklammer",type:"Freigeist",levels:[{a:1,d:1},{a:2,d:3},{a:4,d:3}],desc:"Hält nichts zusammen. Außer sich."},
-{id:"teekessel",name:"Teekessel-Tyrann",type:"Freigeist",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:5}],desc:"Pfeift auf alle Regeln."},
+{id:"teekessel",name:"Tobender Kessel",type:"Freigeist",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:5}],desc:"Pfeift auf alle Regeln."},
 {id:"kuehlschrank",name:"Kühlschrank mit Geheimnis",type:"Freigeist",levels:[{a:0,d:4},{a:1,d:5},{a:2,d:7}],desc:"Licht an, Tür zu, keiner weiß mehr."},
-{id:"schnecke",name:"Endlosschleifen-Schnecke",type:"Dimension",levels:[{a:1,d:2},{a:2,d:4},{a:2,d:6}],desc:"Kommt immer wieder vorbei."},
+{id:"schnecke",name:"Endlosschleifen-Schnecke",type:"Dimension",levels:[{a:1,d:2},{a:2,d:4},{a:2,d:6}],desc:"Kommt immer wieder vorbei.", ability:"loop"},
 {id:"kuerbis",name:"Keller-Kürbis",type:"Unterwelt",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:6}],desc:"Zu groß für die Treppe."},
-{id:"lama",name:"Leuchtreklame-Lama",type:"Licht",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Blinkt auch nachts."},
+{id:"lama",name:"Reklame-Lama",type:"Licht",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Blinkt auch nachts."},
 {id:"krabbe",name:"Kronleuchter-Krabbe",type:"Licht",levels:[{a:1,d:3},{a:3,d:3},{a:4,d:5}],desc:"Hängt gern herum."},
 	{
 		id: "spendendose",
@@ -2482,7 +2582,7 @@ const defs = [
 	},
 	{
 		id: "moebel",
-		name: "Wanderndes Möbelstück",
+		name: "Wanderndes Sofa",
 		type: "Freigeist",
 		levels: [
 			{ a: 1, d: 3 },
@@ -2716,7 +2816,7 @@ const defs = [
 			{ a: 5, d: 2 },
 			{ a: 6, d: 3 },
 		],
-		desc: "Einmal pro Zug: Eine gegnerische Kreatur erhält bis zum Ende ihres Zuges -1 ATK.",
+		desc: "Einmal pro Zug: Eine gegnerische Kreatur erhält bis zum Ende ihres Zuges ATK -1.",
 		ability: "weaken",
 	},
 	{
@@ -2852,7 +2952,7 @@ const defs = [
 ];
 const specials = [
 {id:"schatzkarte",name:"Schatzkarte",kind:"spell",desc:"Ziehe 2 Karten."},
-{id:"rueckenwind",name:"Rückenwind",kind:"spell",desc:"Alle deine Himmel-Kreaturen erhalten in diesem Zug +2 ATK."},
+{id:"rueckenwind",name:"Rückenwind",kind:"spell",desc:"Alle deine Himmel-Kreaturen erhalten in diesem Zug ATK +2."},
 {id:"springflut",name:"Springflut",kind:"spell",desc:"Alle gegnerischen Kreaturen in der Frontreihe verlieren dauerhaft 1 DEF."},
 {id:"schnaeppchen",name:"Dimensions-Schnäppchen",kind:"spell",desc:"Nimm eine zufällige Kreatur aus dem Stapel auf die Hand."},
 {id:"blitzlicht",name:"Blitzlicht",kind:"spell",desc:"Alle gegnerischen Kreaturen verlieren vorübergehend 2 DEF."},
@@ -2863,8 +2963,8 @@ const specials = [
 {id:"steuer",name:"Steuererstattung",kind:"event",desc:"Ereignis: Der Spieler am Zug erhält 1 Keks und zieht 1 Karte.",n:1},
 {id:"nebelbank",name:"Dicke Nebelbank",kind:"event",desc:"Ereignis: Alle Kreaturen verlieren in dieser Runde 1 ATK.",n:1},
 {id:"rutschpartie",name:"Rutschpartie",kind:"event",desc:"Ereignis: In jeder Spalte tauschen Vorder- und Hintermann.",n:1},
-{id:"nudelholz",name:"Nudelholz",kind:"equip",desc:"Rüstung: Die Kreatur dieser Spalte erhält +3 ATK und −1 DEF."},
-{id:"schrubber",name:"Schrubber-Stab",kind:"equip",desc:"Rüstung: Die Kreatur dieser Spalte erhält +2 ATK."},
+{id:"nudelholz",name:"Nudelholz",kind:"equip",desc:"Rüstung: Die Kreatur dieser Spalte erhält ATK +3 und DEF −1."},
+{id:"schrubber",name:"Schrubber-Stab",kind:"equip",desc:"Rüstung: Die Kreatur dieser Spalte erhält ATK +2."},
 	{
 		id: "gruen",
 		name: "Dasselbe in Grün",
@@ -2896,25 +2996,25 @@ const specials = [
 		id: "gummistiefel",
 		name: "Gummistiefel",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält +2 ATK und −1 DEF.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält ATK +2 und DEF −1.",
 	},
 	{
 		id: "luftpolster",
 		name: "Luftpolsterfolie",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält +3 DEF und −1 ATK.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält DEF +3 und ATK −1.",
 	},
 	{
 		id: "klopfer",
 		name: "Teppichklopfer",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält +3 ATK und −2 DEF.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält ATK +3 und DEF −2.",
 	},
 	{
 		id: "wollsocke",
 		name: "Wollsocken-Panzer",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält +1 ATK. Kratzt ein bisschen.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält ATK +1. Kratzt ein bisschen.",
 	},
 	{
 		id: "apokalypse",
@@ -2945,20 +3045,20 @@ const specials = [
 		id: "nebel",
 		name: "Nebel im Kopf",
 		kind: "spell",
-		desc: "Eine gegnerische Kreatur erhält -1 ATK bis zum Ende ihres nächsten Zuges.",
+		desc: "Eine gegnerische Kreatur erhält ATK -1 bis zum Ende ihres nächsten Zuges.",
 	},
 	{
 		id: "schmierseife",
 		name: "Schmierseife",
 		kind: "spell",
-		desc: "Eine gegnerische Kreatur erhält bis zum Ende ihres nächsten Zuges -1 DEF.",
+		desc: "Eine gegnerische Kreatur erhält bis zum Ende ihres nächsten Zuges DEF -1.",
 	},
-	{ id: "schild", name: "Felsenschild", kind: "equip", desc: "Rüstung: Die Kreatur dieser Spalte erhält +2 DEF." },
+	{ id: "schild", name: "Felsenschild", kind: "equip", desc: "Rüstung: Die Kreatur dieser Spalte erhält DEF +2." },
 	{
 		id: "topfdeckel",
 		name: "Topfdeckel-Panzer",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält +1 DEF und +1 ATK.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält DEF +1 und ATK +1.",
 	},
 	{
 		id: "trick",
@@ -3049,7 +3149,7 @@ const HEROES = [
 		id: "tom",
 		name: "Taschenlampen-Tom",
 		hp: 5,
-		desc: "Einmal pro Spiel: Alle deine Kreaturen erhalten in diesem Zug +1 ATK.",
+		desc: "Einmal pro Spiel: Alle deine Kreaturen erhalten in diesem Zug ATK +1.",
 	},
 ];
 const HS = {
@@ -3205,7 +3305,7 @@ specials.push(
 		id: "sparschwein",
 		name: "Sparschwein-Weste",
 		kind: "equip",
-		desc: "Rüstung: +1 DEF. Zu Beginn deines Zuges +1 Keks.",
+		desc: "Rüstung: DEF +1. Zu Beginn deines Zuges +1 Keks.",
 		n: 2,
 	},
 	{
@@ -3273,13 +3373,13 @@ specials.push(
 		id: "disko",
 		name: "Disco-Kugel",
 		kind: "spell",
-		desc: "Alle deine Licht-Kreaturen erhalten in diesem Zug +1 ATK. Blenden alle, auch dich.",
+		desc: "Alle deine Licht-Kreaturen erhalten in diesem Zug ATK +1. Blenden alle, auch dich.",
 	},
 	{
 		id: "wolke",
 		name: "Wolkenbruch",
 		kind: "event",
-		desc: "Ereignis: Alle Wasser-Kreaturen erhalten dauerhaft +1 DEF, alle Himmel-Kreaturen verlieren dauerhaft 1 ATK.",
+		desc: "Ereignis: Alle Wasser-Kreaturen erhalten dauerhaft DEF +1, alle Himmel-Kreaturen verlieren dauerhaft 1 ATK.",
 	},
 );
 specials.push(
@@ -3344,7 +3444,7 @@ defs.push(
 	},
 	{
 		id: "kellergeist",
-		name: "Kellergeist ohne Keller",
+		name: "Kellerloser Geist",
 		type: "Schatten",
 		levels: [
 			{ a: 2, d: 1 },
@@ -3469,7 +3569,7 @@ specials.push(
 		id: "zucker",
 		name: "Zuckerschock",
 		kind: "spell",
-		desc: "Alle deine Kreaturen erhalten in diesem Zug +2 ATK, verlieren aber dauerhaft 1 DEF.",
+		desc: "Alle deine Kreaturen erhalten in diesem Zug ATK +2, verlieren aber dauerhaft 1 DEF.",
 	},
 	{
 		id: "seite",
@@ -3487,7 +3587,7 @@ specials.push(
 specials.push(
 	{
 		id: "salve",
-		name: "Wurfbananen-Salve",
+		name: "Wurfbananen",
 		kind: "spell",
 		n: 1,
 		desc: "Bis zum Ende deines Zuges dürfen alle deine Kreaturen auch geschützte Supportkreaturen angreifen.",
@@ -3544,7 +3644,7 @@ defs.push(
 	},
 	{
 		id: "chili",
-		name: "Chili-Chaot",
+		name: "Chili-Chinchilla",
 		type: "Licht",
 		levels: [
 			{ a: 3, d: 0 },
@@ -3565,7 +3665,7 @@ defs.push(
 			{ a: 2, d: 5 },
 		],
 		ability: "guard",
-		desc: "Beschützer: Steht sie in der Supportreihe, hat die Kreatur davor +1 DEF.",
+		desc: "Beschützer: Steht sie in der Supportreihe, hat die Kreatur davor DEF +1.",
 	},
 	{
 		id: "gluehwuermchen",
@@ -3577,7 +3677,7 @@ defs.push(
 			{ a: 3, d: 3 },
 		],
 		ability: "team",
-		desc: "Team: +1 ATK, solange eine weitere Licht-Kreatur in ihrer Spalte steht.",
+		desc: "Team: ATK +1, solange eine weitere Licht-Kreatur in ihrer Spalte steht.",
 	},
 	{
 		id: "kaktus",
@@ -3589,7 +3689,7 @@ defs.push(
 			{ a: 4, d: 4 },
 		],
 		ability: "solo",
-		desc: "Eigenbrötler: +1 ATK, solange keine andere eigene Kreatur in seiner Spalte steht.",
+		desc: "Eigenbrötler: ATK +1, solange keine andere eigene Kreatur in seiner Spalte steht.",
 	},
 	{
 		id: "waffel",
@@ -3605,7 +3705,7 @@ defs.push(
 	},
 	{
 		id: "pelikan",
-		name: "Paketdrohnen-Pelikan",
+		name: "Pelikandrohne",
 		type: "Himmel",
 		levels: [
 			{ a: 1, d: 2 },
@@ -3704,7 +3804,7 @@ specials.push(
 		id: "hoehle",
 		name: "Höhlenkomfort",
 		kind: "spell",
-		desc: "Alle deine Unterwelt-Kreaturen in der Supportreihe erhalten dauerhaft +1 DEF.",
+		desc: "Alle deine Unterwelt-Kreaturen in der Supportreihe erhalten dauerhaft DEF +1.",
 	},
 	{
 		id: "rutsche",
@@ -3973,8 +4073,8 @@ schatzkarte:"🗺️",rueckenwind:"🌬️",springflut:"🌊",schnaeppchen:"🛍
 	fund: "🔍",
 };
 const KURZ = {
-steuer:"+1 Keks, +1 Karte",nebelbank:"Alle Kreaturen −1 ATK",rutschpartie:"Vorder-/Hintermann tauschen",stromausfall:"Licht-Kreaturen −1 ATK",event:"Beide Helden +1 LP",regen:"Beide Helden −1 LP",gold:"+2 Kekse",karten:"Beide ziehen 1 Karte",meteor:"Frontreihen −1 DEF",putz:"Alle Tricks aufgedeckt",wolke:"Wasser +1 DEF, Himmel −1 ATK",seite:"Zufallskreatur wechselt Seite",fund:"Ziehe 2, wirf 1 ab",
-schatzkarte:"Ziehe 2 Karten",rueckenwind:"Himmel +2 ATK",springflut:"Gegner vorn −1 DEF",schnaeppchen:"Kreatur aus dem Stapel",blitzlicht:"Gegner −2 DEF",schwarzerhumor:"Gegner wirft Karte ab",stolperdraht:"Angreifer −1 ATK/DEF",trampolin:"Angreifer zurück auf Hand",party:"Angriff stoppen, 1 Karte",nudelholz:"ATK +3, DEF −1",schrubber:"ATK +2",
+steuer:"+1 Keks, +1 Karte",nebelbank:"Alle Kreaturen ATK −1",rutschpartie:"Vorder-/Hintermann tauschen",stromausfall:"Licht-Kreaturen ATK −1",event:"Beide Helden +1 LP",regen:"Beide Helden −1 LP",gold:"+2 Kekse",karten:"Beide ziehen 1 Karte",meteor:"Frontreihen DEF −1",putz:"Alle Tricks aufgedeckt",wolke:"Wasser DEF +1, Himmel ATK −1",seite:"Zufallskreatur wechselt Seite",fund:"Ziehe 2, wirf 1 ab",
+schatzkarte:"Ziehe 2 Karten",rueckenwind:"Himmel ATK +2",springflut:"Gegner vorn DEF −1",schnaeppchen:"Kreatur aus dem Stapel",blitzlicht:"Gegner DEF −2",schwarzerhumor:"Gegner wirft Karte ab",stolperdraht:"Angreifer ATK/DEF −1",trampolin:"Angreifer zurück auf Hand",party:"Angriff stoppen, 1 Karte",nudelholz:"ATK +3, DEF −1",schrubber:"ATK +2",
 	gruen: "Gegnerzauber kopieren",
 	aufraeumen: "Beide ziehen Hand neu",
 	kurzschluss: "Angriff stoppen, Angreifer betäubt",
@@ -3987,29 +4087,29 @@ schatzkarte:"Ziehe 2 Karten",rueckenwind:"Himmel +2 ATK",springflut:"Gegner vorn
 	schild: "DEF +2",
 	topfdeckel: "DEF +1, ATK +1",
 	sparschwein: "DEF +1, +1 Keks pro Zug",
-	funken: "Gegner −2 DEF",
+	funken: "Gegner DEF −2",
 	heilen: "+2 LP",
 	umleitung: "Eigene Kreatur verschieben",
-	nebel: "Gegner −1 ATK",
-	schmierseife: "Gegner −1 DEF",
+	nebel: "Gegner ATK −1",
+	schmierseife: "Gegner DEF −1",
 	geld: "+2 Kekse",
 	rostloeser: "Rüstung zerstören",
 	schnueffel: "Trick aufdecken",
-	disko: "Licht +1 ATK",
+	disko: "Licht ATK +1",
 	umleitung2: "Gegner verschieben",
 	revive: "Aus Ablage beschwören",
 	fundbuero: "Karte aus Ablage",
 	zeitsprung: "Handkarten tauschen",
 	rueckruf: "Eigene Karte auf die Hand",
-	zucker: "+2 ATK, −1 DEF",
+	zucker: "ATK +2, DEF −1",
 	salve: "Support angreifbar",
 	decke: "Support geschützt",
-	muerbe: "Gegner −1 DEF dauerhaft",
+	muerbe: "Gegner DEF −1 dauerhaft",
 	kanone: "Gegnerheld −1 LP",
 	himmel: "Himmel greift Helden an",
 	tiefe: "Heilt je Wasser-Kreatur",
-	schatten: "Gegner −1 ATK (−2)",
-	hoehle: "Unterwelt +1 DEF",
+	schatten: "Gegner ATK −1 (−2)",
+	hoehle: "Unterwelt DEF +1",
 	rutsche: "Gegner-Spalten tauschen",
 	meuchel: "Support-Kreatur weg",
 	nullnummer: "Gegner-DEF = 0",
@@ -4017,17 +4117,15 @@ schatzkarte:"Ziehe 2 Karten",rueckenwind:"Himmel +2 ATK",springflut:"Gegner vorn
 	trick: "Spalte geschützt",
 	tausch: "Angriff umleiten",
 	klebefalle: "Angriff abbrechen",
-	pfeffer: "Angreifer −2 ATK",
-	nagel: "Angreifer −2 DEF",
+	pfeffer: "Angreifer ATK −2",
+	nagel: "Angreifer DEF −2",
 	konter: "Gegnertrick aufheben",
 	zauberstopp: "Gegnerzauber aufheben",
 	spiegel: "Gegenschlag",
 	grube: "Stärkster Angreifer weg",
 };
 const SPT = {
-schatzkarte:"Unterwelt",rueckenwind:"Himmel",springflut:"Wasser",schnaeppchen:"Dimension",blitzlicht:"Licht",schwarzerhumor:"Schatten",
-	rutsche: "Dimension",
-	disko: "Licht",
+rueckenwind:"Himmel",disko: "Licht",
 	himmel: "Himmel",
 	tiefe: "Wasser",
 	schatten: "Schatten",
@@ -4137,11 +4235,11 @@ const ABT = {
 	move: "Einmal pro Zug: Wechselt in eine Nachbarspalte.",
 	recover: "Einmal pro Spiel: Holt einen Zauber aus der Ablage zurück.",
 	weaken: "Einmal pro Zug: Eine gegnerische Kreatur verliert 1 ATK.",
-	blind: "Einmal pro Zug: Blendet eine gegnerische Kreatur (−1 ATK).",
+	blind: "Einmal pro Zug: Blendet eine gegnerische Kreatur (ATK −1).",
 	glitch: "Einmal pro Spiel: Der nächste Angriff einer gegnerischen Kreatur geht ins Leere.",
-	guard: "Beschützer: In der Supportreihe +1 DEF für den Vordermann.",
-	team: "Team: +1 ATK neben einer weiteren Licht-Kreatur.",
-	solo: "Eigenbrötler: +1 ATK, wenn allein in der Spalte.",
+	guard: "Beschützer: In der Supportreihe DEF +1 für den Vordermann.",
+	team: "Team: ATK +1 neben einer weiteren Licht-Kreatur.",
+	solo: "Eigenbrötler: ATK +1, wenn allein in der Spalte.",
 	crumble: "Nachteil: Verliert nach jedem Angriff 1 DEF.",
 	hiccup: "Nachteil: Wechselt nach jedem Angriff auf ein zufälliges freies Feld.",
 	bubble: "Platzt zu Beginn deines dritten Zuges, wenn sie bis dahin in derselben Reihe geblieben ist.",
@@ -4162,7 +4260,7 @@ const ABX = {
 	mirror: ABT.mirror,
 	tribute: ABT.tribute,
 };
-Object.assign(ABT, ABX);
+Object.assign(ABT, ABX); ABT.loop = "Wird sie besiegt, kommt sie auf deine Hand zurück.";
 const FLX = Object.assign({}, FL, {
 	tiefenwaechter: "Ein Felsbrocken, der genau weiß, wo er liegt.",
 	ritter: "Helm verkehrt herum – angeblich Absicht.",
@@ -4270,7 +4368,7 @@ rutschpartie:()=>{state.players.forEach(pl=>pl.board.forEach(col=>{if(col.front&
 		state.players.forEach((pl) =>
 			pl.board.forEach((c) => {
 				if (c.trick) {
-					state.discard.push({ kind: "trick", id: c.trick });
+					(showPlay("trick", c.trick, 1 - state.turn), state.discard.push({ kind: "trick", id: c.trick }));
 					c.trick = null;
 				}
 			}),
@@ -4304,15 +4402,15 @@ function fresh() {
 	TYP = shuffle(Object.keys(TC).filter((t) => t !== "Freigeist" && t !== "Held")).slice(0, 3);
 	const pick = (a, n) => shuffle(a.slice()).slice(0, n);
 	let d = [];
-	const poolC = defs.filter((x) => !x.hero && (x.type === "Freigeist" || TYP.includes(x.type))),
+	const free = pick(defs.filter((x) => !x.hero && x.type === "Freigeist"), 5), poolC = defs.filter((x) => !x.hero && (free.includes(x) || TYP.includes(x.type))),
 		plain = poolC.filter((x) => !x.ability),
 		withA = poolC.filter((x) => x.ability);
-	let cr = [...pick(plain, 15), ...pick(withA, 11)];
-	if (cr.length < 26)
+	let cr = [...pick(plain, 21), ...pick(withA, 15)];
+	if (cr.length < 36)
 		cr.push(
 			...pick(
 				poolC.filter((x) => !cr.includes(x)),
-				26 - cr.length,
+				36 - cr.length,
 			),
 		);
 	cr.forEach((x) => d.push({ kind: "creature", id: x.id }));
@@ -4320,10 +4418,10 @@ function fresh() {
 		!(SPT[s.id] && !TYP.includes(SPT[s.id])) &&
 		!(s.id === "wolke" && !TYP.some((t) => t === "Wasser" || t === "Himmel"));
 	[
-		["spell", 8],
-		["trick", 5],
-		["equip", 3],
-		["event", 4],
+		["spell", 10],
+		["trick", 6],
+		["equip", 4],
+		["event", 5],
 	].forEach(([k, n]) =>
 		pick(
 			specials.filter((s) => s.kind === k && ok(s)),
@@ -4395,7 +4493,7 @@ function pickHero(id) {
 }
 function log(s) {
 	state.log.unshift(s);
-	state.log = state.log.slice(0, 40);
+	state.log = state.log.slice(0, 40); (state.full || (state.full = [])).push("R" + Math.ceil(state.turnNo / 2) + " " + (state.turn ? "Rot" : "Blau") + ": " + s); saveLog();
 }
 function notify(k, t, x) {
 	let d = document.createElement("div");
@@ -4445,8 +4543,7 @@ function tossStart(r) {
 			cs[r].classList.add("win");
 			tt.textContent = (AI && r === 1 ? "Der Computer" : r ? "Rot" : "Blau") + " beginnt!";
 			setTimeout(() => {
-				o.remove();
-				state.busy = false;
+				o.style.transition = "opacity .45s"; o.style.opacity = "0"; o.style.pointerEvents = "none"; setTimeout(() => o.remove(), 450); state.busy = false;
 				if (AI && state.turn === 1 && !state.gameOver) {
 					state.busy = true;
 					showAi("Computer ist am Zug", "Klicke auf „Weiter“, um seinen ersten Zug zu sehen.");
@@ -4536,7 +4633,7 @@ function hasSyn(B, ci, row) {
 }
 function stats(cr, col) {
 	let v = def(cr.id).levels[cr.level],
-		a = v.a - (cr.tempAtk || 0) - (cr.atkPenalty || 0) + (cr.bonusAtk || 0),
+		a = v.a + escalation() - (cr.tempAtk || 0) - (cr.atkPenalty || 0) + (cr.bonusAtk || 0),
 		d = v.d - (cr.tempDef || 0) - (cr.defPenalty || 0) + (cr.defBonus || 0);
 	let o = col.front === cr ? col.support : col.front,
 		a2 = def(cr.id).ability;
@@ -4572,7 +4669,7 @@ function stats(cr, col) {
 					if (k) mx = Math.max(mx, def(k.id).levels[k.level].a);
 				}),
 			);
-			a = Math.max(a, mx);
+			a += Math.max(0, mx - def(cr.id).levels[cr.level].a);
 		}
 	}
 	return { a: Math.max(0, a), d: cr.zero ? 0 : Math.max(0, d) };
@@ -4631,8 +4728,7 @@ function finishAttack(p, S) {
 function spend() {
 	let sc = current().hand.splice(state.selectedCard, 1)[0];
 	if (sc.kind === "spell") current().res -= spec(sc.id).cost || 0;
-	state.discard.push(sc);
-	state.selectedCard = null;
+	state.discard.push(sc); if (sc.kind === "spell") showPlay("spell", sc.id, state.turn); state.selectedCard = null;
 	state.mode = "play";
 }
 function playCard(i) {
@@ -4701,7 +4797,7 @@ function placeCard(ci, row, ok) {
 		col.equip = c.id;
 		log(d.name + " in Spalte " + (ci + 1) + " angelegt.");
 	} else if (c.kind === "trick") {
-		if (col.trick) state.discard.push({ kind: "trick", id: col.trick });
+		if (col.trick) (showPlay("trick", col.trick, 1 - state.turn), state.discard.push({ kind: "trick", id: col.trick }));
 		col.trick = c.id;
 		log("Ein Trick wurde verdeckt in Spalte " + (ci + 1) + " gelegt.");
 	} else return msg("Zauber werden über „Zauber anwenden“ gespielt.");
@@ -4791,6 +4887,8 @@ const HYC = ["Überraschungs","Stolper","Steuer","Rutsch","Schatz","Rücken","Sp
 	"Schwe",
 	"all",
 ].sort((a, b) => b.length - a.length);
+function bubCount(k) { const moved = k.bubRow && !state.players.some((pl) => pl.board.some((c) => c[k.bubRow] === k)); return '<b class="bubc">' + (moved ? 3 : (k.bubN ?? 3)) + "</b>"; }
+function toPile(pl, k) { if (k.id === "schnecke" && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Endlosschleifen-Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
 function HY(n) {
 	return String(n).replace(/[A-Za-zÄÖÜäöüß]{10,}/g, (w) => {
 		const c = HYC.find((x) => w.startsWith(x) && w.length > x.length + 3);
@@ -4866,7 +4964,7 @@ function useSpell() {
 				}
 			}),
 		);
-		log("Zuckerschock: Alle Kreaturen +2 ATK, dauerhaft −1 DEF.");
+		log("Zuckerschock: Alle Kreaturen ATK +2, dauerhaft DEF −1.");
 	}
 	if (c.id === "revive") {
 		if (!state.discard.some((x) => x.kind === "creature")) return msg("Die Ablage enthält keine Kreatur.");
@@ -4878,7 +4976,7 @@ function useSpell() {
 	}
 	let T = (t) => p.board.flatMap((col) => [col.front, col.support]).filter((k) => k && def(k.id).type === t);
 	if(c.id==="schatzkarte"){draw(p,true);draw(p,true);log("Schatzkarte: Du ziehst 2 Karten.")}
-if(c.id==="rueckenwind"){let n=0;p.board.forEach(col=>["front","support"].forEach(r=>{const k=col[r];if(k&&def(k.id).type==="Himmel"){k.bonusAtk=(k.bonusAtk||0)+2;n++}}));if(!n)return msg("Du hast keine Himmel-Kreaturen auf dem Feld.");log("Rückenwind: "+n+" Himmel-Kreatur(en) mit +2 ATK.")}
+if(c.id==="rueckenwind"){let n=0;p.board.forEach(col=>["front","support"].forEach(r=>{const k=col[r];if(k&&def(k.id).type==="Himmel"){k.bonusAtk=(k.bonusAtk||0)+2;n++}}));if(!n)return msg("Du hast keine Himmel-Kreaturen auf dem Feld.");log("Rückenwind: "+n+" Himmel-Kreatur(en) mit ATK +2.")}
 if(c.id==="springflut"){const e2=enemy();let n=0;e2.board.forEach(col=>{if(col.front&&!col.front.hero){col.front.defPenalty=(col.front.defPenalty||0)+1;n++}});if(!n)return msg("Der Gegner hat keine Kreaturen in der Frontreihe.");log("Springflut: "+n+" gegnerische Frontkreatur(en) verlieren dauerhaft 1 DEF.")}
 if(c.id==="schnaeppchen"){const ix=state.deck.findIndex(x=>x.kind==="creature");if(ix<0)return msg("Im Stapel liegt keine Kreatur.");if(p.hand.length>=7)return msg("Handlimit erreicht.");p.hand.push(state.deck.splice(ix,1)[0]);log("Dimensions-Schnäppchen: Eine Kreatur wandert aus dem Stapel auf deine Hand.")}
 if(c.id==="blitzlicht"){const e2=enemy();let n=0;e2.board.forEach(col=>["front","support"].forEach(r=>{if(col[r]){col[r].tempDef=(col[r].tempDef||0)+2;n++}}));if(!n)return msg("Der Gegner hat keine Kreaturen.");log("Blitzlicht: Alle gegnerischen Kreaturen verlieren vorübergehend 2 DEF.")}
@@ -4889,7 +4987,7 @@ if (c.id === "apokalypse") {
 				["front", "support"].forEach((r) => {
 					const k = col[r];
 					if (k && !k.hero) {
-						state.discard.push({ kind: "creature", id: k.id });
+						toPile(pl, k);
 						col[r] = null;
 					}
 				});
@@ -4970,7 +5068,7 @@ if (c.id === "apokalypse") {
 				if (col[r]) col[r].reach = true;
 			}),
 		);
-		log("Wurfbananen-Salve: Alle deine Kreaturen haben Reichweite.");
+		log("Wurfbananen: Alle deine Kreaturen haben Reichweite.");
 	}
 	if (c.id === "decke") {
 		p.shield = true;
@@ -5014,7 +5112,7 @@ if (c.id === "apokalypse") {
 			}
 		});
 		if (!n) return msg("Keine Unterwelt-Kreatur in deiner Supportreihe.");
-		log("Höhlenkomfort: " + n + " Kreatur(en) +1 DEF.");
+		log("Höhlenkomfort: " + n + " Kreatur(en) DEF +1.");
 	}
 	if (c.id === "rutsche") {
 		let n = 0;
@@ -5039,7 +5137,7 @@ if (c.id === "apokalypse") {
 			}),
 		);
 		if (!n) return msg("Du hast keine Licht-Kreaturen auf dem Feld.");
-		log("Disco-Kugel: " + n + " Licht-Kreatur(en) mit +1 ATK.");
+		log("Disco-Kugel: " + n + " Licht-Kreatur(en) mit ATK +1.");
 	}
 	if (c.id === "heilen") {
 		p.hp = p.fallen ? 0 : Math.min(p.maxhp, p.hp + 2);
@@ -5052,14 +5150,14 @@ if (c.id === "apokalypse") {
 	spend();
 	render();
 }
-function remove(e, ci, row) {
+function remove(e, ci, row, keep) {
 	let col = e.board[ci];
 	if (col[row] && !col[row].hero && ab(col[row]) === "last") {
 		draw(e, true);
 		log("Letzter Seufzer: " + def(col[row].id).name + " bringt eine Karte.");
 	}
 	if (col[row] && col[row].hero) gameWin();
-	else if (col[row]) state.discard.push({ kind: "creature", id: col[row].id });
+	else if (col[row]) { if (keep) state.discard.push({ kind: "creature", id: col[row].id }); else toPile(e, col[row]); }
 	if (row === "front" && col.support) {
 		col.front = col.support;
 		col.support = null;
@@ -5102,7 +5200,7 @@ function doAttack(tc, tr) {
 	let t = e.board[tc].trick;
 	if (t && t !== "konter" && t !== "zauberstopp" && t !== "gruen") {
 		e.board[tc].trick = null;
-		state.discard.push({ kind: "trick", id: t });
+		(showPlay("trick", t, 1 - state.turn), state.discard.push({ kind: "trick", id: t }));
 		notify("trick", "🪤 TRICK AUSGELÖST!", spec(t).name + " in Spalte " + (tc + 1));
 		log("TRICK: " + spec(t).name + " wird ausgelöst.");
 		flash(1 - state.turn, tc);
@@ -5182,7 +5280,7 @@ function doAttack(tc, tr) {
 			return render();
 		}
 		if (t === "stolperdraht") { atk.forEach((a) => { a.atkPenalty = (a.atkPenalty || 0) + 1; a.defPenalty = (a.defPenalty || 0) + 1; }); log("Stolperdraht: Angreifer verlieren dauerhaft 1 ATK und 1 DEF."); }
-if (t === "trampolin" && atk.some((a) => !a.hero)) { let ix = atk.map((a, i) => i).filter((i) => !atk[i].hero).sort((x, y) => stats(atk[y], p.board[S[y].c]).a - stats(atk[x], p.board[S[x].c]).a)[0], sp = S[ix], nm2 = def(atk[ix].id).name, cid = atk[ix].id; remove(p, sp.c, sp.r); state.discard.pop(); if (p.hand.length < 7) p.hand.push({ kind: "creature", id: cid }); else state.discard.push({ kind: "creature", id: cid }); notify("trick", "🤸 Trampolin!", nm2 + " springt zurück auf die Hand."); log("Trampolin: " + nm2 + " springt zurück auf die Hand."); finishAttack(p, S.filter((x, i) => i !== ix)); return render(); }
+if (t === "trampolin" && atk.some((a) => !a.hero)) { let ix = atk.map((a, i) => i).filter((i) => !atk[i].hero).sort((x, y) => stats(atk[y], p.board[S[y].c]).a - stats(atk[x], p.board[S[x].c]).a)[0], sp = S[ix], nm2 = def(atk[ix].id).name, cid = atk[ix].id; remove(p, sp.c, sp.r, true); state.discard.pop(); if (p.hand.length < 7) p.hand.push({ kind: "creature", id: cid }); else state.discard.push({ kind: "creature", id: cid }); notify("trick", "🤸 Trampolin!", nm2 + " springt zurück auf die Hand."); log("Trampolin: " + nm2 + " springt zurück auf die Hand."); finishAttack(p, S.filter((x, i) => i !== ix)); return render(); }
 if (t === "nagel") {
 			atk.forEach((a) => (a.defPenalty = (a.defPenalty || 0) + 2));
 			log("Rostiger Nagel: Angreifer verlieren dauerhaft 2 DEF.");
@@ -5325,7 +5423,7 @@ function onSlot(pi, ci, row) {
 				let s = SEL(),
 					src = p.board[s.c][s.r];
 				src[ONCE.includes(id) ? "abilitySpent" : "abilityUsed"] = true;
-				log("Fähigkeit (" + id + ") wirkt auf " + n + ".");
+				log(id === "glitch" ? "Pixelfehler hat heimlich eine Kreatur getäuscht." : "Fähigkeit (" + id + ") wirkt auf " + n + ".");
 			}
 			state.mode = "play";
 			state.selectedCreatures = [];
@@ -5352,14 +5450,13 @@ function onSlot(pi, ci, row) {
 		if (!from) {
 			if (!p.board[ci][row]) return msg("Wähle eine eigene Kreatur.");
 			state.moveFrom = { c: ci, r: row };
-			return msg("Jetzt eine freie benachbarte Spalte derselben Reihe wählen.");
+			return msg(m === "move" ? "Nachbarspalte wählen (frei oder zum Tauschen)." : "Jetzt eine freie benachbarte Spalte derselben Reihe wählen.");
 		}
 		if (row !== from.r || Math.abs(from.c - ci) !== 1) return msg("Nur in eine benachbarte Spalte derselben Reihe.");
-		if (p.board[ci][row]) return msg("Zielfeld belegt.");
+		let other = p.board[ci][row]; if (other && m !== "move") return msg("Zielfeld belegt.");
 		let mv = p.board[from.c][from.r];
 		p.board[ci][row] = mv;
-		p.board[from.c][from.r] = null;
-		if (m === "move") mv.abilityUsed = true;
+		p.board[from.c][from.r] = other; if (m === "move") mv.abilityUsed = true;
 		else spend();
 		state.moveFrom = null;
 		state.mode = "play";
@@ -5464,12 +5561,7 @@ function endTurn() {
 				if (ab(c[r]) === "regen" && c[r].defPenalty > 0) c[r].defPenalty--;
 				if (ab(c[r]) === "bubble") {
 					const k = c[r];
-					if (k.bubRow === r) k.bubN = (k.bubN || 0) + 1;
-					else {
-						k.bubRow = r;
-						k.bubN = 1;
-					}
-					if (k.bubN >= 2) bub.push([cI, r]);
+					if (k.bubRow !== r) { k.bubRow = r; k.bubN = 3; } k.bubN--; if (k.bubN <= 0) bub.push([cI, r]);
 				}
 			}
 		});
@@ -5545,7 +5637,7 @@ function creatureHTML(cr, col, pi, ci, row) {
 		syn = hasSyn(state.players[pi].board, ci, row),
 		fr = cr.fresh;
 	cr.fresh = false;
-	return `<div class="creature ${sel ? "sel" : ""} ${un ? "unavailable" : ""} ${fr ? "pop" : ""} ${syn ? "syn" : ""}" style="--tc:${TC[d.type] || "#9AA4B2"};--tx:${d.type === "Licht" ? "#303B4A" : "#fff"}"><span class="name">${EMO[cr.id] || ""} ${d.name}${d.ability ? '<span class="abilitymark" title="Hat eine Fähigkeit">' + (d.ability.startsWith("fly") ? "🪽" : "✦") + "</span>" : ""}</span><span class="type">${d.type} · Level ${cr.level}</span><span class="stats"><span>⚔ ${s.a}</span>${
+	return `<div class="creature ${sel ? "sel" : ""} ${un ? "unavailable" : ""} ${fr ? "pop" : ""} ${syn ? "syn" : ""}" style="--tc:${TC[d.type] || "#9AA4B2"};--tx:${d.type === "Licht" ? "#303B4A" : "#fff"}"><span class="name">${EMO[cr.id] || ""} ${d.name}${d.ability ? '<span class="abilitymark" title="Hat eine Fähigkeit">' + (d.ability.startsWith("fly") ? "🪽" : d.ability === "bubble" ? bubCount(cr) : "✦") + "</span>" : ""}</span><span class="type">${d.type} · Level ${cr.level}</span><span class="stats"><span>⚔ ${s.a}</span>${
 		nx
 			? (() => {
 					cr.level++;
@@ -5829,7 +5921,7 @@ function fitCards() {
 			const fl = cd.querySelector(".fl"),
 				ds = cd.querySelector(".desc,.abil"),
 				over = () => cd.scrollHeight > cd.clientHeight + 1;
-			[fl, ds].forEach((e) => {
+			[fl].forEach((e) => {
 				if (e) {
 					e.style.display = "";
 					e.style.webkitLineClamp = "";
@@ -5847,7 +5939,7 @@ function fitCards() {
 				}
 				if (!ok) fl.style.display = "none";
 			}
-			if (over() && ds) {
+			if (ds && ds.offsetParent && over()) {
 				ds.style.display = "-webkit-box";
 				ds.style.webkitBoxOrient = "vertical";
 				ds.style.overflow = "hidden";
@@ -6157,7 +6249,7 @@ const ACT = {
 			const e3 = enemy(),
 				x3 = e3.board.findIndex((col) => col.trick);
 			if (x3 >= 0) {
-				state.discard.push({ kind: "trick", id: e3.board[x3].trick });
+				(showPlay("trick", e3.board[x3].trick, 1 - state.turn), state.discard.push({ kind: "trick", id: e3.board[x3].trick }));
 				log("Trüffelschwein findet " + spec(e3.board[x3].trick).name + ".");
 				e3.board[x3].trick = null;
 			}
@@ -6384,7 +6476,7 @@ if (!window.matchMedia || matchMedia("(hover:hover)").matches) {
 }
 function showDiscard(sel) {
 	state.discMode = sel;
-	let L = state.discard.map((c, i) => ({ c, i })).filter((x) => !sel || sel === "any" || x.c.kind === "creature");
+	let L = state.discard.map((c, i) => ({ c, i })).filter((x) => !sel || sel === "any" || x.c.kind === "creature").reverse();
 	$("discT").textContent = sel
 		? sel === "any"
 			? "Wähle eine Karte aus der Ablage"
@@ -6734,7 +6826,7 @@ if (c.id === "apokalypse" && EC.length - myN >= 2 && cast()) return nx();
 				s.selectedCard = i;
 				useSpell();
 				done();
-				say("Zauber: Wurfbananen-Salve", "Ihre Kreaturen erreichen jetzt auch deine Supportreihe");
+				say("Zauber: Wurfbananen", "Ihre Kreaturen erreichen jetzt auch deine Supportreihe");
 				return nx();
 			}
 			if (c.id === "decke" && !p.shield && p.board.some((col) => col.support && col.front)) {
@@ -6813,7 +6905,7 @@ if (c.id === "apokalypse" && EC.length - myN >= 2 && cast()) return nx();
 						s.mode = "t:glitch";
 						onSlot(0, t.c, t.r);
 						done();
-						say("Fähigkeit: " + def(k.id).name, "Täuscht " + def(t.k.id).name);
+						say("Fähigkeit: " + def(k.id).name, "Täuscht heimlich eine deiner Kreaturen.");
 						return nx();
 					}
 				}
@@ -7245,7 +7337,7 @@ try {
 				tc = prev.turn !== null && prev.turn !== state.turnNo;
 			R0.apply(this, arguments);
 			try {
-				post(before, tc);
+				post(before, tc || window.noFx);
 			} catch (e) {}
 		};
 		msg = function (t) {
@@ -7265,23 +7357,383 @@ try {
 ;(function(){
 	/* Silbentrennung nur dort, wo ein Wort allein nicht in die Zeile passt */
 	function fixNames(){
-		document.querySelectorAll(".card .cname").forEach((el)=>{
-			const w=el.clientWidth;
-			if(!w||el.textContent.indexOf("\u00AD")<0)return;
-			const cs=getComputedStyle(el),m=document.createElement("span");
-			m.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-weight:"+cs.fontWeight+";font-size:"+cs.fontSize+";font-family:"+cs.fontFamily+";letter-spacing:"+cs.letterSpacing;
-			document.body.appendChild(m);
-			el.textContent=el.textContent.split(" ").map((wd)=>{
-				if(wd.indexOf("\u00AD")<0)return wd;
-				m.textContent=wd.replace(/\u00AD/g,"");
-				return m.offsetWidth<=w?m.textContent:wd;
-			}).join(" ");
-			m.remove();
-		});
-	}
-	const R1=render;
+	document.querySelectorAll(".card .cname").forEach((el)=>{
+		el.style.fontSize="";
+		const w=el.clientWidth-2; if(w<=0)return;
+		const cs=getComputedStyle(el), m=document.createElement("span");
+		m.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-weight:"+cs.fontWeight+";font-family:"+cs.fontFamily+";letter-spacing:"+cs.letterSpacing;
+		document.body.appendChild(m);
+		const words=el.textContent.split(" ");
+		let size=parseFloat(cs.fontSize)||12;
+		const fits=(t)=>{m.style.fontSize=size+"px";m.textContent=t;return m.offsetWidth<=w};
+		const plain=(x)=>x.replace(/\u00AD/g,"");
+		/* erst verkleinern (bis 80 %), dann erst an der Wortfuge trennen */
+		const min=size*0.8;
+		while(size>min && !words.every((x)=>fits(plain(x)))) size-=0.5;
+		const out=words.map((x)=>fits(plain(x))?plain(x):x);
+		while(size>8 && !out.every((x)=>x.split("\u00AD").every((p,i,a)=>fits(i<a.length-1?p+"-":p)))) size-=0.5;
+		el.textContent=out.join(" "); el.style.fontSize=size+"px"; m.remove();
+	});
+}
+const R1=render;
 	render=function(){const r=R1.apply(this,arguments);try{fixNames()}catch(e){}return r};
 	/* Offline-Zwischenspeicher (nur über https, z. B. GitHub Pages) */
 	if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();
+
+/* Neue Flavour-Texte */
+for (const [id, t] of Object.entries({ zombiekatze: "Kommt wieder, wenn gerade frisch geputzt ist.", elster: "Sieht überall ein Glänzen.", matratze: "Seufz.", lama: "Bling Bling", frosch: "Der Fallschirm ist nur ein Blatt." })) {
+	if (typeof FL !== "undefined") FL[id] = t;
+	if (typeof FLX !== "undefined") FLX[id] = t;
+	const d = defs.find((x) => x.id === id); if (d) d.desc = t;
+}
+/* Sichtbare Aktionen */
+const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let playAt = 0;
+function showPlay(kind, id, pi) {
+	const now = Date.now(); playAt = Math.max(now, playAt);
+	setTimeout(() => {
+		const c = spec(id), d = document.createElement("div");
+		d.className = "playcard " + kind + " p" + pi;
+		d.innerHTML = "<small>" + (pi ? "Rot" : "Blau") + " · " + (kind === "spell" ? "Zauber" : "Trick!") + "</small><i>" + (EMO[id] || "✨") + "</i><b>" + c.name + "</b><span>" + (KURZ[id] || c.desc || "") + "</span>";
+		document.body.appendChild(d); setTimeout(() => d.remove(), 1700);
+	}, playAt - now);
+	playAt += 1500;
+}
+const slotEl = (k) => {
+	for (let p = 0; p < 2; p++) for (let c = 0; c < 3; c++) for (const r of ["front", "support"])
+		if (state.players[p]?.board?.[c]?.[r] === k) return document.querySelector(`.slot[data-p="${p}"][data-c="${c}"][data-r="${r}"]`);
+};
+function floatAt(rect, text, cls) {
+	if (!rect) return;
+	const d = document.createElement("div"); d.className = "floatfx " + cls; d.textContent = text;
+	d.style.left = rect.left + rect.width / 2 + "px"; d.style.top = rect.top + rect.height / 2 + "px";
+	document.body.appendChild(d); setTimeout(() => d.remove(), 1600);
+}
+const baseRender = render;
+render = function () {
+	const out = baseRender.apply(this, arguments);
+	for (const pl of state.players || []) for (const col of pl.board || []) for (const r of ["front", "support"]) {
+		const k = col[r]; if (!k) continue;
+		const v = stats(k, col), used = !!(k.abilityUsed || k.abilitySpent), old = k._seen, el = slotEl(k);
+		k._seen = { a: v.a, d: v.d, used };
+		if (!el) continue;
+		if (!old) {
+			if (!window.noFx && hasSyn(pl.board, pl.board.indexOf(col), r)) setTimeout(() => { const now = slotEl(k); if (now) floatAt(now.getBoundingClientRect(), "+1 ⚔️  +1 🛡️", "up"); }, 450);
+			continue;
+		}
+		const da = v.a - old.a, dd = v.d - old.d, parts = [];
+		if (da) parts.push((da > 0 ? "+" : "−") + Math.abs(da) + " ⚔️");
+		if (dd) parts.push((dd > 0 ? "+" : "−") + Math.abs(dd) + " 🛡️");
+		if (parts.length) floatAt(el.getBoundingClientRect(), parts.join("  "), da + dd > 0 ? "up" : "down");
+		if (used && !old.used) floatAt(el.getBoundingClientRect(), "✨", "cast");
+	}
+	return out;
+};
+/* Angriff: Angreifer stürmt zum Ziel */
+function lunge(from, to) {
+	if (!from || !to || calm() || !from.el.animate) return;
+	const g = from.el; g.classList.add("ghost");
+	Object.assign(g.style, { left: from.r.left + "px", top: from.r.top + "px", width: from.r.width + "px", height: from.r.height + "px" });
+	document.body.appendChild(g);
+	const x = to.left + to.width / 2 - from.r.left - from.r.width / 2, y = to.top + to.height / 2 - from.r.top - from.r.height / 2;
+	g.animate([{ transform: "none" }, { transform: `translate(${x * 0.85}px,${y * 0.85}px) scale(1.12)`, offset: 0.55 }, { transform: "none", opacity: 0 }], { duration: 650, easing: "ease-in-out" }).onfinish = () => g.remove();
+	setTimeout(() => floatAt(to, "💥", "cast"), 340);
+}
+const snap = (el) => el && { el: el.cloneNode(true), r: el.getBoundingClientRect() };
+
+for (const name of ["doAttack", "heroAttack"]) {
+	const base = window[name];
+	window[name] = function (tc, tr) {
+		if (!(state.selectedCreatures || []).length) return base.apply(this, arguments);
+		const p = current(), foe = 1 - state.turn;
+		const from = state.selectedCreatures.map((s) => snap(slotEl(p.board[s.c][s.r])));
+		const target = document.querySelector(name === "doAttack" ? `.slot[data-p="${foe}"][data-c="${tc}"][data-r="${tr}"]` : `[data-hero="${foe}"]`)?.getBoundingClientRect();
+		const out = base.apply(this, arguments);
+		if (!state.selectedCreatures.length) from.forEach((f) => lunge(f, target));
+		return out;
+	};
+}
+
+/* Eskalation ab Runde 30: alle 2 Runden ATK +1 */
+function escalation() { const n = (state && state.turnNo) || 1; return n >= 59 ? 1 + Math.floor((n - 59) / 4) : 0; }
+const baseEndTurn = endTurn;
+endTurn = function () {
+	const before = escalation(), out = baseEndTurn.apply(this, arguments);
+	if (escalation() > before) { notify("turn", "🔥 Endspurt!", "Alle Kreaturen: ATK +" + escalation()); log("Endspurt: alle Kreaturen ATK +" + escalation() + "."); render(); }
+	return out;
+};
+/* Protokoll: laufende und letzte Partie dauerhaft sichern */
+function logText() {
+	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
+	return "All Oddz v53 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+}
+function saveLog() {
+	try {
+		if (!state.logged) { const old = localStorage.getItem("oddzLog"); if (old) localStorage.setItem("oddzLogPrev", old); state.logged = true; }
+		localStorage.setItem("oddzLog", logText());
+	} catch (e) {}
+}
+function copyText(t) {
+	const fallback = () => {
+		let a = document.getElementById("logCopy");
+		if (!a) { a = document.createElement("textarea"); a.id = "logCopy"; a.readOnly = true; a.style.cssText = "width:100%;height:140px;margin-top:8px"; $("logList").after(a); }
+		a.value = t; a.select();
+	};
+	navigator.clipboard ? navigator.clipboard.writeText(t).then(() => msg("Protokoll kopiert."), fallback) : fallback();
+}
+[["Alles kopieren", () => copyText(logText())], ["Vorige Partie kopieren", () => { let t = ""; try { t = localStorage.getItem("oddzLogPrev") || ""; } catch (e) {} copyText(t || "Noch keine vorige Partie gespeichert."); }]].forEach(([label, fn]) => {
+	const b = document.createElement("button"); b.textContent = label; b.onclick = fn; b.style.cssText = "margin:10px 8px 0 0"; $("logClose").before(b);
+});
+
+/* Kartenbilder: bilder/<id>.png ersetzt das Emoji, sobald die Datei existiert */
+let artT;
+for (const id of new Set([...defs, ...specials].map((x) => x.id))) {
+	const im = new Image();
+	im.onload = () => { EMO[id] = '<img class="art" src="bilder/' + id + '.png" alt="">'; clearTimeout(artT); artT = setTimeout(() => state && render(), 200); };
+	im.src = "bilder/" + id + ".png";
+}
+/* Infozeile, farbige Schatten, Aufzeichnung */
+let replaying = false, infoKey = "";
+const copyBoards = () => JSON.parse(JSON.stringify(state.players.map((p) => ({ board: p.board, hp: p.hp }))));
+const rec = (ev) => { if (!AI && !replaying) (state.pend || (state.pend = [])).push(ev); };
+const render45 = render;
+render = function () {
+	const out = render45.apply(this, arguments);
+	const sel = state.selectedCreatures || [], ins = state.inspect;
+	const key = JSON.stringify([state.turn, state.turnNo, state.mode, sel, ins]);
+	if (key !== infoKey && !state.gameOver && (state.mode === "play" || (state.mode === "attack" && !sel.length))) {
+		const own = sel[sel.length - 1], at = own ? { pi: state.turn, c: own.c, r: own.r } : ins && !ins.hero && !ins.eq ? ins : null;
+		const col = at && state.players[at.pi]?.board[at.c], k = col && col[at.r];
+		if (k) { const v = stats(k, col); msg(def(k.id).name + " · ATK " + v.a + " · DEF " + v.d); }
+		else msg(AI && state.turn ? "Der Computer ist am Zug" : "Du bist am Zug");
+	}
+	infoKey = key;
+	if (!AI && !replaying) {
+		const sig = JSON.stringify(state.players.map((p) => [p.hp, p.board.map((c) => [c.front?.id, c.front?.level, c.support?.id, c.support?.level, c.equip])]));
+		if (sig !== state.frameSig || state.pend?.length) { (state.frames || (state.frames = [])).push({ p: copyBoards(), ev: state.pend || [] }); state.frameSig = sig; state.pend = []; }
+	}
+	document.querySelectorAll("button, .herocard, .banner, .accessory").forEach((el) => {
+		el.style.removeProperty("box-shadow");
+		const cs = getComputedStyle(el), m = cs.backgroundColor.match(/[\d.]+/g);
+		if (!m || m[3] === "0" || cs.boxShadow === "none" || el.matches(".chosen, .sel, [data-hero].sel")) return;
+		const c = m.slice(0, 3).map(Number), white = Math.min(...c) > 225;
+		const dark = c.join() === "239,196,119" ? "#D4A248" : white ? "#303B4A24" : "rgb(" + c.map((x) => Math.round(x * 0.82)) + ")";
+		el.style.setProperty("box-shadow", "0 3px 0 " + dark, "important");
+	});
+	return out;
+};
+/* Zweispieler: Sichtschutz und Wiederholung des gegnerischen Zugs */
+const endTurn45 = endTurn;
+endTurn = function () {
+	if (AI || state.gameOver) return endTurn45.apply(this, arguments);
+	const frames = state.frames || [];
+	state.frames = null; state.pend = [];
+	replaying = true;
+	const out = endTurn45.apply(this, arguments);
+	replaying = false;
+	state.seenN = (state.full || []).length; state.pend = []; state.frames = [{ p: copyBoards(), ev: [], n: state.seenN }];
+	if (!state.gameOver) handover(frames);
+	return out;
+};
+function handover(frames) {
+	const o = document.createElement("div"); o.id = "handover";
+	const who = state.turn ? "Rot" : "Blau";
+	o.innerHTML = "<div><h2>" + who + " ist dran</h2><p>Gerät weitergeben</p><button class='primary'>Bereit</button></div>";
+	document.body.appendChild(o);
+	o.querySelector("button").onclick = () => replay(frames, o);
+}
+function replay(frames, o) {
+	if (frames.length < 2) return o.remove();
+	const real = state.players.map((p) => ({ board: p.board, hp: p.hp })), g = state;
+	let i = 0, t;
+	const show = (f) => { f.p.forEach((x, pi) => Object.assign(g.players[pi], JSON.parse(JSON.stringify(x)))); render(); };
+	const stop = () => { clearTimeout(t); real.forEach((x, pi) => Object.assign(g.players[pi], x)); render(); replaying = false; o.remove(); };
+	replaying = true; o.className = "watch"; o.innerHTML = "<button class='primary'>Überspringen</button>"; o.firstChild.onclick = stop;
+	show(frames[0]);
+	const step = () => {
+		const f = frames[++i];
+		if (!f) return stop();
+		const shots = f.ev.filter((e) => e.atk).map((e) => ({ to: document.querySelector(e.to)?.getBoundingClientRect(), from: e.atk.map((q) => snap(document.querySelector(q))) }));
+		show(f);
+		shots.forEach((x) => x.from.forEach((a) => lunge(a, x.to)));
+		f.ev.forEach((e) => e.card && showPlay(...e.card));
+		t = setTimeout(step, 1500);
+	};
+	t = setTimeout(step, 800);
+}
+const showPlay45 = showPlay;
+showPlay = function (kind, id, pi) { rec({ card: [kind, id, pi] }); return showPlay45(kind, id, pi); };
+for (const name of ["doAttack", "heroAttack"]) {
+	const base = window[name];
+	window[name] = function (tc, tr) {
+		const foe = 1 - state.turn, me = state.turn;
+		const atk = (state.selectedCreatures || []).map((q) => `.slot[data-p="${me}"][data-c="${q.c}"][data-r="${q.r}"]`);
+		const ev = { atk, to: name === "doAttack" ? `.slot[data-p="${foe}"][data-c="${tc}"][data-r="${tr}"]` : `[data-hero="${foe}"]` };
+		if (atk.length) rec(ev);
+		const out = base.apply(this, arguments);
+		if (state.selectedCreatures.length && state.pend) state.pend = state.pend.filter((x) => x !== ev);
+		return out;
+	};
+}
+
+/* v47: Positionen auch bei Seiten-Zoom korrekt */
+function zoomBox() {
+	const p = document.createElement("div"); p.style.cssText = "position:fixed;left:100px;top:100px;width:100px;height:100px;visibility:hidden";
+	document.body.appendChild(p); const r = p.getBoundingClientRect(); p.remove();
+	const k = r.width / 100 || 1; return { k, x: (v) => (v - (r.left - 100 * k)) / k, y: (v) => (v - (r.top - 100 * k)) / k };
+}
+floatAt = function (rect, text, cls) {
+	if (!rect) return;
+	const z = zoomBox(), d = document.createElement("div"); d.className = "floatfx " + cls; d.textContent = text;
+	d.style.left = z.x(rect.left + rect.width / 2) + "px"; d.style.top = z.y(rect.top + rect.height / 2) + "px";
+	document.body.appendChild(d); setTimeout(() => d.remove(), 1600);
+};
+lunge = function (from, to) {
+	if (!from || !to || calm() || !from.el.animate) return;
+	const z = zoomBox(), g = from.el, r = from.r; g.classList.add("ghost");
+	Object.assign(g.style, { left: z.x(r.left) + "px", top: z.y(r.top) + "px", width: r.width / z.k + "px", height: r.height / z.k + "px" });
+	document.body.appendChild(g);
+	const x = (to.left + to.width / 2 - r.left - r.width / 2) / z.k, y = (to.top + to.height / 2 - r.top - r.height / 2) / z.k;
+	g.animate([{ transform: "none" }, { transform: `translate(${x * 0.85}px,${y * 0.85}px) scale(1.12)`, offset: 0.55 }, { transform: "none", opacity: 0 }], { duration: 650, easing: "ease-in-out" }).onfinish = () => g.remove();
+	setTimeout(() => floatAt(to, "💥", "cast"), 340);
+};
+/* v47: Gegnerzug wie beim Computer durchklicken */
+const render46 = render;
+render = function () {
+	const n = (state.full || []).length;
+	if (!AI && !replaying && n !== state.seenN) { state.seenN = n; rec({}); }
+	const out = render46.apply(this, arguments);
+	const last = !replaying && state.frames?.[state.frames.length - 1];
+	if (last && last.n === undefined) last.n = n;
+	return out;
+};
+let nextStep = null;
+$("aiBtn").addEventListener("click", () => { if (nextStep) nextStep(); });
+replay = function (frames, o) {
+	const g = state, steps = [];
+	let seen = frames[0]?.n || 0, ev = [];
+	frames.slice(1).forEach((f) => {
+		ev = ev.concat(f.ev.filter((e) => e.atk || e.card));
+		const text = (g.full || []).slice(seen, f.n).map((t) => t.replace(/^R\d+ \S+: /, ""));
+		seen = f.n;
+		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
+	});
+	if (!steps.length) return o.remove();
+	const real = g.players.map((p) => ({ board: p.board, hp: p.hp })), who = g.turn ? "Blau" : "Rot";
+	const show = (p) => { p.forEach((x, pi) => Object.assign(g.players[pi], JSON.parse(JSON.stringify(x)))); render(); };
+	/* Ausgangslage ohne LP- und Werte-Animationen herstellen */
+	const silent = (p) => {
+		const had = new Set(document.body.children);
+		p.forEach((x, pi) => { g.players[pi].hpPrev = x.hp; [x.board].flat().forEach((c) => [c.front, c.support].forEach((k) => { if (k) { delete k._seen; k.fresh = false; } })); });
+		window.noFx = true; p = JSON.parse(JSON.stringify(p)); p.forEach((x) => x.board.forEach((c) => [c.front, c.support].forEach((k) => k && (k.fresh = false)))); show(p); window.noFx = false; const clean = () => { [...document.body.children].forEach((c) => had.has(c) || c === o || c.remove()); document.querySelectorAll(".floatn, .floatfx").forEach((c) => c.remove()); };
+		clean(); setTimeout(clean, 60);
+	};
+	let i = 0;
+	replaying = true; o.className = "watch"; o.innerHTML = ""; document.body.classList.add("replay");
+	silent(frames[0].p);
+	const say = (t, x) => { showAi(t, x); $("aiT").querySelector("b").textContent = t; };
+	nextStep = () => {
+		const f = steps[i++];
+		if (!f) {
+			nextStep = null; real.forEach((x, pi) => Object.assign(g.players[pi], x)); render(); replaying = false;
+			document.body.classList.remove("replay"); $("aiBox").hidden = true; return o.remove();
+		}
+		const shots = f.ev.filter((e) => e.atk).map((e) => ({ to: document.querySelector(e.to)?.getBoundingClientRect(), from: e.atk.map((q) => snap(document.querySelector(q))) }));
+		show(f.p);
+		shots.forEach((x) => x.from.forEach((a) => lunge(a, x.to)));
+		f.ev.forEach((e) => e.card && showPlay(...e.card));
+		say(who + " · Schritt " + i + "/" + steps.length, f.text.join(" "));
+	};
+	say(who + " war am Zug", "Tippe auf „Weiter“."); 
+};
+
+/* v48: Replay beginnt erst nach Heldenwahl und Auslosung */
+const toss47 = tossStart;
+tossStart = function (r) {
+	state.frames = [{ p: copyBoards(), ev: [], n: (state.full || []).length }]; state.pend = []; state.seenN = (state.full || []).length;
+	return toss47.apply(this, arguments);
+};
+/* Tutorial: Übungsfeld, unabhängig von der laufenden Partie. f/m = Front, fs/ms = Support: "Emoji ATK DEF" */
+const T = (t, o) => ({ t, ...o });
+const TUT = [
+	["1 · Grundlagen", [
+		T("Ziel: Bring den gegnerischen Helden auf 0 LP und besiege ihn dann. Dafür schickst du schräge Kreaturen ins Feld.", {}),
+		T("Zu Beginn deines Zuges bekommst du 1 Keks 🍪 (höchstens 5) und ziehst 1 Karte. Tippe die Kreatur auf deiner Hand an.", { h: ["🌮 2 2"], k: 1, tap: "h0" }),
+		T("Lege sie in die Frontreihe: Tippe das leuchtende Feld an. Ein Level-1-Einstieg kostet 1 Keks. Maximal 2 Kreaturen pro Zug.", { h: ["🌮 2 2"], k: 1, tap: "m1" }),
+		T("Kreaturen können aufsteigen: 1 Keks pro Level. Tippe deine Kreatur an.", { m: ["", "🌮 2 2"], k: 1, tap: "m1" }),
+		T("Sie ist ausgewählt. Tippe auf „↗ 2“, um sie auf Level 2 zu bringen.", { m: ["", "🌮 2 2"], sel: ["m1"], k: 1, tap: "lvl" }),
+		T("Stärker geworden! Wenn du fertig bist, tippe „Zug beenden“.", { m: ["", "🌮 3 3"], k: 0, tap: "end" }),
+	]],
+	["2 · Kampf", [
+		T("Angriff: Tippe zuerst deine Kreatur an.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], tap: "m1" }),
+		T("Sie ist ausgewählt. Tippe auf „Angreifen“.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
+		T("Jetzt das Ziel: Dein ATK 3 ist größer als sein DEF 2.", { f: ["", "🐸 1 2"], m: ["", "🌮 3 3"], sel: ["m1"], tap: "f1" }),
+		T("Besiegt! Bei Gleichstand verlieren beide dauerhaft 1 DEF, bei weniger passiert nichts.", { m: ["", "🌮 3 3"] }),
+		T("Zwei Kreaturen dürfen gemeinsam angreifen. Wähle die erste aus.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], tap: "m0" }),
+		T("Nun zusätzlich die zweite.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0"], tap: "m1" }),
+		T("Beide sind ausgewählt. Tippe auf „Angreifen“.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0", "m1"], tap: "atk" }),
+		T("Zusammen ATK 5 gegen DEF 4. Tippe das Ziel an.", { f: ["", "🧽 0 4"], m: ["🦆 2 2", "🌮 3 3"], sel: ["m0", "m1"], tap: "f1" }),
+		T("Nächster Zug, das gegnerische Feld ist leer: Der Held ist angreifbar. Wähle zuerst eine Kreatur, die noch angreifen kann.", { m: ["🦆 2 2", "🌮 3 3"], tap: "m1" }),
+		T("Tippe auf „Angreifen“.", { m: ["🦆 2 2", "🌮 3 3"], sel: ["m1"], tap: "atk" }),
+		T("Jetzt den gegnerischen Helden antippen.", { m: ["🦆 2 2", "🌮 3 3"], sel: ["m1"], tap: "hero" }),
+		T("Jeder Angreifer kostet 1 LP, egal wie stark. Bei 0 LP kämpft der Held selbst als Kreatur mit. Wird er besiegt, hast du gewonnen.", { m: ["🦆 2 2", "🌮 3 3"], lp: 4 }),
+	]],
+	["3 · Extras", [
+		T("Jede Spalte hat Front und Support. Der Vordermann schützt: Die Kreatur dahinter ist erst angreifbar, wenn er weg ist. Sie selbst greift auch erst dann an. Mit ⇅ tauschst du die beiden (1× pro Zug).", { m: ["", "🧽 0 4"], ms: ["", "🌮 3 3"] }),
+		T("Synergie: Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.", { m: ["🦆 3 3", "🌮 4 4"], plus: ["m0", "m1"] }),
+		T("Zauber kosten nichts und wirken sofort. Tippe den Zauber an.", { m: ["", "🌮 3 3"], h: ["✨"], tap: "h0" }),
+		T("Rüstungen geben Bonuswerte. Tippe die Rüstung auf deiner Hand an.", { m: ["", "🌮 3 3"], h: ["🪖"], tap: "h0" }),
+		T("Lege sie in das Rüstungsfeld der Spalte.", { m: ["", "🌮 3 3"], h: ["🪖"], sel: ["h0"], tap: "q1" }),
+		T("Der Taco hat jetzt DEF +2. Als Nächstes ein Trick: Tippe ihn an.", { m: ["", "🌮 3 5"], eq: 1, h: ["🪤"], tap: "h0" }),
+		T("Lege ihn in das Trickfeld. Er bleibt für den Gegner verdeckt.", { m: ["", "🌮 3 5"], eq: 1, h: ["🪤"], sel: ["h0"], tap: "r1" }),
+		T("Der Trick löst später von selbst aus und überrascht den Gegner. Ereigniskarten wirken übrigens sofort beim Ziehen.", { m: ["", "🌮 3 5"], eq: 1, tr: 1 }),
+		T("Jeder Held hat eine Fähigkeit. Ein ✦ zeigt, dass sie bereit ist. Tippe deinen Helden in der Leiste an.", { m: ["", "🌮 3 3"], star: 1, tap: "me" }),
+		T("Jetzt erscheint der Button für die Fähigkeit. Tippe ihn an.", { m: ["", "🌮 3 3"], star: 1, sel: ["me"], tap: "skill" }),
+		T("Ausgelöst, das ✦ ist weg. Manche Helden wirken auch dauerhaft und brauchen keinen Button. Viel Spaß!", { m: ["", "🌮 3 3"] }),
+	]],
+];
+const tut = document.createElement("div"); tut.id = "tut"; tut.hidden = true; document.body.appendChild(tut);
+function tutMenu() {
+	tut.hidden = false;
+	tut.innerHTML = "<div class='tbox'><h2>Tutorial</h2>" + TUT.map((c, i) => "<button data-ch='" + i + "'>" + c[0] + "</button>").join("") + "<button data-x>Schließen</button></div>";
+}
+let tc = 0, ti = 0;
+const TN = { "🌮": ["Taco", "Wasser"], "🦆": ["Ente", "Wasser"], "🐸": ["Frosch", "Himmel"], "🧽": ["Schwamm", "Unterwelt"] };
+const TK = { "✨": ["Funken", "spell", "Zauber", "#3DB5A6", "ATK +1"], "🪖": ["Helm", "equip", "Rüstung", "#EBAA55", "DEF +2"], "🪤": ["Falle", "trick", "Trick", "#BD6FA3", "Überraschung"] };
+function tutStep() {
+	const [name, steps] = TUT[tc], x = steps[ti];
+	const mark = (key) => (x.tap === key ? " tap' data-next='1" : (x.sel || []).includes(key) ? " tsel" : "");
+	const slot = (v, key) => {
+		const [e, a, d] = (v || "").split(" "), [n, ty] = TN[e] || [];
+		return "<div class='slot " + (v ? "filled" : "emptyslot") + mark(key) + "'>" + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>+1 ⚔ +1 🛡</b>" : "") + "</div>";
+	};
+	const acc = (kind, key, full, empty) => "<button class='accessory " + kind + (full ? " occupied" : "") + mark(key) + "'>" + (full || "＋ " + empty) + "</button>";
+	const side = (own) => "<section class='player " + (own ? "blue" : "red") + "'><div class='playerhead'><h2><button class='herocard" + mark(own ? "me" : "hero") + "'><span class='hav'>🦸</span><span class='hl'><b>" + (own ? "Dein Held" + (x.star ? " <span class='hstar'>✦</span>" : "") : "Gegner") + "</b></span><span class='hr'><span class='hp'>" + "♥".repeat(own ? 5 : (x.lp ?? 5)) + "</span>" + (own && x.k !== undefined ? " 🍪 " + x.k : "") + "</span></button></h2></div><div class='board'>" +
+		[0, 1, 2].map((i) => {
+			const F = slot((own ? x.m : x.f)?.[i], (own ? "m" : "f") + i), S = slot((own ? x.ms : x.fs)?.[i], (own ? "s" : "e") + i);
+			const E = acc("equip", own ? "q" + i : "", own && i === 1 && x.eq ? "🪖 Helm" : "", "Rüstung"), K = acc("trick", own ? "r" + i : "", own && i === 1 && x.tr ? "🪤 Falle" : "", "Trick");
+			return "<div class='col'>" + (own ? F + E + K + S : S + K + E + F) + "</div>";
+		}).join("") + "</div></section>";
+	const hand = x.h ? "<div class='hand'>" + x.h.map((v, i) => {
+		const [e, a, d] = v.split(" "), k = TK[e], [n, ty] = k || TN[e];
+		return "<button class='card card-" + (k ? k[1] : "creature") + mark("h" + i) + "' style='--tc:" + (k ? k[3] : TC[ty]) + "'><span class='ctag'>" + (k ? k[2] : ty) + "</span><span class='cname'>" + n + "</span><span class='emo'>" + e + "</span>" + (k ? "<span class='short'>" + k[4] + "</span>" : "<span class='tchips'>⚔ " + a + "　🛡 " + d + "</span>") + "</button>";
+	}).join("") + "</div>" : "";
+	const bar = x.tap === "lvl" ? "<button class='primary tap' data-next='1'>↗ 2</button>" : x.tap === "skill" ? "<button class='primary tap' data-next='1'>🦸 Heldenfähigkeit</button>" : x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : x.tap === "atk" ? "<button class='primary tap' data-next='1'>⚔ Angreifen</button>" : !x.tap ? "<button class='primary' data-next='1'>Weiter</button>" : "<b>👆 Tippe das leuchtende Feld</b>";
+	tut.innerHTML = "<div class='tbox'><h3>" + name + " (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'><button data-menu>Übersicht</button>" + bar + "</div>" + side(false) + side(true) + hand + "</div>";
+	tut.scrollTop = 0;
+}
+/* Start mit dem Hauptmenü */
+const showStart = () => { document.body.classList.add("start"); $("menuBox").hidden = false; };
+$("mNew").addEventListener("click", () => document.body.classList.remove("start"));
+$("rules").addEventListener("click", () => setTimeout(() => { if ($("rules").hidden && document.body.classList.contains("start")) showStart(); }));
+showStart();
+tut.addEventListener("click", (e) => {
+	const b = e.target.closest("[data-next], button"); if (!b) return;
+	if (b.dataset.ch) { tc = +b.dataset.ch; ti = 0; tutStep(); }
+	else if (b.dataset.next) { if (++ti < TUT[tc][1].length) tutStep(); else if (tc < TUT.length - 1) { tc++; ti = 0; tutStep(); } else tutMenu(); }
+	else if (b.hasAttribute("data-menu")) tutMenu();
+	else if (b.hasAttribute("data-x")) { tut.hidden = true; if (document.body.classList.contains("start")) showStart(); }
+});
+$("mTut").addEventListener("click", () => { $("menuBox").hidden = true; tutMenu(); });
 </script></body></html>
