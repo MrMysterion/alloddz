@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.57</title>
+<title>All Oddz – Prototyp 0.58</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2550,7 +2550,7 @@ body.mob #hand { width: 100vw; box-sizing: border-box; margin-left: calc(50% - 5
 .tfoot button:only-child { margin-right: auto; }
 
 #menuBox .rbox, #modeSel .rbox { padding-top: 46px !important; }
-.handsec { box-sizing: border-box; min-width: 0; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; justify-self: start; }
+.handsec { box-sizing: border-box; min-width: 0; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; justify-self: stretch; }
 #hand, body.mob #hand { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box; }
 #aiBtn { width: auto !important; font-size: 14px !important; padding: 0 14px !important; }
 
@@ -2569,6 +2569,15 @@ body #aiBox { top: calc(env(safe-area-inset-top, 0px) + 54px) !important; bottom
 #tut .card .tchips { position: absolute !important; left: 3px; right: 3px; bottom: 7px; top: auto !important; display: flex !important; justify-content: center; gap: 3px; margin: 0; }
 #tut .card .tchips span { position: static !important; padding: 2px 5px !important; font-size: 11px !important; margin: 0; }
 .tok { color: #1d8a4a; font-weight: 900; font-size: 1.3em; }
+
+#tut { background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a30 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8; }
+#tut .tbox:not(.tmenu) { background: #f5f1e8; border-radius: 20px; padding: 10px 8px; box-sizing: border-box; }
+#tut .tmenu { width: min(330px, 100%); box-sizing: border-box; background: #fff; border-radius: 24px; padding: 32px 22px 22px; gap: 14px; box-shadow: 0 8px 0 #303b4a24; }
+#tut .tmenu h2 { font-size: 34px; margin-bottom: 8px; }
+#tut .tmenu button { font-size: 18px; font-weight: 800; padding: 16px; border-radius: 30px; background: #efc477; color: #303b4a; border: 0; box-shadow: 0 4px 0 #d4a248; }
+#tut .tmenu button[data-x], #modeClose { background: #fff !important; box-shadow: 0 3px 0 #303b4a24 !important; border: 2px solid #303b4a1f; }
+#modeClose { display: block; width: 100%; margin-top: 14px; padding: 12px; border-radius: 30px; font-size: 16px; font-weight: 800; color: #303b4a; }
+.tdmg { display: inline-block; margin-left: 6px; color: #c0392b; background: #fff; border-radius: 12px; padding: 1px 8px; font-size: 13px; animation: tap 0.6s 3 alternate; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -7510,7 +7519,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v57 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v58 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7751,10 +7760,10 @@ function tutStep() {
 	const mark = (key) => (x.tap === key ? " tap' data-next='1" : (x.sel || []).includes(key) ? " tsel" : "");
 	const slot = (v, key) => {
 		const [e, a, d] = (v || "").split(" "), [n, ty] = TN[e] || [];
-		return "<div class='slot " + (v ? "filled" : "emptyslot") + (x.plus && key === "m1" && x.syn ? " tsyn" : "") + mark(key) + "'>" + (x.syn && key === "m1" ? "<i class='tline'></i>" : "") + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>" + (x.ptext || "+1 ⚔ +1 🛡") + "</b>" : "") + "</div>";
+		return "<div data-r='" + (/^[se]/.test(key) ? "support" : "front") + "' class='slot " + (v ? "filled" : "emptyslot") + (x.plus && key === "m1" && x.syn ? " tsyn" : "") + mark(key) + "'>" + (x.syn && key === "m1" ? "<i class='tline'></i>" : "") + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>" + (x.ptext || "+1 ⚔ +1 🛡") + "</b>" : "") + "</div>";
 	};
 	const acc = (kind, key, full, empty) => "<button class='accessory " + kind + (full ? " occupied" : "") + mark(key) + "'>" + (full || "＋ " + empty) + "</button>";
-	const side = (own) => "<section class='player " + (own ? "blue" : "red") + "'><div class='playerhead'><h2><button class='herocard" + mark(own ? "me" : "hero") + "'><span class='hav'>🦸</span><span class='hl'><b>" + (own ? "Dein Held" + (x.star ? " <span class='hstar'>✦</span>" : "") : "Gegner") + "</b></span><span class='hr'><span class='hp'>" + "♥".repeat(own ? 5 : (x.lp ?? 5)) + "</span>" + (own && x.k !== undefined ? " 🍪 " + x.k : "") + "</span></button></h2></div><div class='board'>" +
+	const side = (own) => "<section class='player " + (own ? "blue" : "red") + "'><div class='playerhead'><h2><button class='herocard" + mark(own ? "me" : "hero") + "'><span class='hav'>🦸</span><span class='hl'><b>" + (own ? "Dein Held" + (x.star ? " <span class='hstar'>✦</span>" : "") : "Gegner") + "</b></span><span class='hr'><span class='hp'>" + "♥".repeat(own ? 5 : (x.lp ?? 5)) + "</span>" + (own && x.k !== undefined ? " 🍪 " + x.k : "") + (!own && x.dmg ? "<b class='tdmg'>−1 LP</b>" : "") + "</span></button></h2></div><div class='board'>" +
 		[0, 1, 2].map((i) => {
 			const F = slot((own ? x.m : x.f)?.[i], (own ? "m" : "f") + i), S = slot((own ? x.ms : x.fs)?.[i], (own ? "s" : "e") + i);
 			const E = acc("equip", own ? "q" + i : "", own && i === 1 && x.eq ? "🪖 Helm" : "", "Rüstung"), K = acc("trick", own ? "r" + i : "", own && i === 1 && x.tr ? "🪤 Falle" : "", "Trick");
@@ -7764,10 +7773,10 @@ function tutStep() {
 		const [e, a, d] = v.split(" "), k = TK[e], [n, ty] = k || TN[e];
 		return "<button class='card card-" + (k ? k[1] : "creature") + mark("h" + i) + "' style='--tc:" + (k ? k[3] : TC[ty]) + "'><span class='ctag'>" + (k ? k[2] : ty) + "</span><span class='cname'>" + n + "</span><span class='emo'>" + e + "</span>" + (k ? "<span class='short'>" + k[4] + "</span>" : "<span class='tchips'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span>") + "</button>";
 	}).join("") + "</div>" : "";
-	const act = { atk: ["attack", "Angriff (1x)"], lvl: ["develop", "↗ 2"], skill: ["hero", "🦸 Heldenfähigkeit"] }[x.tap];
+	const act = { atk: ["attack", "Angriff (1x)"], lvl: ["develop", "↗ 2"], skill: ["hero", "🦸 Heldenfähigkeit"], swap: ["swap", "⇅"] }[x.tap];
 	const bar = act ? "<div class='actions'><button data-act='" + act[0] + "' class='primary tap' data-next='1'>" + (act[0] === "attack" && x.sel.length > 1 ? "Angriff (2x)" : act[1]) + "</button></div>" : x.tap && x.tap !== "end" ? "<b>👆 Tippe das leuchtende Feld</b>" : "";
-	const next = x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : !x.tap ? "<button class='primary' data-next='1'>Weiter</button>" : "";
-	tut.innerHTML = "<div class='tbox'><h3>Tutorial (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'>" + bar + "</div>" + side(false) + side(true) + hand + "<div class='tfoot'><button data-x>Beenden</button>" + next + "</div></div>";
+	const next = x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : !x.tap ? "<button class='primary' data-next='1'>" + (ti === steps.length - 1 ? "Fertig" : "Weiter") + "</button>" : "";
+	tut.innerHTML = "<div class='tbox'><h3>Tutorial (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'>" + bar + "</div>" + side(false) + side(true) + hand + "<div class='tfoot'><button data-menu>Beenden</button>" + next + "</div></div>";
 	tut.scrollTop = 0;
 }
 /* Start mit dem Hauptmenü */
@@ -7897,7 +7906,7 @@ function bleedHand() {
 	Object.assign(sec.style, { marginLeft: "0px", width: "auto" });
 	const r = sec.getBoundingClientRect(); if (!r.width) return;
 	const k = zoomBox().k;
-	Object.assign(sec.style, { marginLeft: -r.left / k + "px", width: document.documentElement.clientWidth / k + "px" });
+	Object.assign(sec.style, { marginLeft: -r.left / k + "px", marginRight: -(document.documentElement.clientWidth - r.right) / k + "px" });
 	hand.style.paddingLeft = hand.style.paddingRight = Math.max(10, r.left / k) + "px";
 }
 const render54 = render;
@@ -7971,4 +7980,34 @@ tutMenu = () => {
 	tut.innerHTML = "<div class='tbox'><h2>Tutorial</h2>" + TUT.map((c, i) => "<button data-ch='" + i + "'>" + c[0] + (tutDone[i] ? " <span class='tok'>✓</span>" : "") + "</button>").join("") + "<button data-x>Schließen</button></div>";
 };
 const tutFinish = () => { tutDone[tc] = 1; try { localStorage.setItem("oddzTut", JSON.stringify(tutDone)); } catch (e) {} tutMenu(); };
+
+/* v58 */
+{
+	const hit = TUT[0][1].find((x) => x.lp === 4); if (hit) hit.dmg = 1;
+	const col = { m: ["", "🌵 0 4"], ms: ["", "🧽 3 3"] };
+	TUT[1][1].splice(1, 0,
+		{ t: "Zum Tauschen: Tippe die Kreatur in der Supportreihe an.", ...col, tap: "s1" },
+		{ t: "Sie ist ausgewählt. Tippe auf „⇅“.", ...col, sel: ["s1"], tap: "swap" },
+		{ t: "Getauscht: Der Schwamm steht jetzt vorne und kann angreifen.", m: ["", "🧽 3 3"], ms: ["", "🌵 0 4"] });
+}
+/* Synergie-Linie exakt von Karte zu Karte */
+const tutStep57 = tutStep;
+tutStep = function () {
+	tutStep57();
+	const line = tut.querySelector(".tline"); if (!line) return;
+	const slot = line.parentElement, mine = tut.querySelectorAll(".player.blue .creature");
+	if (mine.length < 2) return;
+	const k = zoomBox().k, a = mine[0].getBoundingClientRect(), b = mine[1].getBoundingClientRect(), r = slot.getBoundingClientRect();
+	line.style.left = (a.right - r.left) / k - slot.clientLeft - 1 + "px";
+	line.style.width = (b.left - a.right) / k + 2 + "px";
+};
+/* Modi-Menü schließen */
+{
+	const box = document.querySelector("#modeSel .rbox") || $("modeSel"), b = document.createElement("button");
+	b.id = "modeClose"; b.textContent = "Schließen";
+	b.onclick = () => { $("modeSel").hidden = true; showStart(); };
+	box.appendChild(b);
+}
+const tutMenu57 = tutMenu;
+tutMenu = function () { tutMenu57(); tut.querySelector(".tbox").classList.add("tmenu"); };
 </script></body></html>
