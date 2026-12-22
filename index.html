@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.58</title>
+<title>All Oddz – Prototyp 0.59</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2578,6 +2578,21 @@ body #aiBox { top: calc(env(safe-area-inset-top, 0px) + 54px) !important; bottom
 #tut .tmenu button[data-x], #modeClose { background: #fff !important; box-shadow: 0 3px 0 #303b4a24 !important; border: 2px solid #303b4a1f; }
 #modeClose { display: block; width: 100%; margin-top: 14px; padding: 12px; border-radius: 30px; font-size: 16px; font-weight: 800; color: #303b4a; }
 .tdmg { display: inline-block; margin-left: 6px; color: #c0392b; background: #fff; border-radius: 12px; padding: 1px 8px; font-size: 13px; animation: tap 0.6s 3 alternate; }
+
+html, body { overflow-x: clip; }
+#message { display: none !important; }
+#warn { position: fixed; z-index: 230; left: 8px; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 54px); max-width: 480px; margin: 0 auto; box-sizing: border-box; padding: 14px; background: #fff; color: #303b4a; border-radius: 20px; box-shadow: 0 8px 24px #0004; text-align: center; font-weight: 700; pointer-events: none; }
+#warn[hidden] { display: none; }
+#roundLbl { cursor: pointer; margin-left: 5px !important; }
+#endTurn { margin-left: -3px !important; }
+.rbar button.rx, #aiBtn { background: transparent !important; box-shadow: none !important; border: 0 !important; color: #8b929c !important; font-size: 22px !important; }
+#modeClose, #tut .tmenu button[data-x] { border: 0 !important; }
+#tut { background: #f5f1e8 !important; }
+#tut.menu { background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a30 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8 !important; }
+#tut .tbox:not(.tmenu) { background: none; padding: 0; }
+#tut .tmenu { display: flex; flex-direction: column; text-align: center; margin: auto 0; flex: none; background: #fbf6ec; box-shadow: 0 10px 30px #0003; }
+#rules:not([hidden]) { display: flex; flex-direction: column; align-items: center; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+#rules .rbox { max-height: none; overflow: visible; margin: auto 0; flex: none; box-sizing: border-box; max-width: 100%; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -2950,7 +2965,7 @@ const defs = [
 			{ a: 2, d: 6 },
 			{ a: 3, d: 7 },
 		],
-		desc: "Weise, würdevoll und innen überraschend kernig.",
+		desc: "Überraschend kernig.",
 	},
 	{
 		id: "pixelfehler",
@@ -2995,7 +3010,7 @@ const defs = [
 	},
 	{
 		id: "stein",
-		name: "Der beleidigte Stein",
+		name: "Beleidigter Stein",
 		type: "Freigeist",
 		min: 2,
 		levels: [null, null, { a: 2, d: 8 }, { a: 3, d: 10 }],
@@ -3153,7 +3168,7 @@ const HEROES = [
 		hp: 4,
 		desc: "Einmal pro Spiel: Eine zufällige eigene Kreatur wird gratis entwickelt.",
 	},
-	{ id: "dietmar", name: "Die Kramschublade", hp: 4, desc: "Einmal pro Spiel: Ziehe 2 Karten." },
+	{ id: "dietmar", name: "Kramschublade", hp: 4, desc: "Einmal pro Spiel: Ziehe 2 Karten." },
 	{ id: "turbo", name: "Turbo-Toaster", hp: 5, desc: "Einmal pro Spiel: Du erhältst 1 Keks." },
 	{
 		id: "paula",
@@ -3292,7 +3307,7 @@ defs.push(
 	},
 	{
 		id: "gurke",
-		name: "Die allmächtige Gurke",
+		name: "Allmächtige Gurke",
 		type: "Licht",
 		levels: [
 			{ a: 0, d: 3 },
@@ -3407,7 +3422,7 @@ specials.push(
 	},
 	{
 		id: "meteor",
-		name: "Meteoritenbesuch",
+		name: "Kometenhagel",
 		kind: "event",
 		desc: "Ereignis: Alle Kreaturen in den Frontreihen verlieren dauerhaft 1 DEF.",
 		n: 2,
@@ -4318,7 +4333,7 @@ const FLX = Object.assign({}, FL, {
 	ritter: "Helm verkehrt herum – angeblich Absicht.",
 	nachtschwaermer: "Sieht nachts hervorragend. Tagsüber: Türen.",
 	schnabeltier: "Sein Blick weckt Erinnerungen an Dinge, die nie passiert sind.",
-	bartmelone: "Weise, würdevoll und innen überraschend kernig.",
+	bartmelone: "Überraschend kernig.",
 	zombiekatze: "Kommt wieder – genau wenn man sauber gemacht hat.",
 	stein: "Hat schon bessere Tage gesehen – und überlebt sie alle.",
 	zwerg: "Schaut vorwurfsvoll. Hat schon alles gesehen, vor allem Nachbarn.",
@@ -5922,7 +5937,7 @@ function applyLayout() {
 			sw = (window.screen && screen.width) || iw,
 			touch = window.matchMedia && matchMedia("(pointer:coarse)").matches;
 		let z = 1;
-		if (touch && sw <= 500 && location.hash !== "#nozoom") z = iw / 440;
+		if (touch && sw <= 500 && location.hash !== "#nozoom") z = iw / 440; if (navigator.standalone) z = 1;
 		const de = document.documentElement;
 		de.style.zoom = z > 1 ? String(z) : "";
 		de.style.setProperty("--z", String(z));
@@ -7519,7 +7534,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v58 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v59 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7602,7 +7617,7 @@ function replay(frames, o) {
 	let i = 0, t;
 	const show = (f) => { f.p.forEach((x, pi) => Object.assign(g.players[pi], JSON.parse(JSON.stringify(x)))); render(); };
 	const stop = () => { clearTimeout(t); real.forEach((x, pi) => Object.assign(g.players[pi], x)); render(); replaying = false; o.remove(); };
-	replaying = true; o.className = "watch"; o.innerHTML = "<button class='primary'>Überspringen</button>"; o.firstChild.onclick = stop;
+	replaying = true; o.className = "watch"; o.innerHTML = "<button class='rx' aria-label='Überspringen'>✕</button>"; o.firstChild.onclick = stop;
 	show(frames[0]);
 	const step = () => {
 		const f = frames[++i];
@@ -7846,9 +7861,9 @@ function play(frames, o) {
 	});
 	replaying = true;
 	if (!steps.length) return done();
-	o.className = "watch"; o.innerHTML = "<div class='rbar'><span></span><button class='primary'>Überspringen</button></div>";
+	o.className = "watch"; o.innerHTML = "<div class='rbar'><span></span><button class='rx' aria-label='Überspringen'>✕</button></div>";
 	o.querySelector("button").onclick = done;
-	document.body.classList.add("replay"); g.turn = 1 - old;
+	document.body.classList.add("replay"); o.querySelector("span").textContent = "Zug von " + (old ? "Rot" : "Blau"); g.turn = 1 - old;
 	const show = (p, quiet) => {
 		const seenBy = {};
 		g.players.forEach((pl) => pl.board.forEach((c) => [c.front, c.support].forEach((k) => k && (seenBy[k._u] = k._seen))));
@@ -7891,7 +7906,7 @@ const showAi54 = showAi;
 showAi = function (t, x) {
 	showAi54(t, x);
 	clearTimeout(aiT2);
-	if (AI) { $("aiBtn").textContent = "Überspringen"; aiT2 = setTimeout(aiNext, 2600); }
+	if (AI) { $("aiBtn").textContent = "✕"; aiT2 = setTimeout(aiNext, 2600); }
 };
 document.addEventListener("click", (e) => {
 	if (!AI || !e.target.closest("#aiBtn")) return;
@@ -8010,4 +8025,45 @@ tutStep = function () {
 }
 const tutMenu57 = tutMenu;
 tutMenu = function () { tutMenu57(); tut.querySelector(".tbox").classList.add("tmenu"); };
+
+/* v59: Handkarten bis zum Rand, unabhängig von Zoom und Scrollstand */
+bleedHand = function () {
+	const sec = $("hand").parentElement;
+	let l = 0, r = 0;
+	for (let el = sec.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+		const c = getComputedStyle(el), n = (p) => parseFloat(c[p]) || 0;
+		l += n("paddingLeft") + n("borderLeftWidth") + n("marginLeft");
+		r += n("paddingRight") + n("borderRightWidth") + n("marginRight");
+	}
+	Object.assign(sec.style, { width: "auto", marginLeft: -l + "px", marginRight: -r + "px" });
+	$("hand").style.paddingLeft = $("hand").style.paddingRight = Math.max(10, l) + "px";
+};
+/* Computer-Hinweise ohne "Weiter" */
+const showAi58 = showAi;
+showAi = function (t, x) { return showAi58(t, String(x).replace(/\s*(Klicke|Tippe) auf „Weiter“[^.!]*[.!]?/g, "")); };
+/* Meldungen oben statt Infozeile */
+let warnT;
+const msg58 = msg;
+msg = function (t) {
+	msg58(t);
+	if (/^(Du bist am Zug|Der Computer ist am Zug)|· ATK |aufgehoben/.test(t)) return;
+	let w = $("warn");
+	if (!w) { w = document.createElement("div"); w.id = "warn"; document.body.appendChild(w); }
+	w.textContent = t; w.hidden = false; clearTimeout(warnT); warnT = setTimeout(() => (w.hidden = true), 2600);
+};
+$("roundLbl").addEventListener("click", () => { $("logBox").hidden = false; });
+/* Blubberblase: jeder Reihenwechsel setzt sofort zurück */
+const render58 = render;
+render = function () {
+	if (!replaying) for (const p of state.players || []) for (const c of p.board || []) for (const r of ["front", "support"]) {
+		const k = c[r];
+		if (k && def(k.id).ability === "bubble" && k.bubRow !== r) { k.bubRow = r; k.bubN = 3; }
+	}
+	return render58.apply(this, arguments);
+};
+/* Tutorials */
+$("mTut").textContent = "Tutorials";
+const tutMenu58 = tutMenu, tutStep58 = tutStep;
+tutMenu = function () { tutMenu58(); tut.classList.add("menu"); tut.querySelector(".tbox").className = "rbox tmenu"; tut.querySelector("h2").textContent = "Tutorials"; };
+tutStep = function () { tut.classList.remove("menu"); tutStep58(); };
 </script></body></html>
