@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.53</title>
+<title>All Oddz – Prototyp 0.54</title>
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2471,7 +2471,7 @@ button.primary { background: #efc477 !important; }
 #handover.watch { background: transparent; align-items: end; padding-bottom: 30px; }
 
 body.replay #aiBox { z-index: 210 !important; }
-#modeSel, #pick, #toss { position: fixed !important; inset: 0 !important; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a17 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8 !important; }
+#modeSel, #pick, #toss { position: fixed !important; inset: 0 !important; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a30 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8 !important; }
 #pick { overflow-y: auto; }
 
 #tut { position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 14px 10px; background: #f5f1e8; color: #303b4a; }
@@ -2488,7 +2488,7 @@ body.replay #aiBox { z-index: 210 !important; }
 .tbox .tap { outline: 4px solid #ffc83d; animation: tap 1s infinite alternate; }
 @keyframes tap { to { outline-offset: 3px; } }
 
-body.start #menuBox { z-index: 65; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a17 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8; }
+body.start #menuBox { z-index: 65; background: radial-gradient(circle at 0 0, #bfe0f4, transparent 60%), radial-gradient(circle at 100% 100%, #f9c6bc, transparent 60%), radial-gradient(#303b4a30 1.5px, transparent 2px) 0 0 / 22px 22px, #f5f1e8; }
 #rules { z-index: 70; }
 #tut .tbox { width: min(390px, 100%); }
 #tut .player { padding: 8px; }
@@ -2526,6 +2526,28 @@ header .actions { margin-left: auto !important; flex: none; }
 
 #tut .slot { position: relative; }
 .tplus { position: absolute; top: -9px; left: 50%; translate: -50% 0; white-space: nowrap; font-size: 11px; color: #1d8a4a; background: #fff; border-radius: 12px; padding: 1px 6px; box-shadow: 0 2px 0 #303b4a33; }
+
+.ghost, .floatfx, .floatn, .playcard { z-index: 220 !important; }
+body.replay #hand { visibility: hidden; }
+.rbar { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: calc(100vw - 20px); max-width: 480px; margin: 0 auto; padding: 10px 14px; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px #0004; text-align: left; font-size: 13px; }
+.rbar span { flex: 1; min-width: 0; }
+.rbar button { flex: none; font-size: 14px !important; padding: 10px 14px !important; }
+#aiBox, #fxbox, #fxbox .fx { box-sizing: border-box !important; max-width: calc(100vw - 16px) !important; }
+body.mob #hand { width: 100vw; box-sizing: border-box; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.card .emo .art { width: 1.8em; height: 1.8em; margin: -0.4em 0; }
+.logo_big { width: min(300px, 76vw); height: auto; }
+#modeSel .logo_small { width: min(220px, 60vw); height: auto; }
+#menuBtn .logo { height: 22px; width: auto; vertical-align: -5px; }
+#tut .tbox { width: min(410px, 100%); }
+#tut .slot, #tut .creature { min-height: 74px; }
+#tut .player { padding: 9px; }
+#tut .card { display: flex; flex-direction: column; min-height: 140px; }
+#tut .tchips { margin-top: auto; display: flex; justify-content: space-between; gap: 4px; }
+#tut .tchips span { background: var(--tc); color: #fff; border-radius: 12px; padding: 2px 7px; white-space: nowrap; font-size: 12px; }
+#tut .card .short { margin-top: auto; }
+#tut .tsyn::before { content: ""; position: absolute; left: -11px; width: 14px; top: 50%; height: 5px; border-radius: 3px; background: #2d76a8; z-index: 2; }
+.tfoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.tfoot button:only-child { margin-right: auto; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -4728,7 +4750,7 @@ function finishAttack(p, S) {
 function spend() {
 	let sc = current().hand.splice(state.selectedCard, 1)[0];
 	if (sc.kind === "spell") current().res -= spec(sc.id).cost || 0;
-	state.discard.push(sc); if (sc.kind === "spell") showPlay("spell", sc.id, state.turn); state.selectedCard = null;
+	state.discard.push(sc); if (sc.kind === "spell" && !window.dropping) showPlay("spell", sc.id, state.turn); state.selectedCard = null;
 	state.mode = "play";
 }
 function playCard(i) {
@@ -5125,7 +5147,8 @@ if (c.id === "apokalypse") {
 		if (!n) return msg("Beim Gegner steht keine Spalte mit Vorder- und Hintermann.");
 		log("Dimensionsrutsche: " + n + " Spalte(n) getauscht.");
 	}
-	if (c.id === "disko") {
+	if (c.id === "parallel") { let n = 0; p.board.forEach((col) => ["front", "support"].forEach((r) => { let k = col[r]; if (k && def(k.id).type === "Dimension") { k.bonusAtk = (k.bonusAtk || 0) + 2; n++; } })); if (!n) return msg("Du hast keine Dimensions-Kreaturen auf dem Feld."); }
+if (c.id === "disko") {
 		let n = 0;
 		p.board.forEach((col) =>
 			["front", "support"].forEach((r) => {
@@ -6146,8 +6169,8 @@ function render() {
 				"Schon benutzt oder kein Zauber im Ablagestapel.",
 			);
 		if (a === "weaken") A += B("weaken", "Gegner schwächen", !cr.abilityUsed, 0, "Heute schon benutzt.");
-		if (a === "blind") A += B("blind", "Blendlicht einsetzen", !cr.abilityUsed, 0, "Heute schon benutzt.");
-		if (a === "glitch") A += B("glitch", "Täuschung einsetzen", !cr.abilitySpent, 0, "Schon benutzt.");
+		if (a === "blind") A += B("blind", "Blendlicht", !cr.abilityUsed, 0, "Heute schon benutzt.");
+		if (a === "glitch") A += B("glitch", "Täuschung", !cr.abilitySpent, 0, "Schon benutzt.");
 	}
 	if (S.length)
 		A += B(
@@ -7466,7 +7489,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v53 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v54 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7681,8 +7704,9 @@ const TUT = [
 	]],
 	["3 · Extras", [
 		T("Jede Spalte hat Front und Support. Der Vordermann schützt: Die Kreatur dahinter ist erst angreifbar, wenn er weg ist. Sie selbst greift auch erst dann an. Mit ⇅ tauschst du die beiden (1× pro Zug).", { m: ["", "🧽 0 4"], ms: ["", "🌮 3 3"] }),
-		T("Synergie: Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.", { m: ["🦆 3 3", "🌮 4 4"], plus: ["m0", "m1"] }),
+		T("Synergie: Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.", { m: ["🦆 3 3", "🌮 4 4"], plus: ["m0", "m1"], syn: 1 }),
 		T("Zauber kosten nichts und wirken sofort. Tippe den Zauber an.", { m: ["", "🌮 3 3"], h: ["✨"], tap: "h0" }),
+		T("Gewirkt! Der Zauber gibt deinem Taco ATK +1 und wandert in die Ablage.", { m: ["", "🌮 4 3"], plus: ["m1"], ptext: "✨ +1 ⚔" }),
 		T("Rüstungen geben Bonuswerte. Tippe die Rüstung auf deiner Hand an.", { m: ["", "🌮 3 3"], h: ["🪖"], tap: "h0" }),
 		T("Lege sie in das Rüstungsfeld der Spalte.", { m: ["", "🌮 3 3"], h: ["🪖"], sel: ["h0"], tap: "q1" }),
 		T("Der Taco hat jetzt DEF +2. Als Nächstes ein Trick: Tippe ihn an.", { m: ["", "🌮 3 5"], eq: 1, h: ["🪤"], tap: "h0" }),
@@ -7706,7 +7730,7 @@ function tutStep() {
 	const mark = (key) => (x.tap === key ? " tap' data-next='1" : (x.sel || []).includes(key) ? " tsel" : "");
 	const slot = (v, key) => {
 		const [e, a, d] = (v || "").split(" "), [n, ty] = TN[e] || [];
-		return "<div class='slot " + (v ? "filled" : "emptyslot") + mark(key) + "'>" + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>+1 ⚔ +1 🛡</b>" : "") + "</div>";
+		return "<div class='slot " + (v ? "filled" : "emptyslot") + (x.plus && key === "m1" && x.syn ? " tsyn" : "") + mark(key) + "'>" + (v ? "<div class='creature' style='--tc:" + (TC[ty] || "#9AA4B2") + ";--tx:#fff'><span class='name'>" + e + " " + n + "</span><span class='type'>" + ty + "</span><span class='stats'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span></div>" : "") + ((x.plus || []).includes(key) ? "<b class='tplus'>" + (x.ptext || "+1 ⚔ +1 🛡") + "</b>" : "") + "</div>";
 	};
 	const acc = (kind, key, full, empty) => "<button class='accessory " + kind + (full ? " occupied" : "") + mark(key) + "'>" + (full || "＋ " + empty) + "</button>";
 	const side = (own) => "<section class='player " + (own ? "blue" : "red") + "'><div class='playerhead'><h2><button class='herocard" + mark(own ? "me" : "hero") + "'><span class='hav'>🦸</span><span class='hl'><b>" + (own ? "Dein Held" + (x.star ? " <span class='hstar'>✦</span>" : "") : "Gegner") + "</b></span><span class='hr'><span class='hp'>" + "♥".repeat(own ? 5 : (x.lp ?? 5)) + "</span>" + (own && x.k !== undefined ? " 🍪 " + x.k : "") + "</span></button></h2></div><div class='board'>" +
@@ -7717,10 +7741,12 @@ function tutStep() {
 		}).join("") + "</div></section>";
 	const hand = x.h ? "<div class='hand'>" + x.h.map((v, i) => {
 		const [e, a, d] = v.split(" "), k = TK[e], [n, ty] = k || TN[e];
-		return "<button class='card card-" + (k ? k[1] : "creature") + mark("h" + i) + "' style='--tc:" + (k ? k[3] : TC[ty]) + "'><span class='ctag'>" + (k ? k[2] : ty) + "</span><span class='cname'>" + n + "</span><span class='emo'>" + e + "</span>" + (k ? "<span class='short'>" + k[4] + "</span>" : "<span class='tchips'>⚔ " + a + "　🛡 " + d + "</span>") + "</button>";
+		return "<button class='card card-" + (k ? k[1] : "creature") + mark("h" + i) + "' style='--tc:" + (k ? k[3] : TC[ty]) + "'><span class='ctag'>" + (k ? k[2] : ty) + "</span><span class='cname'>" + n + "</span><span class='emo'>" + e + "</span>" + (k ? "<span class='short'>" + k[4] + "</span>" : "<span class='tchips'><span>⚔ " + a + "</span><span>🛡 " + d + "</span></span>") + "</button>";
 	}).join("") + "</div>" : "";
-	const bar = x.tap === "lvl" ? "<button class='primary tap' data-next='1'>↗ 2</button>" : x.tap === "skill" ? "<button class='primary tap' data-next='1'>🦸 Heldenfähigkeit</button>" : x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : x.tap === "atk" ? "<button class='primary tap' data-next='1'>⚔ Angreifen</button>" : !x.tap ? "<button class='primary' data-next='1'>Weiter</button>" : "<b>👆 Tippe das leuchtende Feld</b>";
-	tut.innerHTML = "<div class='tbox'><h3>" + name + " (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'><button data-menu>Übersicht</button>" + bar + "</div>" + side(false) + side(true) + hand + "</div>";
+	const act = { atk: ["attack", "⚔ Angreifen"], lvl: ["develop", "↗ 2"], skill: ["hero", "🦸 Heldenfähigkeit"] }[x.tap];
+	const bar = act ? "<div class='actions'><button data-act='" + act[0] + "' class='primary tap' data-next='1'>" + act[1] + "</button></div>" : x.tap && x.tap !== "end" ? "<b>👆 Tippe das leuchtende Feld</b>" : "";
+	const next = x.tap === "end" ? "<button class='primary tap' data-next='1'>Zug beenden</button>" : !x.tap ? "<button class='primary' data-next='1'>Weiter</button>" : "";
+	tut.innerHTML = "<div class='tbox'><h3>Tutorial (" + (ti + 1) + "/" + steps.length + ")</h3><p>" + x.t + "</p><div class='tbar'>" + bar + "</div>" + side(false) + side(true) + hand + "<div class='tfoot'><button data-x>Beenden</button>" + next + "</div></div>";
 	tut.scrollTop = 0;
 }
 /* Start mit dem Hauptmenü */
@@ -7731,9 +7757,89 @@ showStart();
 tut.addEventListener("click", (e) => {
 	const b = e.target.closest("[data-next], button"); if (!b) return;
 	if (b.dataset.ch) { tc = +b.dataset.ch; ti = 0; tutStep(); }
-	else if (b.dataset.next) { if (++ti < TUT[tc][1].length) tutStep(); else if (tc < TUT.length - 1) { tc++; ti = 0; tutStep(); } else tutMenu(); }
+	else if (b.dataset.next) { if (++ti < TUT[tc][1].length) tutStep(); else if (tc < TUT.length - 1) { tc++; ti = 0; tutStep(); } else { tut.hidden = true; if (document.body.classList.contains("start")) showStart(); } }
 	else if (b.hasAttribute("data-menu")) tutMenu();
 	else if (b.hasAttribute("data-x")) { tut.hidden = true; if (document.body.classList.contains("start")) showStart(); }
 });
 $("mTut").addEventListener("click", () => { $("menuBox").hidden = true; tutMenu(); });
+
+/* v54 */
+specials.push({ id: "parallel", name: "Paralleluniversum", kind: "spell", desc: "Alle deine Dimensions-Kreaturen erhalten ATK +2." });
+SPT.parallel = "Dimension"; EMO.parallel = "🪞"; KURZ.parallel = "Dimension ATK +2";
+if (Array.isArray(NOTGT)) NOTGT.push("parallel"); else if (NOTGT.add) NOTGT.add("parallel"); else NOTGT.parallel = 1;
+document.addEventListener("click", (e) => { window.dropping = !!e.target.closest('[data-act="drop"]'); }, true);
+TUT.splice(0, TUT.length, ["Tutorial", TUT.flatMap((c) => c[1])]);
+tutMenu = () => { tc = 0; ti = 0; tut.hidden = false; tutStep(); };
+/* Bilder auch im Infofenster */
+const ART = {};
+for (const x of [...defs, ...specials]) { const emo = EMO[x.id], im = new Image(); if (!emo || emo[0] === "<") continue; im.onload = () => { ART[emo] = '<img class="art" src="bilder/' + x.id + '.png" alt="">'; }; im.src = "bilder/" + x.id + ".png"; }
+const render53 = render;
+render = function () {
+	const out = render53.apply(this, arguments);
+	const title = $("ititle");
+	for (const emo in ART) if (title && title.innerHTML.includes(emo)) title.innerHTML = title.innerHTML.replace(emo, ART[emo]);
+	return out;
+};
+/* Logos (bilder/logo_big.png, bilder/logo_small.png); ohne Datei bleibt der Text */
+for (const [el, file] of [[document.querySelector("#menuBox .brand"), "logo_big"], [document.querySelector("#modeSel .brand"), "logo_small"], [$("menuBtn"), "logo_small"]]) {
+	if (!el) continue;
+	const im = new Image(); im.alt = "All Oddz"; im.className = "logo " + file;
+	im.onload = () => { el.textContent = el.id === "menuBtn" ? "☰ " : ""; el.appendChild(im); };
+	im.src = "bilder/" + file + ".png";
+}
+/* Zweispieler: erst Replay, dann Zugwechsel; fließend ohne Zwischenklicks */
+endTurn = function () {
+	if (AI || state.gameOver) return endTurn45.apply(this, arguments);
+	if (document.getElementById("handover")) return;
+	const o = document.createElement("div"); o.id = "handover";
+	o.innerHTML = "<div><h2>" + (state.turn ? "Blau" : "Rot") + " ist dran</h2><p>Gerät weitergeben</p><button class='primary'>Bereit</button></div>";
+	document.body.appendChild(o);
+	state.busy = true;
+	o.querySelector("button").onclick = () => play(state.frames || [], o);
+};
+function play(frames, o) {
+	const g = state, old = g.turn;
+	const done = () => {
+		clearTimeout(t); o.remove(); document.body.classList.remove("replay");
+		real.forEach((x, i) => Object.assign(g.players[i], x)); g.turn = old; g.busy = false;
+		endTurn45(); replaying = false;
+		g.seenN = (g.full || []).length; g.pend = [];
+		g.frames = [{ p: g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))), ev: [], n: g.seenN }];
+	};
+	const real = g.players.map((p) => ({ board: p.board, hp: p.hp }));
+	let t, i = 0, seen = frames[0]?.n || 0, ev = [];
+	const steps = [];
+	frames.slice(1).forEach((f) => {
+		ev = ev.concat(f.ev.filter((e) => e.atk || e.card));
+		const text = (g.full || []).slice(seen, f.n).map((x) => x.replace(/^R\d+ \S+: /, "")); seen = f.n;
+		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
+	});
+	replaying = true;
+	if (!steps.length) return done();
+	o.className = "watch"; o.innerHTML = "<div class='rbar'><span></span><button class='primary'>Überspringen</button></div>";
+	o.querySelector("button").onclick = done;
+	document.body.classList.add("replay"); g.turn = 1 - old;
+	const show = (p, quiet) => {
+		const seenBy = {};
+		g.players.forEach((pl) => pl.board.forEach((c) => [c.front, c.support].forEach((k) => k && (seenBy[k._u] = k._seen))));
+		p.forEach((x, pi) => {
+			const copy = JSON.parse(JSON.stringify(x));
+			copy.board.forEach((c) => [c.front, c.support].forEach((k) => { if (k) { k.fresh = false; k._seen = quiet ? undefined : seenBy[k._u]; } }));
+			if (quiet) g.players[pi].hpPrev = x.hp;
+			Object.assign(g.players[pi], copy);
+		});
+		window.noFx = !!quiet; render(); window.noFx = false;
+		if (quiet) document.querySelectorAll(".floatn, .floatfx").forEach((e) => e.remove());
+	};
+	show(frames[0].p, true);
+	const step = () => {
+		const f = steps[i++];
+		if (!f) return done();
+		const shots = f.ev.filter((e) => e.atk);
+		shots.forEach((e) => { const to = document.querySelector(e.to)?.getBoundingClientRect(); e.atk.forEach((q) => lunge(snap(document.querySelector(q)), to)); });
+		o.querySelector("span").textContent = f.text.join(" ");
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => e.card && showPlay(...e.card)); t = setTimeout(step, 1500); }, shots.length ? 700 : 0);
+	};
+	t = setTimeout(step, 900);
+}
 </script></body></html>
