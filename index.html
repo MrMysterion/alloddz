@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.66</title>
+<title>All Oddz – Prototyp 0.70</title>
+<link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -743,6 +744,38 @@ body.nospot .boards.pick .player.active .slot.emptyslot { animation: none !impor
 body[data-aim="trick"] .player.active .accessory.trick:not(.occupied), body[data-aim="equip"] .player.active .accessory.equip:not(.occupied), body[data-aim="foetrick"] .player:not(.active) .accessory.trick.occupied, body[data-aim="foeequip"] .player:not(.active) .accessory.equip.occupied { animation: ag64 1.3s ease-in-out infinite !important; }
 @keyframes ag64 { 0%, 100% { filter: drop-shadow(0 0 2px #ffa800); } 50% { filter: drop-shadow(0 0 4px #ff9d00) drop-shadow(0 0 8px #ffac12); } }
 #disc .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+.accessory { box-shadow: none !important; }
+.hav { position: relative; overflow: visible !important; }
+.hav[data-n]::after { content: attr(data-n); position: absolute; right: -7px; bottom: -5px; min-width: 14px; height: 18px; padding: 0 2px; border-radius: 4px; background: #303b4a; border: 1.5px solid #fff; color: #fff; font: 800 11px/18px sans-serif; text-align: center; }
+.hav.bump::after { animation: bump67 .5s; }
+@keyframes bump67 { 50% { scale: 1.5; } }
+body.mv .boards .slot, body.mv .boards .creature.tglow { animation: none !important; box-shadow: none !important; }
+body.mv .boards .slot.mvok { animation: sg61 1.3s ease-in-out infinite !important; }
+#aiBox:not([hidden]), #handover .rbar { min-height: 0 !important; padding: 6px 14px !important; }
+.rbar button.rx, #aiBtn { min-height: 0 !important; height: 36px !important; }
+body.lost .conf { display: none !important; }
+#crumble { position: fixed; inset: 0; z-index: 240; pointer-events: none; display: grid; place-items: center; }
+#crumble i { grid-area: 1 / 1; font-style: normal; font-size: 46px; color: #b9813f; opacity: 0; animation: fall67 2s ease-in forwards; }
+#crumble i.big { font-size: 130px; opacity: 1; animation: break67 1.1s forwards; }
+@keyframes break67 { 15%, 45%, 75% { rotate: -12deg; } 30%, 60% { rotate: 12deg; } 100% { opacity: 0; scale: .3; } }
+@keyframes fall67 { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--x) 55vh; rotate: var(--r); } }
+
+.player .hav[data-n]::after { min-width: 11px; height: 14px; right: -5px; bottom: -3px; font-size: 9px; line-height: 14px; border-width: 1px; }
+.player.blue .hav[data-n]::after { background: #3f7fae; }
+.player.red .hav[data-n]::after { background: #b4584a; }
+.rbar button.rx, #aiBtn { display: flex !important; align-items: center; justify-content: center; align-self: center !important; position: static !important; margin: 0 !important; padding: 0 !important; width: 36px !important; line-height: 1 !important; transform: none !important; }
+#aiBtn[hidden] { display: none !important; }
+
+.player .hav[data-n]::after { min-width: 10px !important; width: 10px; height: 15px !important; line-height: 15px !important; padding: 0 !important; border-radius: 2px !important; bottom: 0 !important; right: -4px !important; }
+[data-fx=""]::after, [data-fx=""]::before { display: none !important; }
+.floatfx.block { font-size: 46px; background: none; box-shadow: none; }
+body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !important; }
+
+.player .hav[data-n]::after { bottom: -2px !important; }
+.playerhead, .herocard, .hav { overflow: visible !important; }
+.blink70 { display: inline-block; animation: blink70 .5s ease-in-out 5; }
+@keyframes blink70 { 50% { scale: 2; opacity: .35; } }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -1008,7 +1041,7 @@ const defs = [
 			{ a: 2, d: 3 },
 			{ a: 3, d: 5 },
 		],
-		desc: "Einmal pro Spiel: Hole einen Zauber aus dem Ablagestapel zurück.",
+		desc: "Einmal pro Spiel: Hole einen zufälligen Zauber aus dem Ablagestapel zurück.",
 		ability: "recover",
 	},
 	{
@@ -1332,7 +1365,7 @@ const HEROES = [
 		id: "schirm",
 		name: "Regenschirm-Rudi",
 		hp: 6,
-		desc: "Passiv: Pro Zug des Gegners wird 1 LP Schaden aus einem Heldenangriff abgewehrt.",
+		desc: "Passiv: Verliert dein Held in einem Zug mehr als 1 LP durch Angriffe, wird 1 LP abgewehrt.",
 	},
 	{
 		id: "pepe",
@@ -2446,7 +2479,7 @@ const ABT = {
 	twice: "Greift zweimal pro Zug an.",
 	income: "+1 Keks zu Beginn deines Zuges.",
 	move: "Einmal pro Zug: Wechselt in eine Nachbarspalte.",
-	recover: "Einmal pro Spiel: Holt einen Zauber aus der Ablage zurück.",
+	recover: "Einmal pro Spiel: Holt einen zufälligen Zauber aus der Ablage zurück.",
 	weaken: "Einmal pro Zug: Eine gegnerische Kreatur verliert 1 ATK.",
 	blind: "Einmal pro Zug: Blendet eine gegnerische Kreatur (ATK −1).",
 	glitch: "Einmal pro Spiel: Der nächste Angriff einer gegnerischen Kreatur geht ins Leere.",
@@ -2482,7 +2515,7 @@ const FLX = Object.assign({}, FL, {
 	bartmelone: "Überraschend kernig.",
 	zombiekatze: "Kommt wieder – genau wenn man sauber gemacht hat.",
 	stein: "Hat schon bessere Tage gesehen – und überlebt sie alle.",
-	zwerg: "Schaut vorwurfsvoll. Hat schon alles gesehen, vor allem Nachbarn.",
+	zwerg: " Hat schon alles gesehen, vor allem Nachbarn.",
 	maulwurf: "Gräbt nach Gold, findet meist Socken.",
 	dachs: "Hat heute schon genug getan.",
 	lurch: "Leuchtet im Dunkeln. Und im Hellen.",
@@ -3194,7 +3227,7 @@ if(c.id==="springflut"){const e2=enemy();let n=0;e2.board.forEach(col=>{if(col.f
 if(c.id==="schnaeppchen"){const ix=state.deck.findIndex(x=>x.kind==="creature");if(ix<0)return msg("Im Stapel liegt keine Kreatur.");if(p.hand.length>=7)return msg("Handlimit erreicht.");p.hand.push(state.deck.splice(ix,1)[0]);log("Schnelles Schnäppchen: Eine Kreatur wandert aus dem Stapel auf deine Hand.")}
 if(c.id==="blitzlicht"){const e2=enemy();let n=0;e2.board.forEach(col=>["front","support"].forEach(r=>{if(col[r]){col[r].tempDef=(col[r].tempDef||0)+2;n++}}));if(!n)return msg("Der Gegner hat keine Kreaturen.");log("Blitzlicht: Alle gegnerischen Kreaturen verlieren vorübergehend 2 DEF.")}
 if(c.id==="schwarzerhumor"){const e2=enemy();if(!e2.hand.length)return msg("Der Gegner hat keine Handkarten.");const tc2=e2.hand.splice(Math.floor(Math.random()*e2.hand.length),1)[0];state.discard.push(tc2);log("Schwarzer Humor: Der Gegner muss "+cardData(tc2).name+" ablegen.")}
-if (c.id === "apokalypse") {
+if (c.id === "apokalypse") { if (spellBlocked(c)) return;
 		state.players.forEach((pl) =>
 			pl.board.forEach((col) => {
 				["front", "support"].forEach((r) => {
@@ -3412,7 +3445,7 @@ function doAttack(tc, tr) {
 	if (TT.length && ab(tg) !== "taunt" && !atk.every((a) => ab(a) === "flySupport" || a.reach))
 		return msg("Provokation: Zuerst muss eine provozierende Kreatur angegriffen werden.");
 	let t = e.board[tc].trick;
-	if (t && t !== "konter" && t !== "zauberstopp" && t !== "gruen") {
+	if (t && t !== "konter" && t !== "zauberstopp" && t !== "gruen" && t !== "kissen") {
 		e.board[tc].trick = null;
 		(showPlay("trick", t, 1 - state.turn), state.discard.push({ kind: "trick", id: t }));
 		notify("trick", "🪤 TRICK AUSGELÖST!", spec(t).name + " in Spalte " + (tc + 1));
@@ -3421,7 +3454,7 @@ function doAttack(tc, tr) {
 		let k = p.board.findIndex((c) => c.trick === "konter");
 		if (k >= 0) {
 			p.board[k].trick = null;
-			state.discard.push({ kind: "trick", id: "konter" });
+			(showPlay("trick", "konter", state.turn), state.discard.push({ kind: "trick", id: "konter" }));
 			notify("counter", "↩️ KONTER!", "„Nicht so schnell!“ macht " + spec(t).name + " wirkungslos.");
 			log("KONTER: " + spec(t).name + " ist wirkungslos.");
 			flash(state.turn, k);
@@ -3547,7 +3580,11 @@ function heroAttack() {
 		return msg("Der Held ist geschützt.");
 	let dmg = atk.filter((a, i) => stats(a, p.board[S[i].c]).a >= 1).length;
 	if (dmg < 1) return msg("Mindestens eine Kreatur braucht 1 ATK.");
-	if (e.hero && e.hero.id === "schirm" && !e.hspent && dmg > 0) {
+	const kc = e.board.find((c) => c.trick === "kissen");
+if (kc && dmg > 0) { kc.trick = null; state.discard.push({ kind: "trick", id: "kissen" }); showPlay("trick", "kissen", 1 - state.turn); log("Kissenburg fängt den Heldenangriff ab."); dmg = 0; }
+if (e.hurt !== state.turnNo) { e.hurt = state.turnNo; e.hurtN = 0; }
+e.hurtN += dmg;
+if (e.hero && e.hero.id === "schirm" && !e.hspent && dmg > 0 && e.hurtN > 1) {
 		dmg--;
 		e.hspent = true;
 		log(e.hero.name + " wehrt 1 LP ab.");
@@ -3775,7 +3812,7 @@ function endTurn() {
 				if (ab(c[r]) === "regen" && c[r].defPenalty > 0) c[r].defPenalty--;
 				if (ab(c[r]) === "bubble") {
 					const k = c[r];
-					if (k.bubRow !== r) { k.bubRow = r; k.bubN = 3; } k.bubN--; if (k.bubN <= 0) bub.push([cI, r]);
+					if (k.bubRow !== r) { k.bubRow = r; k.bubN = 3; k.bubSkip = true; } if (k.bubSkip) k.bubSkip = false; else k.bubN--; if (k.bubN <= 0) bub.push([cI, r]);
 				}
 			}
 		});
@@ -3851,7 +3888,7 @@ function creatureHTML(cr, col, pi, ci, row) {
 		syn = hasSyn(state.players[pi].board, ci, row),
 		fr = cr.fresh;
 	cr.fresh = false;
-	return `<div class="creature ${sel ? "sel" : ""} ${un ? "unavailable" : ""} ${fr ? "pop" : ""} ${syn ? "syn" : ""}" style="--tc:${TC[d.type] || "#9AA4B2"};--tx:${d.type === "Licht" ? "#303B4A" : "#fff"}"><span class="name">${EMO[cr.id] || ""} ${d.name}${d.ability ? '<span class="abilitymark" title="Hat eine Fähigkeit">' + (d.ability.startsWith("fly") ? "🪽" : d.ability === "bubble" ? bubCount(cr) : "✦") + "</span>" : ""}</span><span class="type">${d.type} · Level ${cr.level}</span><span class="stats"><span>⚔ ${s.a}</span>${
+	return `<div class="creature ${sel ? "sel" : ""} ${un ? "unavailable" : ""} ${fr ? "pop" : ""} ${syn ? "syn" : ""}" style="--tc:${TC[d.type] || "#9AA4B2"};--tx:${d.type === "Licht" ? "#303B4A" : "#fff"}"><span class="name">${EMO[cr.id] || ""} ${d.name}${d.ability && !cr.abilitySpent ? '<span class="abilitymark" title="Hat eine Fähigkeit">' + (d.ability.startsWith("fly") ? "🪽" : d.ability === "bubble" ? bubCount(cr) : "✦") + "</span>" : ""}</span><span class="type">${d.type} · Level ${cr.level}</span><span class="stats"><span>⚔ ${s.a}</span>${
 		nx
 			? (() => {
 					cr.level++;
@@ -3877,7 +3914,7 @@ function spellBlocked(c) {
 	const g = e.board.findIndex((col) => col.trick === "gruen");
 	if (g >= 0) {
 		e.board[g].trick = null;
-		state.discard.push({ kind: "trick", id: "gruen" });
+		(showPlay("trick", "gruen", 1 - state.turn), state.discard.push({ kind: "trick", id: "gruen" }));
 		if (e.hand.length < 7) e.hand.push({ kind: "spell", id: c.id });
 		notify("trick", "🟩 DASSELBE IN GRÜN!", spec(c.id).name + " wird aufgehoben – die Gegenseite erhält eine Kopie.");
 		log("DASSELBE IN GRÜN: " + spec(c.id).name + " wird aufgehoben, die Gegenseite erhält eine Kopie.");
@@ -3889,7 +3926,7 @@ function spellBlocked(c) {
 	const k = e.board.findIndex((col) => col.trick === "zauberstopp");
 	if (k < 0) return false;
 	e.board[k].trick = null;
-	state.discard.push({ kind: "trick", id: "zauberstopp" });
+	(showPlay("trick", "zauberstopp", 1 - state.turn), state.discard.push({ kind: "trick", id: "zauberstopp" }));
 	notify("trick", "🛑 ZAUBERSTOPP!", spec(c.id).name + " wird aufgehoben.");
 	log("ZAUBERSTOPP hebt " + spec(c.id).name + " auf.");
 	flash(1 - state.turn, k);
@@ -4522,7 +4559,7 @@ const ACT = {
 		setMode("t:glitch", "Wähle eine gegnerische Kreatur.");
 	},
 	recover() {
-		let i = state.discard.findIndex((c) => c.kind === "spell");
+		const all = state.discard.map((c, j) => (c.kind === "spell" ? j : -1)).filter((j) => j >= 0); let i = all.length ? all[Math.floor(Math.random() * all.length)] : -1;
 		if (i < 0) return;
 		let s = SEL();
 		current().hand.push(state.discard.splice(i, 1)[0]);
@@ -5605,7 +5642,7 @@ for (const [id, t] of Object.entries({ zombiekatze: "Kommt wieder, wenn gerade f
 let playAt = 0;
 function showPlay(kind, id, pi) {
 	const now = Date.now(); playAt = Math.max(now, playAt);
-	setTimeout(() => {
+	setTimeout(function draw() { if (document.querySelector(".evbig")) return setTimeout(draw, 250);
 		const c = spec(id), d = document.createElement("div");
 		d.className = "playcard " + kind + " p" + pi;
 		d.innerHTML = "<small>" + (pi ? "Rot" : "Blau") + " · " + (kind === "spell" ? "Zauber" : "Trick!") + "</small><i>" + (EMO[id] || "✨") + "</i><b>" + c.name + "</b><span>" + (KURZ[id] || c.desc || "") + "</span>";
@@ -5629,7 +5666,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v66 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v70 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -5797,7 +5834,7 @@ for (const x of [...defs, ...specials]) { const emo = EMO[x.id], im = new Image(
 for (const [el, file] of [[document.querySelector("#menuBox .brand"), "logo_big"], [document.querySelector("#modeSel .brand"), "logo_small"], [$("menuBtn"), "logo_small"]]) {
 	if (!el) continue;
 	const im = new Image(); im.alt = "All Oddz"; im.className = "logo " + file;
-	im.onload = () => { el.textContent = el.id === "menuBtn" ? "☰ " : ""; el.appendChild(im); };
+	const txt = el.textContent; im.onerror = () => (el.textContent = txt); el.textContent = el.id === "menuBtn" ? "☰ " : ""; el.appendChild(im);
 	im.src = "bilder/" + file + ".png";
 }
 /* Zweispieler: erst Replay, dann Zugwechsel; fließend ohne Zwischenklicks */
@@ -5823,8 +5860,8 @@ function play(frames, o) {
 	let t, i = 0, seen = frames[0]?.n || 0, ev = [];
 	const steps = [];
 	frames.slice(1).forEach((f) => {
-		ev = ev.concat(f.ev.filter((e) => e.atk || e.card || e.fx));
-		const text = (g.full || []).slice(seen, f.n).map((x) => x.replace(/^R\d+ \S+: /, "")); seen = f.n;
+		ev = ev.concat(f.ev.filter((e) => e.atk || e.card || e.fx || e.arrow));
+		const text = (g.full || []).slice(seen, f.n).filter((x) => !/leere Hand/i.test(x)).map((x) => x.replace(/^R\d+ \S+: /, "")); seen = f.n;
 		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
 	});
 	replaying = true;
@@ -5849,12 +5886,20 @@ function play(frames, o) {
 		const f = steps[i++];
 		if (!f) return done();
 				calmHearts(); o.querySelector("span").innerHTML =  short(f.text.join(" "));
-		const trick = f.ev.some((e) => e.card && e.card[0] === "trick");
-		if (trick) f.ev.forEach((e) => e.fx && window[e.fx[0]](...e.fx[1].slice(0, -1), ""));
-		const cards = f.ev.filter((e) => e.card).sort((x, y) => (x.card[1] === "konter") - (y.card[1] === "konter"));
-		const lead = trick ? 900 + cards.length * 1500 : 0;
-		if (trick) setTimeout(() => replaying && cards.forEach((e) => showPlay(...e.card)), 900);
-		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.card && !trick) showPlay(...e.card); if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead);
+		const counter = (c) => /^(konter|gruen|zauberstopp)$/.test(c.card[1]);
+		const cards = f.ev.filter((e) => e.card).sort((x, y) => counter(x) - counter(y));
+		const arrow = f.ev.find((e) => e.arrow);
+		if (arrow) fxAttack(...arrow.arrow, "");
+		const start = arrow ? 900 : 0, lead = cards.length ? start + cards.length * 1900 : 0;
+		
+		if (arrow && !f.ev.some((e) => e.fx)) { const [, pi, c, r] = arrow.arrow, box = document.querySelector(`.slot[data-p="${1 - pi}"][data-c="${c}"][data-r="${r}"]`)?.getBoundingClientRect(); setTimeout(() => replaying && blocked(box), lead); }
+		cards.forEach((e, n) => setTimeout(() => {
+			if (!replaying) return;
+			const [kind, id] = e.card;
+			clearCards(); showPlay(...e.card);
+			if (kind === "trick") notify("trick", /^(konter|gruen|zauberstopp)$/.test(id) ? "↩️ KONTER!" : "🪤 TRICK AUSGELÖST!", spec(id).name);
+		}, start + n * 1900));
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead);
 	};
 	t = setTimeout(step, 900);
 }
@@ -5933,7 +5978,7 @@ if (!AI && !replaying) {
 		const sig = JSON.stringify(state.players.map((p) => [p.hp, p.board.map((c) => [c.front?.id, c.front?.level, c.support?.id, c.support?.level, c.equip])]));
 		if (sig !== state.frameSig || state.pend?.length) { (state.frames || (state.frames = [])).push({ p: copyBoards(), ev: state.pend || [] }); state.frameSig = sig; state.pend = []; }
 	}
-document.querySelectorAll("button, .herocard, .banner, .accessory").forEach((el) => {
+document.querySelectorAll("button:not(.accessory), .herocard, .banner").forEach((el) => {
 		el.style.removeProperty("box-shadow");
 		const cs = getComputedStyle(el), m = cs.backgroundColor.match(/[\d.]+/g);
 		if (!m || m[3] === "0" || cs.boxShadow === "none" || el.matches(".chosen, .sel, [data-hero].sel")) return;
@@ -5972,29 +6017,6 @@ for (const file of ["appicon-180.png", "appicon-192.png", "appicon.png", "appico
 	im.src = file;
 }
 
-/* v57: Trick löst sichtbar erst nach dem Angriffspfeil aus */
-{
-	let queue = null;
-	const later = (name) => {
-		const base = window[name];
-		window[name] = function (...a) { if (queue) { queue.push([name, a]); return; } return base.apply(this, a); };
-	};
-	["render", "showPlay", "notify", "fxAttack"].forEach(later);
-	const attack = window.doAttack;
-	window.doAttack = function (tc, tr) {
-		const S = (state.selectedCreatures || []).map((q) => ({ ...q })), pi = state.turn;
-		if (!S.length || !state.players[1 - pi].board[tc]?.trick) return attack.apply(this, arguments);
-		queue = [];
-		let out, q;
-		try { out = attack.apply(this, arguments); } finally { q = queue; queue = null; }
-		const flush = () => q.forEach(([n, a]) => window[n](...a));
-		if (!q.some(([n, a]) => n === "showPlay" && a[0] === "trick")) { flush(); return out; }
-		const was = replaying; replaying = true; fxAttack(S, pi, tc, tr, ""); replaying = was;
-		const block = document.createElement("div"); block.style.cssText = "position:fixed;inset:0;z-index:300"; document.body.appendChild(block);
-		setTimeout(() => { block.remove(); flush(); }, 900);
-		return out;
-	};
-}
 /* Tutorial in zwei Teilen mit Haken */
 {
 	const all = TUT[0][1], cut = all.findIndex((x) => x.t.startsWith("Jede Spalte hat Front"));
@@ -6067,7 +6089,7 @@ msg = function (t) {
 	if (/^Zauber werden über/.test(t) && (state.mode !== "play" || hc)) t = "Wähle ein geeignetes Ziel.";
 	msg58(t);
 	if (replaying || $("handover") || (AI && state.turn === 1)) return;
-	if (/deinen Helden|aufgehoben|am Zug|Protokoll kopiert/.test(t) || (state.mode === "attack" && /^Wähle/.test(t))) return;
+	if (/ATK \d|deinen Helden|aufgehoben|am Zug|Protokoll kopiert/.test(t) || (state.mode === "attack" && /^Wähle/.test(t))) return;
 	if (!/(keine?n? |nicht|nichts|kann|kämpft|geschützt|leer|durch e|gehört|kostet|belegt|Dort |nur |Nur |Handlimit|braucht|Pro Zug|Opfergabe|Provokation|^Wähle|^Jetzt|^Zauber)/i.test(t)) return;
 	let w = $("warn");
 	if (!w) { w = document.createElement("div"); w.id = "warn"; document.body.appendChild(w); }
@@ -6107,8 +6129,7 @@ const render58 = render;
 render = function () {
 if (!replaying) for (const p of state.players || []) for (const c of p.board || []) for (const r of ["front", "support"]) {
 		const k = c[r];
-		if (k && def(k.id).ability === "bubble" && k.bubRow !== r) { k.bubRow = r; k.bubN = 3; }
-	}
+		if (k && def(k.id).ability === "bubble" && k.bubRow !== r) { k.bubRow = r; k.bubN = 3; k.bubSkip = state.players.indexOf(p) !== state.turn; } }
 const out = render58.apply(this, arguments);
 const u2 = handCard()?.id === "umleitung2";
 document.body.classList.toggle("u2", u2);
@@ -6212,5 +6233,148 @@ const aiStep65 = aiStep;
 aiStep = function () {
 	if (AI && state.turn === 1 && !state.gameOver && aiExtra()) return;
 	return aiStep65.apply(this, arguments);
+};
+
+/* v67 */
+specials.push({ id: "kissen", name: "Kissenburg", kind: "trick", desc: "Wehrt einen Angriff auf deinen Helden vollständig ab." });
+EMO.kissen = "🏰"; KURZ.kissen = "Schützt den Helden";
+for (const d of defs) if (!d.hero && d.min >= 2) { const l = d.levels[d.min]; d.levels[d.min - 1] = { ...l, a: Math.max(0, l.a - 1), d: Math.max(1, l.d - 1) }; d.min -= 1; }
+const aiExtra66 = aiExtra;
+aiExtra = function () {
+	const p = current(), foe = enemy();
+	const tc = foe.board.findIndex((c) => c.front?.hero);
+	if (tc >= 0) {
+		const ready = [];
+		p.board.forEach((col, c) => ["front", "support"].forEach((r) => { if (col[r] && canAttack(p, c, r)) ready.push({ c, r, a: stats(col[r], col).a }); }));
+		const two = ready.sort((x, y) => y.a - x.a).slice(0, 2);
+		if (two.reduce((n, x) => n + x.a, 0) > stats(foe.board[tc].front, foe.board[tc]).d) {
+			state.selectedCreatures = two.map(({ c, r }) => ({ c, r })); state.mode = "attack";
+			doAttack(tc, "front");
+			if (!state.selectedCreatures.length) { if (!state.gameOver) { state.busy = true; showAi("Greift den Helden an", ""); } return true; }
+			state.selectedCreatures = []; state.mode = "play";
+		}
+	}
+	return aiExtra66();
+};
+/* Niederlage: zerbröselnder Keks */
+const gameWin66 = gameWin;
+gameWin = function () {
+	const out = gameWin66.apply(this, arguments);
+	if (AI && state.turn === 1) {
+		document.body.classList.add("lost");
+		const o = document.createElement("div"); o.id = "crumble";
+		o.innerHTML = "<i class='big'>🍪</i>" + Array.from({ length: 28 }, (_, i) => "<i style='--x:" + Math.round(Math.random() * 90 - 45) + "vw;--r:" + Math.round(Math.random() * 720 - 360) + "deg;animation-delay:" + (0.9 + (i % 7) * 0.08) + "s'>•</i>").join("");
+		document.body.appendChild(o); setTimeout(() => o.remove(), 3800);
+	}
+	return out;
+};
+/* Gegnerische Handkarten und Zielfelder beim Spaltenwechsel */
+const render66 = render;
+render = function () {
+	const out = render66.apply(this, arguments);
+	if (!state.gameOver) document.body.classList.remove("lost");
+	const me = AI ? 0 : state.turn, foe = state.players?.[1 - me];
+	const av = document.querySelector('[data-hero="' + (1 - me) + '"] .hav');
+	if (av && foe?.hand) {
+		av.dataset.n = foe.hand.length;
+		if (window.handN !== undefined && window.handN !== 1 - me + ":" + foe.hand.length) av.classList.add("bump");
+		window.handN = 1 - me + ":" + foe.hand.length;
+	}
+	const from = state.mode === "move" ? SEL() : state.mode === "moveSpell" ? state.moveFrom : null;
+	document.body.classList.toggle("mv", !!from);
+	if (from) for (const d of [-1, 1]) {
+		const col = current().board[from.c + d];
+		if (col && (state.mode === "move" || !col[from.r])) document.querySelector(`.slot[data-p="${state.turn}"][data-c="${from.c + d}"][data-r="${from.r}"]`)?.classList.add("mvok");
+	}
+	return out;
+};
+
+/* v68: Zauber und Tricks laufen gestuft ab: (Pfeil) - Karte - Pause - Wirkung */
+{
+	let stage = null, pending = false;
+	const hold = (name) => {
+		const base = window[name];
+		window[name] = function (...a) { if (stage) { stage.q.push([name, a]); return; } return base.apply(this, a); };
+	};
+	["render", "showPlay", "notify", "flash", "fxAttack", "fxHero"].forEach(hold);
+	const play68 = () => {
+		const { q, arrow, spell } = stage; stage = null;
+		const groups = [], rest = [];
+		for (const x of q) {
+			if (x[0] === "showPlay") groups.push([x]);
+			else if ((x[0] === "notify" || x[0] === "flash") && groups.length) groups[groups.length - 1].push(x);
+			else rest.push(x);
+		}
+		const run = (list) => list.forEach(([n, a]) => window[n](...a));
+		const early = q.filter(([n]) => n === "notify" || n === "flash").filter((x) => !groups.some((g) => g.includes(x)) && !rest.includes(x));
+		rest.push(...early);
+		const hasTrick = groups.some((g) => g[0][1][0] === "trick");
+		if (!groups.length) return run(rest);
+		/* Meldungen, die vor der ersten Karte kamen, gehören zum ersten Trick */
+		const pre = rest.filter(([n, a]) => (n === "notify" && /Trick|KONTER|GRÜN|stopp/i.test(a[0] + a[1])) || n === "flash");
+		if (pre.length) { groups[0].push(...pre); pre.forEach((x) => rest.splice(rest.indexOf(x), 1)); }
+		if (spell && hasTrick && !groups.some((g) => g[0][1][0] === "spell")) groups.push([["showPlay", spell]]);
+		groups.sort((a, b) => (b[0][1][0] === "spell") - (a[0][1][0] === "spell"));
+		const bot = AI && state.turn === 1, gap = bot ? 1900 : 1400;
+		let start = 0;
+		if (arrow && hasTrick) {
+			const was = replaying; replaying = true; fxAttack(...arrow, ""); replaying = was;
+			if (!AI && !was) (state.pend || (state.pend = [])).push({ arrow });
+			start = bot ? 900 : 600;
+		}
+		const at = arrow && hasTrick ? document.querySelector(`.slot[data-p="${1 - arrow[1]}"][data-c="${arrow[2]}"][data-r="${arrow[3]}"]`)?.getBoundingClientRect() : null;
+		pending = true;
+		const block = document.createElement("div"); block.style.cssText = "position:fixed;inset:0;z-index:300"; document.body.appendChild(block);
+		groups.forEach((g, n) => setTimeout(() => { clearCards(); run(g); }, start + n * gap));
+		setTimeout(() => { pending = false; block.remove(); clearCards(); run(rest); if (at && !rest.some(([n]) => n === "fxAttack")) blocked(at); }, start + groups.length * gap);
+	};
+	const staged = (name, before) => {
+		const base = window[name];
+		window[name] = function (...a) {
+			if (replaying) return base.apply(this, a);
+			if (pending && name === "aiStep") { setTimeout(() => window.aiStep(), 600); return; }
+			const outer = !stage;
+			if (outer) stage = { q: [], arrow: null };
+			if (before) before(a);
+			if (name === "useSpell" || name === "onSlot") { const hc = handCard(); if (hc?.kind === "spell") stage.spell = ["spell", hc.id, state.turn]; }
+			const from = state.moveFrom;
+			try { return base.apply(this, a); } finally { if (name === "onSlot" && state.moveFrom !== from) window.render(); if (outer) play68(); }
+		};
+	};
+	staged("doAttack", ([tc, tr]) => { const S = (state.selectedCreatures || []).map((x) => ({ ...x })); if (S.length) stage.arrow = [S, state.turn, tc, tr]; });
+	["heroAttack", "useSpell", "onSlot", "aiStep"].forEach((n) => staged(n));
+}
+/* Protokoll lesbarer */
+const log67 = log;
+log = function (t) {
+	if (/verliert 0 LP/.test(t)) return;
+	return log67(String(t).replace(/Der\/die\/das Frisbee/g, "Frisbee").replace("Angriff mit 999 besiegt", "Wespenstich besiegt"));
+};
+
+/* v69: deutliches Zeichen, wenn ein Angriff abgewehrt wird */
+function blocked(rect) { floatAt(rect, "🚫", "block"); }
+
+/* v70 */
+function clearCards() { playAt = 0; document.querySelectorAll(".playcard, #fxbox .fx.trick, #fxbox .fx.counter").forEach((e) => e.remove()); }
+/* Karte zur Seite des legenden Spielers rücken */
+new MutationObserver((list) => {
+	for (const m of list) for (const el of m.addedNodes) {
+		if (!el.classList?.contains("playcard")) continue;
+		const [up, low] = [...document.querySelectorAll(".boards .player")].map((p) => p.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+		if (!low) continue;
+		const own = el.classList.contains("p" + (AI ? 0 : state.turn));
+		el.style.setProperty("top", zoomBox().y(own ? low.top + 100 : up.bottom - 100) + "px", "important");
+	}
+}).observe(document.body, { childList: true });
+/* Ungenutzte Heldenfähigkeit blinkt zu Beginn des eigenen Zugs */
+let blinkKey = "", blinkEnd = 0;
+const render69 = render;
+render = function () {
+	const out = render69.apply(this, arguments);
+	const key = state.turn + ":" + state.turnNo;
+	if (!replaying && !state.pick && key !== blinkKey) { blinkKey = key; blinkEnd = Date.now() + 2600; }
+	if (Date.now() < blinkEnd && !(AI && state.turn === 1))
+		for (const el of document.querySelectorAll('[data-hero="' + state.turn + '"] *')) if (el.textContent.trim() === "✦") el.classList.add("blink70");
+	return out;
 };
 </script></body></html>
