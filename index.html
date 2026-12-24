@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.70</title>
+<title>All Oddz – Prototyp 0.72</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -776,6 +776,9 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 .playerhead, .herocard, .hav { overflow: visible !important; }
 .blink70 { display: inline-block; animation: blink70 .5s ease-in-out 5; }
 @keyframes blink70 { 50% { scale: 2; opacity: .35; } }
+
+.blink70 { animation: blink71 .5s ease-in-out 5 !important; }
+@keyframes blink71 { 50% { opacity: .25; text-shadow: 0 0 6px #ffb300, 0 0 3px #ffb300; } }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -801,12 +804,12 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
    · Eingabe (onSlot, playCard, ACT) · Darstellung (render, slotHTML, creatureHTML) · Computer (aiStep) · Effekte (Animationen am Dateiende) */
 const defs = [
 {id:"heissluft",name:"Heißluft-Hering",type:"Himmel",levels:[{a:1,d:3},{a:2,d:5},{a:3,d:6}],desc:"Redet viel. Schwebt noch mehr."},
-{id:"rabe",name:"Regenschirm-Rabe",type:"Himmel",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Klaut Regenschirme. Gibt sie nie zurück."},
+{id:"rabe",name:"Schirmrabe",type:"Himmel",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Klaut Regenschirme. Gibt sie nie zurück."},
 {id:"windbeutel",name:"Windbeutel",type:"Himmel",levels:[{a:1,d:2},{a:3,d:3},{a:4,d:4}],desc:"Hohl, aber sehr stolz."},
-{id:"biber",name:"Badewannen-Biber",type:"Wasser",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:6}],desc:"Baut Dämme. Aus Schaum."},
+{id:"biber",name:"Bade-Biber",type:"Wasser",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:6}],desc:"Baut Dämme. Aus Schaum."},
 {id:"schwamm",name:"Spülschwamm",type:"Wasser",levels:[{a:0,d:4},{a:1,d:6},{a:2,d:8}],desc:"Nimmt alles persönlich."},
-{id:"uhu",name:"Schlafmangel-Uhu",type:"Schatten",levels:[{a:2,d:2},{a:3,d:3},{a:5,d:3}],desc:"Ist nachts wach. Tagsüber auch."},
-{id:"stinktier",name:"Staubwolken-Stinktier",type:"Schatten",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:5}],desc:"Riecht nach Ärger."},
+{id:"uhu",name:"Schlafloser Uhu",type:"Schatten",levels:[{a:2,d:2},{a:3,d:3},{a:5,d:3}],desc:"Ist nachts wach. Tagsüber auch."},
+{id:"stinktier",name:"Staubiges Stinktier",type:"Schatten",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:5}],desc:"Riecht nach Ärger."},
 {id:"bueroklammer",name:"Verirrte Büroklammer",type:"Freigeist",levels:[{a:1,d:1},{a:2,d:3},{a:4,d:3}],desc:"Hält nichts zusammen. Außer sich."},
 {id:"teekessel",name:"Tobender Kessel",type:"Freigeist",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:5}],desc:"Pfeift auf alle Regeln."},
 {id:"kuehlschrank",name:"Kühlschrank mit Geheimnis",type:"Freigeist",levels:[{a:0,d:4},{a:1,d:5},{a:2,d:7}],desc:"Licht an, Tür zu, keiner weiß mehr."},
@@ -816,7 +819,7 @@ const defs = [
 {id:"krabbe",name:"Kronleuchter-Krabbe",type:"Licht",levels:[{a:1,d:3},{a:3,d:3},{a:4,d:5}],desc:"Hängt gern herum."},
 	{
 		id: "spendendose",
-		name: "Gefräßige Spendendose",
+		name: "Gefräßige Keksdose",
 		type: "Schatten",
 		levels: [
 			{ a: 2, d: 3 },
@@ -999,7 +1002,7 @@ const defs = [
 	},
 	{
 		id: "taschenspiegel",
-		name: "Taschenspiegel-Tukan",
+		name: "Taschenspiel-Tukan",
 		type: "Licht",
 		levels: [
 			{ a: 2, d: 2 },
@@ -1177,7 +1180,7 @@ const defs = [
 	},
 	{
 		id: "hamster",
-		name: "Hamster im Laufrad",
+		name: "Hamster mit Laufrad",
 		type: "Unterwelt",
 		levels: [
 			{ a: 1, d: 3 },
@@ -1539,7 +1542,7 @@ defs.push(
 			{ a: 1, d: 4 },
 			{ a: 2, d: 5 },
 		],
-		desc: "Passiv: Zu Beginn deines Zuges +1 Keks. Gräbt nach Gold, findet meist Socken.",
+		desc: "Passiv: Zu Beginn deines Zuges +1 Keks. Sucht Gold, findet meist Kekse.",
 		ability: "income",
 	},
 );
@@ -1646,7 +1649,7 @@ spec("umleitung").name = "Kleine Umleitung";
 defs.push(
 	{
 		id: "bagel",
-		name: "Schwebender Bagel",
+		name: "Heiliger Bagel",
 		type: "Himmel",
 		levels: [
 			{ a: 1, d: 2 },
@@ -1668,14 +1671,14 @@ defs.push(
 	},
 	{
 		id: "dachs",
-		name: "Müder Dachs",
+		name: "Depri-Dachs",
 		type: "Unterwelt",
 		levels: [
 			{ a: 1, d: 4 },
 			{ a: 2, d: 5 },
 			{ a: 3, d: 5 },
 		],
-		desc: "Hat heute schon genug getan.",
+		desc: "Steht auf. Theoretisch.",
 	},
 	{
 		id: "lurch",
@@ -1767,7 +1770,7 @@ defs.push(
 	},
 	{
 		id: "wespe",
-		name: "Wespe auf Mission",
+		name: "Killerwespe",
 		type: "Himmel",
 		levels: [
 			{ a: 1, d: 1 },
@@ -1879,14 +1882,14 @@ defs.push(
 	},
 	{
 		id: "socke",
-		name: "Rachsüchtige Socke",
+		name: "Rüben-Rächer",
 		type: "Schatten",
 		levels: [
 			{ a: 2, d: 1 },
 			{ a: 3, d: 2 },
 			{ a: 5, d: 2 },
 		],
-		desc: "Seit der letzten Wäsche nicht mehr ganz sie selbst.",
+		desc: "Wurde einmal zu oft gerieben.",
 	},
 	{
 		id: "chili",
@@ -2226,7 +2229,7 @@ schatzkarte:"🗺️",rueckenwind:"🌬️",springflut:"🌊",schnaeppchen:"🛍
 	pudding: "🍮",
 	giraffe: "🦒",
 	zahnbuerste: "🪥",
-	socke: "🧦",
+	socke: "🥕",
 	chili: "🌶️",
 	h_hildegard: "🐧",
 	h_quack: "🧅",
@@ -2516,8 +2519,8 @@ const FLX = Object.assign({}, FL, {
 	zombiekatze: "Kommt wieder – genau wenn man sauber gemacht hat.",
 	stein: "Hat schon bessere Tage gesehen – und überlebt sie alle.",
 	zwerg: " Hat schon alles gesehen, vor allem Nachbarn.",
-	maulwurf: "Gräbt nach Gold, findet meist Socken.",
-	dachs: "Hat heute schon genug getan.",
+	maulwurf: "Sucht Gold, findet meist Kekse.",
+	dachs: "Steht auf. Theoretisch.",
 	lurch: "Leuchtet im Dunkeln. Und im Hellen.",
 	kellergeist: "Sucht seit Jahren den passenden Keller.",
 	fee: "Wünscht sich eine neue Batterie.",
@@ -4395,7 +4398,7 @@ function render() {
 				0,
 				"Schon benutzt oder kein Zauber im Ablagestapel.",
 			);
-		if (a === "weaken") A += B("weaken", "Gegner schwächen", !cr.abilityUsed, 0, "Heute schon benutzt.");
+		if (a === "weaken") A += B("weaken", "Betrug", !cr.abilityUsed, 0, "Heute schon benutzt.");
 		if (a === "blind") A += B("blind", "Blendlicht", !cr.abilityUsed, 0, "Heute schon benutzt.");
 		if (a === "glitch") A += B("glitch", "Täuschung", !cr.abilitySpent, 0, "Schon benutzt.");
 	}
@@ -4542,7 +4545,7 @@ const ACT = {
 		state.selectedField = null;
 		render();
 	},
-	cast: useSpell,
+	cast: () => useSpell(),
 	attack() {
 		setMode("attack", "Wähle ein gegnerisches Ziel");
 	},
@@ -5666,7 +5669,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v70 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v72 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -5852,18 +5855,19 @@ function play(frames, o) {
 	const done = () => {
 		clearTimeout(t); o.remove(); document.body.classList.remove("replay");
 		real.forEach((x, i) => Object.assign(g.players[i], x)); g.turn = old; g.busy = false;
-		endTurn45(); replaying = false;
+		window.evLog = []; endTurn45(); replaying = false; setTimeout(() => { blinkKey = ""; render(); }, 60);
 		g.seenN = (g.full || []).length; g.pend = [];
-		g.frames = [{ p: g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))), ev: [], n: g.seenN }];
+		g.frames = [{ p: g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))), ev: window.evLog.map((id) => ({ event: id })), n: g.seenN }];
 	};
 	const real = g.players.map((p) => ({ board: p.board, hp: p.hp }));
-	let t, i = 0, seen = frames[0]?.n || 0, ev = [];
+	let t, i = 0, seen = frames[0]?.n || 0, ev = (frames[0]?.ev || []).filter((e) => e.event);
 	const steps = [];
 	frames.slice(1).forEach((f) => {
-		ev = ev.concat(f.ev.filter((e) => e.atk || e.card || e.fx || e.arrow));
+		ev = ev.concat(f.ev.filter((e) => e.atk || e.card || e.fx || e.arrow || e.event));
 		const text = (g.full || []).slice(seen, f.n).filter((x) => !/leere Hand/i.test(x)).map((x) => x.replace(/^R\d+ \S+: /, "")); seen = f.n;
 		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
 	});
+	if (ev.length) steps.push({ p: frames[frames.length - 1].p, ev, text: [] });
 	replaying = true;
 	if (!steps.length) return done();
 	o.className = "watch"; o.innerHTML = "<div class='rbar'><span></span><button class='rx' aria-label='Überspringen'>✕</button></div>";
@@ -5885,21 +5889,26 @@ function play(frames, o) {
 	const step = () => {
 		const f = steps[i++];
 		if (!f) return done();
-				calmHearts(); o.querySelector("span").innerHTML =  short(f.text.join(" "));
+				calmHearts(); const box = o.querySelector("span"), late = /TRICK|KONTER|GRÜN|stopp|wirkungslos/i;
+		const spellCard = f.ev.find((e) => e.card && e.card[0] === "spell"), trickCard = f.ev.some((e) => e.card && e.card[0] === "trick");
+		box.innerHTML = !trickCard ? short(f.text.join(" ")) : spellCard ? "Zauber: " + spec(spellCard.card[1]).name : short(f.text.filter((x) => !late.test(x)).join(" "));
+		const events = f.ev.filter((e) => e.event);
+		events.forEach((e) => { eventCard(e.event); box.innerHTML = "Ereignis: " + spec(e.event).name; });
 		const counter = (c) => /^(konter|gruen|zauberstopp)$/.test(c.card[1]);
 		const cards = f.ev.filter((e) => e.card).sort((x, y) => counter(x) - counter(y));
 		const arrow = f.ev.find((e) => e.arrow);
 		if (arrow) fxAttack(...arrow.arrow, "");
 		const start = arrow ? 900 : 0, lead = cards.length ? start + cards.length * 1900 : 0;
 		
-		if (arrow && !f.ev.some((e) => e.fx)) { const [, pi, c, r] = arrow.arrow, box = document.querySelector(`.slot[data-p="${1 - pi}"][data-c="${c}"][data-r="${r}"]`)?.getBoundingClientRect(); setTimeout(() => replaying && blocked(box), lead); }
+		if (arrow && !f.ev.some((e) => e.fx)) { const at = attackerRects(arrow.arrow); setTimeout(() => replaying && at.forEach(blocked), lead); }
 		cards.forEach((e, n) => setTimeout(() => {
 			if (!replaying) return;
 			const [kind, id] = e.card;
 			clearCards(); showPlay(...e.card);
+			if (kind === "trick") { const re = /^(konter|gruen|zauberstopp)$/.test(id) ? /KONTER|GRÜN|stopp|wirkungslos/i : /TRICK/i; box.innerHTML = f.text.find((x) => re.test(x)) || spec(id).name; }
 			if (kind === "trick") notify("trick", /^(konter|gruen|zauberstopp)$/.test(id) ? "↩️ KONTER!" : "🪤 TRICK AUSGELÖST!", spec(id).name);
 		}, start + n * 1900));
-		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead);
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead + (events.length ? 2600 : 0));
 	};
 	t = setTimeout(step, 900);
 }
@@ -6322,11 +6331,11 @@ render = function () {
 			if (!AI && !was) (state.pend || (state.pend = [])).push({ arrow });
 			start = bot ? 900 : 600;
 		}
-		const at = arrow && hasTrick ? document.querySelector(`.slot[data-p="${1 - arrow[1]}"][data-c="${arrow[2]}"][data-r="${arrow[3]}"]`)?.getBoundingClientRect() : null;
+		const at = arrow && hasTrick ? attackerRects(arrow) : null;
 		pending = true;
 		const block = document.createElement("div"); block.style.cssText = "position:fixed;inset:0;z-index:300"; document.body.appendChild(block);
 		groups.forEach((g, n) => setTimeout(() => { clearCards(); run(g); }, start + n * gap));
-		setTimeout(() => { pending = false; block.remove(); clearCards(); run(rest); if (at && !rest.some(([n]) => n === "fxAttack")) blocked(at); }, start + groups.length * gap);
+		setTimeout(() => { pending = false; block.remove(); clearCards(); run(rest); if (at && !rest.some(([n]) => n === "fxAttack")) at.forEach(blocked); }, start + groups.length * gap);
 	};
 	const staged = (name, before) => {
 		const base = window[name];
@@ -6377,4 +6386,23 @@ render = function () {
 		for (const el of document.querySelectorAll('[data-hero="' + state.turn + '"] *')) if (el.textContent.trim() === "✦") el.classList.add("blink70");
 	return out;
 };
+
+/* v71 */
+window.evLog = [];
+function attackerRects([S, pi]) { return S.map((q) => document.querySelector(`.slot[data-p="${pi}"][data-c="${q.c}"][data-r="${q.r}"]`)?.getBoundingClientRect()).filter(Boolean); }
+const eventCard70 = eventCard;
+eventCard = function (id) {
+	if (!AI) { if (replaying) window.evLog.push(id); else rec({ event: id }); }
+	return eventCard70.apply(this, arguments);
+};
+const endTurn70 = endTurn;
+endTurn = function () {
+	const out = endTurn70.apply(this, arguments);
+	if (AI) setTimeout(() => { blinkKey = ""; render(); }, 100);
+	return out;
+};
+
+/* Fähigkeiten im Protokoll beim Namen nennen */
+const log71 = log;
+log = function (t) { return log71(String(t).replace("Fähigkeit (weaken)", "Betrug").replace("Fähigkeit (blind)", "Blendlicht")); };
 </script></body></html>
