@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.72</title>
+<title>All Oddz – Prototyp 0.73</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -779,6 +779,27 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 
 .blink70 { animation: blink71 .5s ease-in-out 5 !important; }
 @keyframes blink71 { 50% { opacity: .25; text-shadow: 0 0 6px #ffb300, 0 0 3px #ffb300; } }
+
+#aiBox:not([hidden]) { padding: 3px 12px !important; min-height: 0 !important; height: auto !important; gap: 8px; }
+#aiT, #aiT * { margin: 0 !important; padding: 0 !important; line-height: 1.25 !important; }
+#aiBtn { height: 30px !important; width: 30px !important; }
+#crumble { pointer-events: auto !important; background: #f5f1e8; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 24px; animation: in73 .3s both; }
+#crumble .cookie { position: relative; width: 200px; height: 200px; animation: gone73 .4s 2.7s forwards; }
+#crumble .cookie::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 35%, #5a3418 0 13px, transparent 14px), radial-gradient(circle at 65% 25%, #5a3418 0 10px, transparent 11px), radial-gradient(circle at 70% 62%, #5a3418 0 15px, transparent 16px), radial-gradient(circle at 36% 72%, #5a3418 0 11px, transparent 12px), radial-gradient(circle at 48% 48%, #5a3418 0 7px, transparent 8px), radial-gradient(circle at 40% 35%, #eec07a, #c98d45); box-shadow: inset 0 -8px 0 #0002; }
+#crumble .cookie b { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #f5f1e8; scale: 0; animation: bite73 .25s forwards; }
+#crumble .cookie b:nth-child(1) { right: -30px; top: -14px; animation-delay: .6s; }
+#crumble .cookie b:nth-child(2) { right: -36px; top: 58px; animation-delay: 1.3s; }
+#crumble .cookie b:nth-child(3) { left: 34px; top: -40px; width: 120px; height: 120px; animation-delay: 1.9s; }
+#crumble .cookie b:nth-child(4) { left: -20px; bottom: -34px; width: 150px; height: 150px; animation-delay: 2.4s; }
+#crumble .cookie s { position: absolute; top: 150px; width: 9px; height: 8px; border-radius: 40%; background: #b9813f; opacity: 0; animation: crumb73 1s ease-in forwards; z-index: 2; }
+#crumble p { margin: 0; font: 900 30px sans-serif; color: #303b4a; text-align: center; opacity: 0; animation: in73 .4s 2.8s forwards; }
+#crumble p small { display: block; font-size: 16px; font-weight: 700; margin-top: 6px; }
+@keyframes in73 { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bite73 { to { scale: 1; } }
+@keyframes gone73 { to { opacity: 0; scale: .6; } }
+@keyframes crumb73 { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 1; translate: var(--x) 90px; } }
+#disc .rbox { overflow: visible !important; }
+#discClose { position: sticky; top: 8px; float: right; z-index: 5; width: 36px; height: 36px; margin: -6px -6px 0 8px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #6b7280; font-size: 18px; box-shadow: 0 2px 0 #303b4a24; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -2456,7 +2477,7 @@ krabbe:"Hängt gern herum.",
 	pudding: "Wackelt, aber hält.",
 	giraffe: "Sieht alles. Von oben. Seit gestern.",
 	zahnbuerste: "Zweimal täglich. Gegen Feinde.",
-	socke: "Ihr Gegenstück ist verschollen.",
+	socke: "Wurde einmal zu oft gerieben.",
 	chili: "Scharf, aber ehrlich.",
 	spendendose: "Frisst Karten. Gibt nichts zurück.",
 	moebel: "Steht nie lange am selben Platz.",
@@ -5669,7 +5690,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v72 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v73 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -6273,7 +6294,7 @@ gameWin = function () {
 		document.body.classList.add("lost");
 		const o = document.createElement("div"); o.id = "crumble";
 		o.innerHTML = "<i class='big'>🍪</i>" + Array.from({ length: 28 }, (_, i) => "<i style='--x:" + Math.round(Math.random() * 90 - 45) + "vw;--r:" + Math.round(Math.random() * 720 - 360) + "deg;animation-delay:" + (0.9 + (i % 7) * 0.08) + "s'>•</i>").join("");
-		document.body.appendChild(o); setTimeout(() => o.remove(), 3800);
+		document.body.appendChild(o); setTimeout(() => o.remove(), 5000);
 	}
 	return out;
 };
@@ -6405,4 +6426,17 @@ endTurn = function () {
 /* Fähigkeiten im Protokoll beim Namen nennen */
 const log71 = log;
 log = function (t) { return log71(String(t).replace("Fähigkeit (weaken)", "Betrug").replace("Fähigkeit (blind)", "Blendlicht")); };
+
+/* v73: Niederlage - der Keks wird in Bissen aufgefuttert */
+new MutationObserver((list) => {
+	for (const m of list) for (const o of m.addedNodes) {
+		if (o.id !== "crumble") continue;
+		const crumbs = Array.from({ length: 18 }, (_, i) => "<s style='left:" + (40 + Math.random() * 130) + "px;--x:" + Math.round(Math.random() * 80 - 40) + "px;animation-delay:" + (0.7 + (i % 3) * 0.8) + "s'></s>").join("");
+		o.innerHTML = "<div class='cookie'><b></b><b></b><b></b><b></b>" + crumbs + "</div><p>Aufgefuttert!<small>Rot hat gewonnen.</small></p>";
+		o.onclick = () => o.remove();
+		/* die alte Entfernung nach 3,8 s reicht für die neue Abfolge */
+	}
+}).observe(document.body, { childList: true });
+/* Ablage: X oben rechts */
+{ const b = $("discClose"); b.textContent = "✕"; b.className = ""; b.removeAttribute("style"); b.setAttribute("aria-label", "Schließen"); b.parentElement.prepend(b); }
 </script></body></html>
