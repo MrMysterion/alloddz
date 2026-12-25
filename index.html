@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.73</title>
+<title>All Oddz – Prototyp 0.77</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -800,11 +800,16 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 @keyframes crumb73 { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 1; translate: var(--x) 90px; } }
 #disc .rbox { overflow: visible !important; }
 #discClose { position: sticky; top: 8px; float: right; z-index: 5; width: 36px; height: 36px; margin: -6px -6px 0 8px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #6b7280; font-size: 18px; box-shadow: 0 2px 0 #303b4a24; }
+
+.boards .slot.to74 { animation: to74 1.2s ease-in-out infinite !important; }
+@keyframes to74 { 0%, 100% { filter: drop-shadow(0 0 2px #ff9d00); } 50% { filter: drop-shadow(0 0 4px #ff9d00) drop-shadow(0 0 9px #ffac12) brightness(1.04); } }
+.creature .stats.tight { gap: 1px !important; }
+.creature .stats.tight > * { padding-left: 2px !important; padding-right: 2px !important; font-size: 10px !important; letter-spacing: -0.3px; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
 <div id="rules" hidden><div class="rbox"><h2 style="margin:0">Kurzregeln</h2>
-<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer der Gegner hatte beim Legen keine Kreaturen.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Endlosschleifen-Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 30 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
+<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer der Gegner hatte beim Legen keine Kreaturen.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
 <button id="rulesClose" class="primary" style="margin-top:12px">Schließen</button></div></div>
 <div id="modeSel" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><h2 class="subt">Spielmodus wählen</h2><button class="primary" data-m="" style="display:block;width:100%;margin:6px 0">2 Spieler (am selben Bildschirm)</button><button class="primary" data-m="normal" style="display:block;width:100%;margin:6px 0">Gegen Computer – mittel</button><button class="primary" data-m="hard" style="display:block;width:100%;margin:6px 0">Gegen Computer – schwer</button></div></div>
 <div id="aiBox" hidden><div id="aiT"></div><button id="aiBtn" class="primary" title="Weiter">▶</button></div>
@@ -834,7 +839,7 @@ const defs = [
 {id:"bueroklammer",name:"Verirrte Büroklammer",type:"Freigeist",levels:[{a:1,d:1},{a:2,d:3},{a:4,d:3}],desc:"Hält nichts zusammen. Außer sich."},
 {id:"teekessel",name:"Tobender Kessel",type:"Freigeist",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:5}],desc:"Pfeift auf alle Regeln."},
 {id:"kuehlschrank",name:"Kühlschrank mit Geheimnis",type:"Freigeist",levels:[{a:0,d:4},{a:1,d:5},{a:2,d:7}],desc:"Licht an, Tür zu, keiner weiß mehr."},
-{id:"schnecke",name:"Endlosschleifen-Schnecke",type:"Dimension",levels:[{a:1,d:2},{a:2,d:4},{a:2,d:6}],desc:"Kommt immer wieder vorbei.", ability:"loop"},
+{id:"schnecke",name:"Unendliche Schnecke",type:"Dimension",levels:[{a:1,d:2},{a:2,d:4},{a:2,d:6}],desc:"Kommt immer wieder vorbei.", ability:"loop"},
 {id:"kuerbis",name:"Keller-Kürbis",type:"Unterwelt",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:6}],desc:"Zu groß für die Treppe."},
 {id:"lama",name:"Reklame-Lama",type:"Licht",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Blinkt auch nachts."},
 {id:"krabbe",name:"Kronleuchter-Krabbe",type:"Licht",levels:[{a:1,d:3},{a:3,d:3},{a:4,d:5}],desc:"Hängt gern herum."},
@@ -1272,7 +1277,7 @@ const specials = [
 		id: "luftpolster",
 		name: "Luftpolsterfolie",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält DEF +3 und ATK −1.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält ATK −1 und DEF +3.",
 	},
 	{
 		id: "klopfer",
@@ -1328,7 +1333,7 @@ const specials = [
 		id: "topfdeckel",
 		name: "Topfdeckel-Panzer",
 		kind: "equip",
-		desc: "Rüstung: Die Kreatur dieser Spalte erhält DEF +1 und ATK +1.",
+		desc: "Rüstung: Die Kreatur dieser Spalte erhält ATK +1 und DEF +1.",
 	},
 	{
 		id: "trick",
@@ -1747,7 +1752,7 @@ defs.push(
 	},
 	{
 		id: "hase",
-		name: "Zauberhut-Hase",
+		name: "Hase im Hut",
 		type: "Dimension",
 		levels: [
 			{ a: 2, d: 2 },
@@ -2349,13 +2354,13 @@ schatzkarte:"Ziehe 2 Karten",rueckenwind:"Himmel ATK +2",springflut:"Gegner vorn
 	aufraeumen: "Beide ziehen Hand neu",
 	kurzschluss: "Angriff stoppen, Angreifer betäubt",
 	gummistiefel: "ATK +2, DEF −1",
-	luftpolster: "DEF +3, ATK −1",
+	luftpolster: "ATK −1, DEF +3",
 	klopfer: "ATK +3, DEF −2",
 	wollsocke: "ATK +1",
 	apokalypse: "Alle Feldkarten weg",
 	erdbeben: "Gegner wird durchgeschüttelt",
 	schild: "DEF +2",
-	topfdeckel: "DEF +1, ATK +1",
+	topfdeckel: "ATK +1, DEF +1",
 	sparschwein: "DEF +1, +1 Keks pro Zug",
 	funken: "Gegner DEF −2",
 	heilen: "+2 LP",
@@ -2608,7 +2613,7 @@ rutschpartie:()=>{state.players.forEach(pl=>pl.board.forEach(col=>{if(col.front&
 		}
 		const f = fr[Math.floor(Math.random() * fr.length)];
 		to.board[f[0]][f[1]] = k;
-		k.atkN = 1;
+		k.atkN = 0;
 		log("Seitenwechsel: " + def(k.id).name + " läuft zur anderen Seite!");
 	},
 	fund: (p) => {
@@ -3158,7 +3163,7 @@ const HYC = ["Überraschungs","Stolper","Steuer","Rutsch","Schatz","Rücken","Sp
 	"all",
 ].sort((a, b) => b.length - a.length);
 function bubCount(k) { const moved = k.bubRow && !state.players.some((pl) => pl.board.some((c) => c[k.bubRow] === k)); return '<b class="bubc">' + (moved ? 3 : (k.bubN ?? 3)) + "</b>"; }
-function toPile(pl, k) { if (k.id === "schnecke" && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Endlosschleifen-Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
+function toPile(pl, k) { if (k.id === "schnecke" && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Unendliche Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
 function HY(n) {
 	return String(n).replace(/[A-Za-zÄÖÜäöüß]{10,}/g, (w) => {
 		const c = HYC.find((x) => w.startsWith(x) && w.length > x.length + 3);
@@ -3456,12 +3461,16 @@ function doAttack(tc, tr) {
 	if (tr === "support" && e.board[tc].front && !atk.every((a) => ab(a) === "flySupport" || a.reach))
 		return msg("Diese Supportkreatur ist durch ihren Vordermann geschützt.");
 	if (atk.some((a) => a.glitched)) {
-		atk.forEach((a) => (a.glitched = false));
-		log("Pixelfehler: Der Angriff geht ins Leere!");
-		notify("trick", "👻 Pixelfehler!", "Der Angriff geht ins Leere.");
-		finishAttack(p, S);
-		return render();
-	}
+		const bad = S.filter((x, i) => atk[i].glitched), all = [...S], rects = attackerRects([bad, state.turn]);
+	atk.forEach((a) => (a.glitched = false));
+	log("Pixelfehler: Ein Angriff geht ins Leere!");
+	notify("trick", "👻 Pixelfehler!", "Ein Angreifer schlägt ins Leere.");
+	if (!AI && !replaying) (state.pend || (state.pend = [])).push({ arrow: [all.map((x) => ({ ...x })), state.turn, tc, tr] });
+	finishAttack(p, bad);
+	if (bad.length === all.length) { render(); fxAttack(all, state.turn, tc, tr, ""); setTimeout(() => rects.forEach(blocked), 400); return; }
+	S = state.selectedCreatures = all.filter((x) => !bad.includes(x));
+	atk = atk.filter((a, i) => !bad.includes(all[i]));
+}
 	let TT = [];
 	e.board.forEach((col) => {
 		if (col.front && ab(col.front) === "taunt") TT.push(col.front);
@@ -3604,7 +3613,9 @@ function heroAttack() {
 		return msg("Der Held ist geschützt.");
 	let dmg = atk.filter((a, i) => stats(a, p.board[S[i].c]).a >= 1).length;
 	if (dmg < 1) return msg("Mindestens eine Kreatur braucht 1 ATK.");
-	const kc = e.board.find((c) => c.trick === "kissen");
+	const gl = S.filter((x) => p.board[x.c][x.r]?.glitched);
+if (gl.length) { gl.forEach((x) => (p.board[x.c][x.r].glitched = false)); dmg = Math.max(0, dmg - gl.length); log("Pixelfehler: Ein Angriff geht ins Leere!"); notify("trick", "👻 Pixelfehler!", "Ein Angreifer schlägt ins Leere."); }
+const kc = e.board.find((c) => c.trick === "kissen");
 if (kc && dmg > 0) { kc.trick = null; state.discard.push({ kind: "trick", id: "kissen" }); showPlay("trick", "kissen", 1 - state.turn); log("Kissenburg fängt den Heldenangriff ab."); dmg = 0; }
 if (e.hurt !== state.turnNo) { e.hurt = state.turnNo; e.hurtN = 0; }
 e.hurtN += dmg;
@@ -4414,7 +4425,7 @@ function render() {
 		if (a === "recover")
 			A += B(
 				"recover",
-				"Zauber zurückholen",
+				"Zauber zurück",
 				!cr.abilitySpent && state.discard.some((c) => c.kind === "spell"),
 				0,
 				"Schon benutzt oder kein Zauber im Ablagestapel.",
@@ -5680,7 +5691,7 @@ const slotEl = (k) => {
 };
 /* Angriff: Angreifer stürmt zum Ziel */
 /* Eskalation ab Runde 30: alle 2 Runden ATK +1 */
-function escalation() { const n = (state && state.turnNo) || 1; return n >= 59 ? 1 + Math.floor((n - 59) / 4) : 0; }
+function escalation() { const n = (state && state.turnNo) || 1; return n >= 49 ? 1 + Math.floor((n - 49) / 4) : 0; }
 const baseEndTurn = endTurn;
 endTurn = function () {
 	const before = escalation(), out = baseEndTurn.apply(this, arguments);
@@ -5690,7 +5701,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v73 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v77 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -5876,9 +5887,9 @@ function play(frames, o) {
 	const done = () => {
 		clearTimeout(t); o.remove(); document.body.classList.remove("replay");
 		real.forEach((x, i) => Object.assign(g.players[i], x)); g.turn = old; g.busy = false;
-		window.evLog = []; endTurn45(); replaying = false; setTimeout(() => { blinkKey = ""; render(); }, 60);
+		window.evLog = []; const pre = g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))); endTurn45(); replaying = false; setTimeout(() => { blinkKey = ""; render(); }, 60);
 		g.seenN = (g.full || []).length; g.pend = [];
-		g.frames = [{ p: g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))), ev: window.evLog.map((id) => ({ event: id })), n: g.seenN }];
+		g.frames = [{ p: g.players.map((p) => JSON.parse(JSON.stringify({ board: p.board, hp: p.hp }))), pre, ev: window.evLog.map((id) => ({ event: id })), n: g.seenN }];
 	};
 	const real = g.players.map((p) => ({ board: p.board, hp: p.hp }));
 	let t, i = 0, seen = frames[0]?.n || 0, ev = (frames[0]?.ev || []).filter((e) => e.event);
@@ -5888,6 +5899,7 @@ function play(frames, o) {
 		const text = (g.full || []).slice(seen, f.n).filter((x) => !/leere Hand/i.test(x)).map((x) => x.replace(/^R\d+ \S+: /, "")); seen = f.n;
 		if (text.length || ev.length) { steps.push({ p: f.p, ev, text }); ev = []; }
 	});
+	if (early) { const first = steps.find((x) => x.ev.some((e) => e.event)); if (first) first.ev = first.ev.filter((e) => !e.event); ev = ev.filter((e) => !e.event); steps.unshift({ p: frames[0].p, ev: frames[0].ev.filter((e) => e.event), text: [] }); }
 	if (ev.length) steps.push({ p: frames[frames.length - 1].p, ev, text: [] });
 	replaying = true;
 	if (!steps.length) return done();
@@ -5906,7 +5918,8 @@ function play(frames, o) {
 		window.noFx = !!quiet; render(); window.noFx = false;
 		if (quiet) document.querySelectorAll(".floatn, .floatfx").forEach((e) => e.remove());
 	};
-	show(frames[0].p, true);
+	const early = (frames[0].ev || []).some((e) => e.event) && frames[0].pre;
+	show(early || frames[0].p, true);
 	const step = () => {
 		const f = steps[i++];
 		if (!f) return done();
@@ -5929,7 +5942,9 @@ function play(frames, o) {
 			if (kind === "trick") { const re = /^(konter|gruen|zauberstopp)$/.test(id) ? /KONTER|GRÜN|stopp|wirkungslos/i : /TRICK/i; box.innerHTML = f.text.find((x) => re.test(x)) || spec(id).name; }
 			if (kind === "trick") notify("trick", /^(konter|gruen|zauberstopp)$/.test(id) ? "↩️ KONTER!" : "🪤 TRICK AUSGELÖST!", spec(id).name);
 		}, start + n * 1900));
-		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.fx) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead + (events.length ? 2600 : 0));
+		const jump = f.text.some((x) => x.startsWith("Hicks!"));
+		if (jump) f.ev.forEach((e) => e.fx && window[e.fx[0]](...e.fx[1]));
+		t = setTimeout(() => { show(f.p); f.ev.forEach((e) => { if (e.fx && !jump) window[e.fx[0]](...e.fx[1]); }); t = setTimeout(step, 2600); }, lead + (events.length ? 2600 : 0) + (jump ? 900 : 0));
 	};
 	t = setTimeout(step, 900);
 }
@@ -6328,7 +6343,7 @@ render = function () {
 	};
 	["render", "showPlay", "notify", "flash", "fxAttack", "fxHero"].forEach(hold);
 	const play68 = () => {
-		const { q, arrow, spell } = stage; stage = null;
+		const { q, arrow, spell, hop } = stage; stage = null;
 		const groups = [], rest = [];
 		for (const x of q) {
 			if (x[0] === "showPlay") groups.push([x]);
@@ -6339,7 +6354,16 @@ render = function () {
 		const early = q.filter(([n]) => n === "notify" || n === "flash").filter((x) => !groups.some((g) => g.includes(x)) && !rest.includes(x));
 		rest.push(...early);
 		const hasTrick = groups.some((g) => g[0][1][0] === "trick");
-		if (!groups.length) return run(rest);
+		if (!groups.length) {
+			if (!hop) return run(rest);
+			const fx = rest.filter(([n]) => n === "fxAttack"), was = replaying;
+			replaying = true; run(fx); replaying = was;
+			return void setTimeout(() => {
+				run(rest.filter(([n]) => n !== "fxAttack"));
+				const last = !AI && !was && state.frames?.[state.frames.length - 1];
+				if (last) fx.forEach(([n, a]) => last.ev.push({ fx: [n, JSON.parse(JSON.stringify(a))] }));
+			}, 900);
+		}
 		/* Meldungen, die vor der ersten Karte kamen, gehören zum ersten Trick */
 		const pre = rest.filter(([n, a]) => (n === "notify" && /Trick|KONTER|GRÜN|stopp/i.test(a[0] + a[1])) || n === "flash");
 		if (pre.length) { groups[0].push(...pre); pre.forEach((x) => rest.splice(rest.indexOf(x), 1)); }
@@ -6365,6 +6389,7 @@ render = function () {
 			if (pending && name === "aiStep") { setTimeout(() => window.aiStep(), 600); return; }
 			const outer = !stage;
 			if (outer) stage = { q: [], arrow: null };
+			window.markHop = () => stage && (stage.hop = true);
 			if (before) before(a);
 			if (name === "useSpell" || name === "onSlot") { const hc = handCard(); if (hc?.kind === "spell") stage.spell = ["spell", hc.id, state.turn]; }
 			const from = state.moveFrom;
@@ -6402,7 +6427,11 @@ const render69 = render;
 render = function () {
 	const out = render69.apply(this, arguments);
 	const key = state.turn + ":" + state.turnNo;
-	if (!replaying && !state.pick && key !== blinkKey) { blinkKey = key; blinkEnd = Date.now() + 2600; }
+	const held = state.players?.[state.turn]?.hand.length || 0;
+	if (!replaying && !state.pick) {
+		if (key !== blinkKey) { blinkKey = key; window.blinkHand = held; }
+		if (held < window.blinkHand) { blinkEnd = Date.now() + 2600; window.blinkHand = -1; } else if (window.blinkHand >= 0) window.blinkHand = held;
+	}
 	if (Date.now() < blinkEnd && !(AI && state.turn === 1))
 		for (const el of document.querySelectorAll('[data-hero="' + state.turn + '"] *')) if (el.textContent.trim() === "✦") el.classList.add("blink70");
 	return out;
@@ -6439,4 +6468,56 @@ new MutationObserver((list) => {
 }).observe(document.body, { childList: true });
 /* Ablage: X oben rechts */
 { const b = $("discClose"); b.textContent = "✕"; b.className = ""; b.removeAttribute("style"); b.setAttribute("aria-label", "Schließen"); b.parentElement.prepend(b); }
+
+/* v74 */
+const EVQ = (id) => (c) => c && c.kind === "event";
+const draw73 = draw;
+draw = function (p, safe) {
+	const D = state.deck, held = [];
+	if (safe) while (D.length && D[D.length - 1].kind === "event") held.push(D.pop());
+	else {
+		/* höchstens ein Ereignis pro Zug: weitere gehen in die Ablage, es wird nachgezogen */
+		let first = state.evTurn === state.turnNo ? 0 : 1;
+		let i = D.length - 1;
+		if (first && D[i]?.kind === "event") { state.evTurn = state.turnNo; i--; }
+		while (i >= 0 && D[i].kind === "event") state.discard.push(...D.splice(i--, 1));
+	}
+	const out = draw73.apply(this, arguments);
+	held.forEach((c) => state.deck.splice(Math.floor(Math.random() * state.deck.length), 0, c));
+	return out;
+};
+let slowUntil = 0;
+const log73 = log;
+log = function (t) {
+	t = String(t).replace(/Fundbüro: .* ist zurück auf der Hand\./, "Fundbüro: Eine Karte ist zurück auf der Hand.").replace(/^.* kehrt aus der Ablage zurück\./, "Eine Karte kehrt aus der Ablage zurück.");
+	if (t.startsWith("Hicks!")) window.markHop?.();
+	if (t.includes("läuft zur anderen Seite")) slowUntil = Date.now() + 2500;
+	return log73(t);
+};
+for (const [id, text] of [["gurke", "So mächtig wie durchgeknallt."], ["socke", "Hat viel erlebt – zu viel."]]) {
+	const d = defs.find((x) => x.id === id) || defs.find((x) => x.name === "Verschwundene Socke" && id === "socke");
+	if (d) { d.desc = text; if (typeof FL !== "undefined") FL[d.id] = text; if (typeof FLX !== "undefined") FLX[d.id] = text; }
+}
+{ const d = defs.find((x) => x.name === "Verschwundene Socke"); if (d) { const t = "Hat viel erlebt – zu viel."; d.desc = t; if (typeof FL !== "undefined") FL[d.id] = t; if (typeof FLX !== "undefined") FLX[d.id] = t; } }
+const render73 = render;
+render = function () {
+	const out = render73.apply(this, arguments);
+	for (const el of document.querySelectorAll(".creature .stats")) el.classList.toggle("tight", /\d\d/.test(el.textContent));
+	if (Date.now() < slowUntil) document.getAnimations?.().forEach((a) => (a.playbackRate = 0.4));
+	/* Zielfelder beim Umsetzen */
+	const hc = handCard(), big = hc?.id === "umleitung2";
+	const from = state.mode === "move" ? SEL() : state.mode === "moveSpell" || big ? state.moveFrom : null;
+	if (from) for (let c = 0; c < 3; c++) {
+		if (c === from.c || (!big && Math.abs(c - from.c) !== 1)) continue;
+		const pi = big ? 1 - state.turn : state.turn;
+		if (state.mode !== "move" && state.players[pi].board[c][from.r]) continue;
+		document.querySelector(`.slot[data-p="${pi}"][data-c="${c}"][data-r="${from.r}"]`)?.classList.add("to74");
+	}
+	return out;
+};
+const onSlot73 = onSlot;
+onSlot = function () { const out = onSlot73.apply(this, arguments); setTimeout(() => (state.moveFrom || state.mode === "move") && render(), 60); return out; };
+
+/* v77: defensive Kreaturen-Level (DEF mindestens ATK + 2) erhalten ATK +1 */
+for (const d of defs) if (!d.hero) for (const l of d.levels) if (l && l.d >= l.a + 2) l.a += 1;
 </script></body></html>
