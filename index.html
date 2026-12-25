@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.77</title>
+<title>All Oddz – Prototyp 0.78</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -805,11 +805,23 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 @keyframes to74 { 0%, 100% { filter: drop-shadow(0 0 2px #ff9d00); } 50% { filter: drop-shadow(0 0 4px #ff9d00) drop-shadow(0 0 9px #ffac12) brightness(1.04); } }
 .creature .stats.tight { gap: 1px !important; }
 .creature .stats.tight > * { padding-left: 2px !important; padding-right: 2px !important; font-size: 10px !important; letter-spacing: -0.3px; }
+
+#crumble { background: #f5f1e873 !important; }
+#crumble .cookie::before { display: none; }
+#crumble .cookie svg { display: block; }
+#crumble .bite { opacity: 0; fill: #000; animation: in73 .15s forwards; }
+#crumble p { background: #fff; padding: 12px 24px; border-radius: 20px; box-shadow: 0 8px 24px #0003; }
+#aiBox:not([hidden]), #handover .rbar { padding: 4px 12px !important; min-height: 46px !important; height: auto !important; gap: 8px !important; }
+#aiT, #handover .rbar > span { margin: 0 !important; padding: 0 !important; font-size: 14px !important; line-height: 1.25 !important; }
+#aiT *, #handover .rbar > span * { margin: 0 !important; line-height: 1.25 !important; }
+#aiBtn, #handover .rbar button.rx { position: relative !important; top: auto !important; width: 30px !important; height: 30px !important; font-size: 0 !important; }
+#aiBtn::before, #aiBtn::after, .rbar button.rx::before, .rbar button.rx::after { content: "" !important; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px; background: #8b929c; border-radius: 2px; rotate: 45deg; transform: none; }
+#aiBtn::after, .rbar button.rx::after { rotate: -45deg; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
 <div id="rules" hidden><div class="rbox"><h2 style="margin:0">Kurzregeln</h2>
-<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer der Gegner hatte beim Legen keine Kreaturen.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
+<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer im allerersten Zug der Partie.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
 <button id="rulesClose" class="primary" style="margin-top:12px">Schließen</button></div></div>
 <div id="modeSel" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><h2 class="subt">Spielmodus wählen</h2><button class="primary" data-m="" style="display:block;width:100%;margin:6px 0">2 Spieler (am selben Bildschirm)</button><button class="primary" data-m="normal" style="display:block;width:100%;margin:6px 0">Gegen Computer – mittel</button><button class="primary" data-m="hard" style="display:block;width:100%;margin:6px 0">Gegen Computer – schwer</button></div></div>
 <div id="aiBox" hidden><div id="aiT"></div><button id="aiBtn" class="primary" title="Weiter">▶</button></div>
@@ -2513,7 +2525,7 @@ const ABT = {
 	blind: "Einmal pro Zug: Blendet eine gegnerische Kreatur (ATK −1).",
 	glitch: "Einmal pro Spiel: Der nächste Angriff einer gegnerischen Kreatur geht ins Leere.",
 	guard: "Beschützer: In der Supportreihe DEF +1 für den Vordermann.",
-	team: "Team: ATK +1 neben einer weiteren Licht-Kreatur.",
+	team: "Team: ATK +1, solange eine Licht-Kreatur dahinter steht.",
 	solo: "Eigenbrötler: ATK +1, wenn allein in der Spalte.",
 	crumble: "Nachteil: Verliert nach jedem Angriff 1 DEF.",
 	hiccup: "Nachteil: Wechselt nach jedem Angriff auf ein zufälliges freies Feld.",
@@ -3058,7 +3070,7 @@ function placeCard(ci, row, ok) {
 			fresh: true,
 			level: lv,
 			atkN: old ? old.atkN || 0 : 0,
-			summonedTurn: enemy().board.some((c) => c.front || c.support) ? -1 : state.turnNo,
+			summonedTurn: state.turnNo === 1 ? 1 : -1,
 		};
 		p.placed = (p.placed || 0) + 1;
 		log(d.name + (lv ? " (Level " + lv + ")" : "") + " beschworen.");
@@ -3778,7 +3790,7 @@ function onSlot(pi, ci, row) {
 		p.board[ci][row] = {
 			id: dc.id,
 			level: lv,
-			summonedTurn: enemy().board.some((x) => x.front || x.support) ? -1 : state.turnNo,
+			summonedTurn: state.turnNo === 1 ? 1 : -1,
 		};
 		state.discard.splice(k, 1);
 		log(d.name + " kehrt aus der Ablage zurück.");
@@ -5701,7 +5713,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v77 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v78 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -5883,6 +5895,7 @@ endTurn = function () {
 	o.querySelector("button").onclick = () => play(state.frames || [], o);
 };
 function play(frames, o) {
+	const early = (frames[0]?.ev || []).some((e) => e.event) && frames[0].pre;
 	const g = state, old = g.turn;
 	const done = () => {
 		clearTimeout(t); o.remove(); document.body.classList.remove("replay");
@@ -5918,7 +5931,7 @@ function play(frames, o) {
 		window.noFx = !!quiet; render(); window.noFx = false;
 		if (quiet) document.querySelectorAll(".floatn, .floatfx").forEach((e) => e.remove());
 	};
-	const early = (frames[0].ev || []).some((e) => e.event) && frames[0].pre;
+	
 	show(early || frames[0].p, true);
 	const step = () => {
 		const f = steps[i++];
@@ -6520,4 +6533,15 @@ onSlot = function () { const out = onSlot73.apply(this, arguments); setTimeout((
 
 /* v77: defensive Kreaturen-Level (DEF mindestens ATK + 2) erhalten ATK +1 */
 for (const d of defs) if (!d.hero) for (const l of d.levels) if (l && l.d >= l.a + 2) l.a += 1;
+
+/* v78: Keks mit Maske, damit das Spielfeld sichtbar bleibt */
+new MutationObserver((list) => {
+	for (const m of list) for (const o of m.addedNodes) if (o.id === "crumble") setTimeout(() => {
+		const c = o.querySelector(".cookie"); if (!c) return;
+		const bite = [[190, 30, 48, 0.6], [200, 105, 48, 1.3], [95, 0, 60, 1.9], [55, 180, 75, 2.4], [110, 100, 130, 2.6]];
+		const chips = [[60, 70, 13], [130, 50, 10], [140, 125, 15], [72, 144, 11], [96, 96, 7]];
+		c.querySelectorAll("b").forEach((b) => b.remove());
+		c.insertAdjacentHTML("afterbegin", "<svg width='200' height='200' viewBox='0 0 200 200'><mask id='bm'><rect width='200' height='200' fill='#fff'/>" + bite.map(([x, y, r, t]) => "<circle class='bite' cx='" + x + "' cy='" + y + "' r='" + r + "' style='animation-delay:" + t + "s'/>").join("") + "</mask><g mask='url(#bm)'><circle cx='100' cy='100' r='100' fill='#d9a35c'/>" + chips.map(([x, y, r]) => "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='#5a3418'/>").join("") + "</g></svg>");
+	});
+}).observe(document.body, { childList: true });
 </script></body></html>
