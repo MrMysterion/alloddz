@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.78</title>
+<title>All Oddz – Prototyp 0.82</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -817,11 +817,19 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 #aiBtn, #handover .rbar button.rx { position: relative !important; top: auto !important; width: 30px !important; height: 30px !important; font-size: 0 !important; }
 #aiBtn::before, #aiBtn::after, .rbar button.rx::before, .rbar button.rx::after { content: "" !important; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px; background: #8b929c; border-radius: 2px; rotate: 45deg; transform: none; }
 #aiBtn::after, .rbar button.rx::after { rotate: -45deg; }
+
+.blink70 { animation: pulse79 2.4s ease-in-out infinite !important; }
+@keyframes pulse79 { 50% { opacity: .35; text-shadow: 0 0 7px #ffb300; } }
+
+.blink70 { animation: pulse80 2.4s ease-in-out infinite !important; }
+@keyframes pulse80 { 50% { opacity: 0; } }
+/* Computerzug: Feld etwas nach unten, wie im Zweispieler-Replay */
+body.botturn .boards { margin-top: 4px; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
 <div id="rules" hidden><div class="rbox"><h2 style="margin:0">Kurzregeln</h2>
-<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer im allerersten Zug der Partie.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
+<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer im allerersten Zug der Partie.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li><b>Trostkekse:</b> Für jeden verlorenen LP erhältst du sofort 1 Keks (höchstens 5).</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
 <button id="rulesClose" class="primary" style="margin-top:12px">Schließen</button></div></div>
 <div id="modeSel" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><h2 class="subt">Spielmodus wählen</h2><button class="primary" data-m="" style="display:block;width:100%;margin:6px 0">2 Spieler (am selben Bildschirm)</button><button class="primary" data-m="normal" style="display:block;width:100%;margin:6px 0">Gegen Computer – mittel</button><button class="primary" data-m="hard" style="display:block;width:100%;margin:6px 0">Gegen Computer – schwer</button></div></div>
 <div id="aiBox" hidden><div id="aiT"></div><button id="aiBtn" class="primary" title="Weiter">▶</button></div>
@@ -846,13 +854,13 @@ const defs = [
 {id:"windbeutel",name:"Windbeutel",type:"Himmel",levels:[{a:1,d:2},{a:3,d:3},{a:4,d:4}],desc:"Hohl, aber sehr stolz."},
 {id:"biber",name:"Bade-Biber",type:"Wasser",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:6}],desc:"Baut Dämme. Aus Schaum."},
 {id:"schwamm",name:"Spülschwamm",type:"Wasser",levels:[{a:0,d:4},{a:1,d:6},{a:2,d:8}],desc:"Nimmt alles persönlich."},
-{id:"uhu",name:"Schlafloser Uhu",type:"Schatten",levels:[{a:2,d:2},{a:3,d:3},{a:5,d:3}],desc:"Ist nachts wach. Tagsüber auch."},
+{id:"uhu",name:"Nachteule",type:"Schatten",levels:[{a:2,d:2},{a:3,d:3},{a:5,d:3}],desc:"Ist nachts wach. Tagsüber auch."},
 {id:"stinktier",name:"Staubiges Stinktier",type:"Schatten",levels:[{a:1,d:3},{a:2,d:4},{a:3,d:5}],desc:"Riecht nach Ärger."},
-{id:"bueroklammer",name:"Verirrte Büroklammer",type:"Freigeist",levels:[{a:1,d:1},{a:2,d:3},{a:4,d:3}],desc:"Hält nichts zusammen. Außer sich."},
+{id:"bueroklammer",name:"Verbogene Klammer",type:"Freigeist",levels:[{a:1,d:1},{a:2,d:3},{a:4,d:3}],desc:"Hält nichts zusammen. Außer sich."},
 {id:"teekessel",name:"Tobender Kessel",type:"Freigeist",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:5}],desc:"Pfeift auf alle Regeln."},
-{id:"kuehlschrank",name:"Kühlschrank mit Geheimnis",type:"Freigeist",levels:[{a:0,d:4},{a:1,d:5},{a:2,d:7}],desc:"Licht an, Tür zu, keiner weiß mehr."},
+{id:"kuehlschrank",name:"Gefühlschrank",type:"Freigeist",levels:[{a:0,d:4},{a:1,d:5},{a:2,d:7}],desc:"Licht an, Tür zu, keiner weiß mehr."},
 {id:"schnecke",name:"Unendliche Schnecke",type:"Dimension",levels:[{a:1,d:2},{a:2,d:4},{a:2,d:6}],desc:"Kommt immer wieder vorbei.", ability:"loop"},
-{id:"kuerbis",name:"Keller-Kürbis",type:"Unterwelt",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:6}],desc:"Zu groß für die Treppe."},
+{id:"kuerbis",name:"Kübelnder Kürbis",type:"Unterwelt",levels:[{a:2,d:3},{a:3,d:4},{a:4,d:6}],desc:"Zu groß für die Treppe."},
 {id:"lama",name:"Reklame-Lama",type:"Licht",levels:[{a:2,d:2},{a:3,d:3},{a:4,d:4}],desc:"Blinkt auch nachts."},
 {id:"krabbe",name:"Kronleuchter-Krabbe",type:"Licht",levels:[{a:1,d:3},{a:3,d:3},{a:4,d:5}],desc:"Hängt gern herum."},
 	{
@@ -889,7 +897,7 @@ const defs = [
 			{ a: 5, d: 4 },
 		],
 		ability: "bubble",
-		desc: "Platzt zu Beginn deines dritten Zuges, falls sie in derselben Reihe bleibt.",
+		desc: "Platzt zu Beginn deines zweiten Zuges, falls sie in derselben Reihe bleibt.",
 	},
 	{
 		id: "hartschatten",
@@ -2529,7 +2537,7 @@ const ABT = {
 	solo: "Eigenbrötler: ATK +1, wenn allein in der Spalte.",
 	crumble: "Nachteil: Verliert nach jedem Angriff 1 DEF.",
 	hiccup: "Nachteil: Wechselt nach jedem Angriff auf ein zufälliges freies Feld.",
-	bubble: "Platzt zu Beginn deines dritten Zuges, wenn sie bis dahin in derselben Reihe geblieben ist.",
+	bubble: "Platzt zu Beginn deines zweiten Zuges, wenn sie bis dahin in derselben Reihe geblieben ist.",
 	pair: "Verdoppelt ihre Werte, solange ihr Gegenstück auf deinem Feld liegt.",
 	mirror: "Kopiert die höchste ATK einer gegnerischen Kreatur.",
 	tribute: "Beim Legen musst du eine zufällige Handkarte ablegen.",
@@ -3174,7 +3182,7 @@ const HYC = ["Überraschungs","Stolper","Steuer","Rutsch","Schatz","Rücken","Sp
 	"Schwe",
 	"all",
 ].sort((a, b) => b.length - a.length);
-function bubCount(k) { const moved = k.bubRow && !state.players.some((pl) => pl.board.some((c) => c[k.bubRow] === k)); return '<b class="bubc">' + (moved ? 3 : (k.bubN ?? 3)) + "</b>"; }
+function bubCount(k) { const moved = k.bubRow && !state.players.some((pl) => pl.board.some((c) => c[k.bubRow] === k)); return '<b class="bubc">' + (moved ? 2 : (k.bubN ?? 2)) + "</b>"; }
 function toPile(pl, k) { if (k.id === "schnecke" && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Unendliche Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
 function HY(n) {
 	return String(n).replace(/[A-Za-zÄÖÜäöüß]{10,}/g, (w) => {
@@ -3859,7 +3867,7 @@ function endTurn() {
 				if (ab(c[r]) === "regen" && c[r].defPenalty > 0) c[r].defPenalty--;
 				if (ab(c[r]) === "bubble") {
 					const k = c[r];
-					if (k.bubRow !== r) { k.bubRow = r; k.bubN = 3; k.bubSkip = true; } if (k.bubSkip) k.bubSkip = false; else k.bubN--; if (k.bubN <= 0) bub.push([cI, r]);
+					if (k.bubRow !== r) { k.bubRow = r; k.bubN = 2; k.bubSkip = true; } if (k.bubSkip) k.bubSkip = false; else k.bubN--; if (k.bubN <= 0) bub.push([cI, r]);
 				}
 			}
 		});
@@ -5713,7 +5721,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v78 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v82 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -6187,7 +6195,7 @@ const render58 = render;
 render = function () {
 if (!replaying) for (const p of state.players || []) for (const c of p.board || []) for (const r of ["front", "support"]) {
 		const k = c[r];
-		if (k && def(k.id).ability === "bubble" && k.bubRow !== r) { k.bubRow = r; k.bubN = 3; k.bubSkip = state.players.indexOf(p) !== state.turn; } }
+		if (k && def(k.id).ability === "bubble" && k.bubRow !== r) { k.bubRow = r; k.bubN = 2; k.bubSkip = state.players.indexOf(p) !== state.turn; } }
 const out = render58.apply(this, arguments);
 const u2 = handCard()?.id === "umleitung2";
 document.body.classList.toggle("u2", u2);
@@ -6445,7 +6453,7 @@ render = function () {
 		if (key !== blinkKey) { blinkKey = key; window.blinkHand = held; }
 		if (held < window.blinkHand) { blinkEnd = Date.now() + 2600; window.blinkHand = -1; } else if (window.blinkHand >= 0) window.blinkHand = held;
 	}
-	if (Date.now() < blinkEnd && !(AI && state.turn === 1))
+	if (!replaying && !(AI && state.turn === 1))
 		for (const el of document.querySelectorAll('[data-hero="' + state.turn + '"] *')) if (el.textContent.trim() === "✦") el.classList.add("blink70");
 	return out;
 };
@@ -6544,4 +6552,33 @@ new MutationObserver((list) => {
 		c.insertAdjacentHTML("afterbegin", "<svg width='200' height='200' viewBox='0 0 200 200'><mask id='bm'><rect width='200' height='200' fill='#fff'/>" + bite.map(([x, y, r, t]) => "<circle class='bite' cx='" + x + "' cy='" + y + "' r='" + r + "' style='animation-delay:" + t + "s'/>").join("") + "</mask><g mask='url(#bm)'><circle cx='100' cy='100' r='100' fill='#d9a35c'/>" + chips.map(([x, y, r]) => "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='#5a3418'/>").join("") + "</g></svg>");
 	});
 }).observe(document.body, { childList: true });
+
+/* v79: Standard-DEF höchstens 6, Rüstungen und Boni dürfen darüber hinaus */
+for (const d of defs) for (const l of d.levels || []) if (l && l.d > 6) l.d = 6;
+
+/* v80 */
+{ const d = defs.find((x) => x.name === "Kübelnder Kürbis"); if (d) { const t = "Hat was Falsches gegessen."; d.desc = t; if (typeof FL !== "undefined") FL[d.id] = t; if (typeof FLX !== "undefined") FLX[d.id] = t; } }
+
+
+/* v82: Trostkekse - jeder verlorene LP bringt 1 Keks */
+function troestKekse() {
+	if (document.querySelector("#handover .rbar")) return false;
+	let got = false;
+	for (const [i, p] of (state.players || []).entries()) {
+		if (!p.hero) continue;
+		const lost = (p.seenHp ?? p.hp) - p.hp, n = Math.min(lost, 5 - p.res);
+		p.seenHp = p.hp;
+		if (n > 0) { p.res += n; got = true; log((i ? "Rot" : "Blau") + " erhält " + n + (n === 1 ? " Trostkeks." : " Trostkekse.")); }
+	}
+	return got;
+}
+for (const name of ["heroAttack", "doAttack", "useSpell", "onSlot", "aiStep", "endTurn"]) {
+	const base = window[name];
+	window[name] = function (...a) {
+		troestKekse();
+		const out = base.apply(this, a);
+		if (troestKekse()) render();
+		return out;
+	};
+}
 </script></body></html>
