@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.82</title>
+<title>All Oddz – Prototyp 0.86</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -825,6 +825,11 @@ body .playcard, body.replay .playcard, body.botturn .playcard { top: 36% !import
 @keyframes pulse80 { 50% { opacity: 0; } }
 /* Computerzug: Feld etwas nach unten, wie im Zweispieler-Replay */
 body.botturn .boards { margin-top: 4px; }
+
+body.meu .slot[data-r="front"] .creature { animation: none !important; filter: none !important; outline: none !important; box-shadow: none !important; }
+.blink70 { display: inline-block; font-size: 1.35em; line-height: 0.8; vertical-align: -0.05em; color: #ffb000 !important; -webkit-text-stroke: 0.5px #e07a00; animation: pulse83 2.4s ease-in-out infinite !important; }
+@keyframes pulse83 { 0%, 100% { opacity: 1; text-shadow: 0 0 4px #fff3a0, 0 0 9px #ffc400, 0 0 14px #ff9d00; } 50% { opacity: 0; } }
+.herocard .hl b:has(.blink70), .herocard b:has(.blink70) { overflow: visible !important; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -897,7 +902,7 @@ const defs = [
 			{ a: 5, d: 4 },
 		],
 		ability: "bubble",
-		desc: "Platzt zu Beginn deines zweiten Zuges, falls sie in derselben Reihe bleibt.",
+		desc: "Platzt zu Beginn deines zweiten folgenden Zuges, falls sie in derselben Reihe bleibt.",
 	},
 	{
 		id: "hartschatten",
@@ -1397,7 +1402,7 @@ const HEROES = [
 		desc: "Einmal pro Spiel: Eine zufällige eigene Kreatur wird gratis entwickelt.",
 	},
 	{ id: "dietmar", name: "Kramschublade", hp: 4, desc: "Einmal pro Spiel: Ziehe 2 Karten." },
-	{ id: "turbo", name: "Turbo-Toaster", hp: 5, desc: "Einmal pro Spiel: Du erhältst 1 Keks." },
+	{ id: "turbo", name: "Turbo-Toaster", hp: 5, desc: "Einmal pro Spiel: Du erhältst 2 Kekse." },
 	{
 		id: "paula",
 		name: "Zimmerpflanze Paula",
@@ -1430,7 +1435,7 @@ const HEROES = [
 	},
 	{
 		id: "gisbert",
-		name: "Gewitterwolke Gisbert",
+		name: "Gewitter-Gisbert",
 		hp: 6,
 		desc: "Einmal pro Spiel: Alle gegnerischen Kreaturen verlieren im nächsten Zug 1 ATK.",
 	},
@@ -1682,7 +1687,7 @@ specials.push(
 		id: "umleitung2",
 		name: "Große Umleitung",
 		kind: "spell",
-		desc: "Verschiebe eine gegnerische Kreatur auf ein beliebiges freies Feld derselben Reihe.",
+		desc: "Verschiebe eine gegnerische Kreatur auf ein beliebiges freies gegnerisches Feld.",
 	},
 	{
 		id: "revive",
@@ -2158,7 +2163,7 @@ defs.push(
 	},
 	{
 		id: "matratze",
-		name: "Luftmatratze mit Gefühlen",
+		name: "Frustmatratze",
 		type: "Wasser",
 		levels: [
 			{ a: 0, d: 2 },
@@ -2537,7 +2542,7 @@ const ABT = {
 	solo: "Eigenbrötler: ATK +1, wenn allein in der Spalte.",
 	crumble: "Nachteil: Verliert nach jedem Angriff 1 DEF.",
 	hiccup: "Nachteil: Wechselt nach jedem Angriff auf ein zufälliges freies Feld.",
-	bubble: "Platzt zu Beginn deines zweiten Zuges, wenn sie bis dahin in derselben Reihe geblieben ist.",
+	bubble: "Platzt zu Beginn deines zweiten folgenden Zuges, wenn sie bis dahin in derselben Reihe geblieben ist.",
 	pair: "Verdoppelt ihre Werte, solange ihr Gegenstück auf deinem Feld liegt.",
 	mirror: "Kopiert die höchste ATK einer gegnerischen Kreatur.",
 	tribute: "Beim Legen musst du eine zufällige Handkarte ablegen.",
@@ -3063,6 +3068,10 @@ function placeCard(ci, row, ok) {
 		if ((p.placed || 0) >= 2) return msg("Pro Zug dürfen nur 2 Kreaturen gelegt werden.");
 		if (d.ability === "tribute" && p.hand.length < 2)
 			return msg("Opfergabe: Du brauchst eine weitere Handkarte zum Ablegen.");
+		if (d.ability === "tribute" && !(AI && state.turn === 1) && window.doseOk !== state.turnNo + ":" + state.turn) {
+			window.doseOk = state.turnNo + ":" + state.turn;
+			return msg("Die Keksdose braucht ein Opfer: Eine zufällige Handkarte wird abgelegt. Tippe das Feld erneut an.");
+		}
 		let old = col[row];
 		if (old && old.hero) return msg("Der Held kann nicht ersetzt werden.");
 		let lv = d.min || 0;
@@ -3498,7 +3507,7 @@ function doAttack(tc, tr) {
 	if (TT.length && ab(tg) !== "taunt" && !atk.every((a) => ab(a) === "flySupport" || a.reach))
 		return msg("Provokation: Zuerst muss eine provozierende Kreatur angegriffen werden.");
 	let t = e.board[tc].trick;
-	if (t && t !== "konter" && t !== "zauberstopp" && t !== "gruen" && t !== "kissen") {
+	if (t && t !== "konter" && t !== "zauberstopp" && t !== "gruen" && t !== "kissen" && t !== "notausgang") {
 		e.board[tc].trick = null;
 		(showPlay("trick", t, 1 - state.turn), state.discard.push({ kind: "trick", id: t }));
 		notify("trick", "🪤 TRICK AUSGELÖST!", spec(t).name + " in Spalte " + (tc + 1));
@@ -3698,10 +3707,10 @@ function onSlot(pi, ci, row) {
 				if (!t) return msg("Wähle eine gegnerische Kreatur.");
 				if (spellBlocked(hc)) return;
 				state.moveFrom = { c: ci, r: row };
-				return msg("Jetzt ein freies Feld derselben Reihe wählen.");
+				return msg("Jetzt ein freies gegnerisches Feld wählen.");
 			}
 			let f = state.moveFrom;
-			if (row !== f.r || ci === f.c || e.board[ci][row]) return msg("Nur auf ein freies Feld derselben Reihe.");
+			if (e.board[ci][row]) return msg("Nur auf ein freies gegnerisches Feld.");
 			let mv = e.board[f.c][f.r];
 			e.board[ci][row] = mv;
 			e.board[f.c][f.r] = null;
@@ -4410,7 +4419,7 @@ function render() {
 									: hid === "sven"
 										? !p.hspent && state.discard.length > 0
 										: hid === "pepe"
-											? !p.hspent && (p.placed || 0) > 0
+											? !p.hspent
 											: hid === "truffi"
 												? !p.hspent && enemy().board.some((col) => col.trick)
 												: !p.hspent;
@@ -5721,7 +5730,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v82 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v86 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -6581,4 +6590,229 @@ for (const name of ["heroAttack", "doAttack", "useSpell", "onSlot", "aiStep", "e
 		return out;
 	};
 }
+
+/* v83: Zielfelder Große Umleitung (beide Reihen), Meuchel-Mücke nur Supportreihe */
+const render82 = render;
+render = function () {
+	const out = render82.apply(this, arguments);
+	const hc = handCard();
+	document.body.classList.toggle("meu", hc?.id === "meuchel");
+	if (hc?.id === "umleitung2" && state.moveFrom)
+		state.players[1 - state.turn].board.forEach((col, c) => ["front", "support"].forEach((r) => {
+			if (!col[r]) document.querySelector(`.slot[data-p="${1 - state.turn}"][data-c="${c}"][data-r="${r}"]`)?.classList.add("to74");
+		}));
+	return out;
+};
+/* v84: Kartenpaket */
+const base = (id) => defs.find((d) => d.id === id) || defs.find((d) => !d.hero && !d.ability && d.levels[0]);
+for (const [id, name, type, emo, text, ability, st] of [
+	["magnet", "Magnet mit Ansprüchen", "Dimension", "🧲", "Zieht beim Legen eine gegnerische Rüstung in seine Spalte.", "magnet", [1, 2, 2, 3, 3, 4]],
+	["papagei", "Plagiat-Papagei", "Himmel", "🦜", "Übernimmt beim Legen die Fähigkeit der Kreatur gegenüber.", "copy", [1, 2, 2, 3, 3, 3]],
+	["matrjoschka", "Mutter Matrjoschka", "Licht", "🪆", "Wird sie besiegt, bleibt einmal eine kleine Version stehen.", "nest", [1, 2, 2, 3, 3, 4]],
+	["chamaeleon", "Chamäleon im falschen Raum", "Freigeist", "🦎", "Zählt für Synergie als jeder Typ.", "any", [1, 2, 2, 2, 3, 3]],
+	["dromedar", "Domino-Dromedar", "Unterwelt", "🐪", "Fällt der Vordermann, trifft der Angriff auch die Kreatur dahinter.", "domino", [2, 1, 3, 2, 4, 3]],
+	["rettich", "Dr. Rettich", "Wasser", "🩺", "Doktortitel im Gemüsefach erworben.", "", [1, 3, 2, 4, 3, 5]],
+	["frettchen", "Fieses Frettchen", "Schatten", "🦦", "Hat deine Socke. Gibt es aber nicht zu.", "", [2, 2, 3, 3, 4, 4]],
+]) {
+	const levels = [0, 2, 4].map((i) => ({ a: st[i], d: st[i + 1] }));
+	const d = { ...base("zombiekatze"), id, name, type, levels, desc: text, ability, min: 0 };
+	if (!ability) delete d.ability; else ABT[ability] = text;
+	defs.push(d); EMO[id] = emo; if (typeof FL !== "undefined" && !ability) FL[id] = text;
+}
+for (const [id, name, kind, emo, short, desc] of [
+	["leihgabe", "Leihgabe", "spell", "🤝", "Kreatur ausleihen", "Eine gegnerische Kreatur gehört bis zum Zugende dir."],
+	["nachschlag", "Nachschlag", "spell", "🍽️", "Noch ein Angriff", "Eine eigene Kreatur darf noch einmal angreifen."],
+	["umschulung", "Umschulung", "spell", "📚", "Typ wechseln", "Eine eigene Kreatur erhält dauerhaft den Typ ihres Nachbarn."],
+	["notausgang", "Notausgang", "trick", "🚪", "Ziel kommt auf die Hand", "Die angegriffene Kreatur überlebt und kehrt auf deine Hand zurück."],
+	["feder", "Sprungfedern", "equip", "🌀", "Fliegen", "Die Kreaturen dieser Spalte können fliegen."],
+	["ausflug", "Betriebsausflug", "event", "🚌", "Stärkste auf die Hand", "Die stärkste Kreatur jeder Seite kehrt auf die Hand zurück."],
+]) { specials.push({ id, name, kind, desc }); EMO[id] = emo; KURZ[id] = short; }
+EQ.feder = JSON.parse(JSON.stringify(Object.values(EQ)[0]), (k, v) => (typeof v === "number" ? 0 : v));
+for (const [id, name, hp, emo, desc] of [["defi", "Defi-Dieter", 5, "⚡", "Einmal pro Spiel: Die zuletzt abgelegte Kreatur kehrt aufs Feld zurück."], ["hilde", "Hypno-Hilde", 4, "🐔", "Einmal pro Spiel: Übernimm eine gegnerische Kreatur unter Level 3."]]) {
+	HEROES.push({ id, name, hp, desc }); HS[id] = [2, 3]; EMO["h_" + id] = emo;
+	const t = defs.find((d) => d.id === "h_pepe");
+	defs.push({ ...t, id: "h_" + id, name, levels: t.levels.map(() => ({ a: 2, d: 3 })) });
+}
+HEROES.find((h) => h.id === "pepe").desc = "Einmal pro Spiel: Ziehe 3 Karten. Du darfst diesen Zug 1 Kreatur mehr legen.";
+
+const ROWS = ["front", "support"];
+const entries = (p) => p.board.flatMap((col, c) => ROWS.filter((r) => col[r]).map((r) => ({ c, r, k: col[r] })));
+const freeSlot = (p) => ROWS.flatMap((r) => [0, 1, 2].map((c) => ({ c, r }))).find((s) => !p.board[s.c][s.r]);
+const spot = (k) => { for (const p of state.players) for (const e of entries(p)) if (e.k === k) return { p, ...e }; };
+const done = (text) => { state.mode = "play"; log(text); render(); };
+
+const ab83 = ab;
+ab = function (k) {
+	const own = k?.copy || ab83.apply(this, arguments);
+	return own || (spot(k) && spot(k).p.board[spot(k).c].equip === "feder" ? "fly" : own);
+};
+const syn83 = hasSyn;
+hasSyn = function (board, ci, row) {
+	if (syn83.apply(this, arguments)) return true;
+	const k = board[ci][row]; if (!k) return false;
+	const type = (x) => x.typeOv || def(x.id).type;
+	return [ci - 1, ci + 1].some((c) => { const o = board[c]?.[row]; return o && (k.id === "chamaeleon" || o.id === "chamaeleon" || type(o) === type(k)); });
+};
+const remove83 = remove;
+remove = function (e, ci, row, keep) {
+	const k = e.board[ci][row];
+	if (!keep && k?.id === "matrjoschka" && !k.small) { Object.assign(k, { small: true, level: 0 }); log("Die Matrjoschka schrumpft, bleibt aber stehen."); return; }
+	return remove83.apply(this, arguments);
+};
+const toHand = (p, c, r) => { const id = p.board[c][r].id; remove(p, c, r, true); state.discard.pop(); p.hand.push({ kind: "creature", id }); };
+EV.ausflug = () => {
+	for (const p of state.players) {
+		const best = entries(p).filter((x) => !x.k.hero).sort((a, b) => stats(b.k, p.board[b.c]).a - stats(a.k, p.board[a.c]).a)[0];
+		if (best) toHand(p, best.c, best.r);
+	}
+	cleanEquip(); log("Betriebsausflug: Die stärksten Kreaturen machen Pause.");
+};
+
+const MINE = { leihgabe: "Wähle eine gegnerische Kreatur.", nachschlag: "Wähle eine eigene Kreatur, die schon angegriffen hat.", umschulung: "Wähle eine eigene Kreatur mit Nachbarn." };
+const spell83 = useSpell;
+useSpell = function () {
+	const hc = handCard();
+	if (MINE[hc?.id]) return setMode("x:" + hc.id, MINE[hc.id]);
+	return spell83.apply(this, arguments);
+};
+const slot83 = onSlot;
+onSlot = function (pi, ci, row) {
+	const mode = String(state.mode), magnetDone = () => magnet();
+	if (!mode.startsWith("x:")) { const out = slot83.apply(this, arguments); magnetDone(); return out; }
+	const id = mode.slice(2), p = current(), foe = enemy(), k = state.players[pi].board[ci][row], own = pi === state.turn, dest = freeSlot(p);
+	const wantsFoe = id === "leihgabe" || id === "hilde";
+	if (!k || k.hero || own === wantsFoe || (wantsFoe && !dest) || (id === "hilde" && k.level >= 3)) return msg("Wähle ein geeignetes Ziel.");
+	if (id === "nachschlag" && !k.atkN) return msg("Wähle eine Kreatur, die schon angegriffen hat.");
+	const next = [ci - 1, ci + 1].map((c) => p.board[c]?.[row]).find(Boolean);
+	if (id === "umschulung" && !next) return msg("Diese Kreatur hat keinen Nachbarn.");
+	if (id !== "hilde" && spellBlocked(handCard())) return;
+	if (wantsFoe) {
+		foe.board[ci][row] = null; p.board[dest.c][dest.r] = k; Object.assign(k, { atkN: 0, summonedTurn: -1 });
+		if (id === "leihgabe") (state.loans || (state.loans = [])).push({ k, from: pi, c: ci, r: row });
+		else p.hspent = true;
+		cleanEquip();
+	} else if (id === "nachschlag") Object.assign(k, { atkN: 0, summonedTurn: -1 });
+	else k.typeOv = next.typeOv || def(next.id).type;
+	if (id !== "hilde") spend();
+	done(id === "hilde" ? "Hypno-Hilde übernimmt eine Kreatur." : specials.find((x) => x.id === id).name + " gewirkt.");
+};
+function magnet() {
+	for (const [pi, p] of state.players.entries()) for (const x of entries(p)) {
+		if (x.k.id === "papagei" && !x.k.seenOpp) { x.k.seenOpp = true; const o = state.players[1 - pi].board[x.c].front; if (o) x.k.copy = def(o.id).ability; }
+		if (x.k.id !== "magnet" || x.k.pulled) continue;
+		x.k.pulled = true;
+		const src = state.players[1 - pi].board.find((col) => col.equip);
+		if (src && !p.board[x.c].equip) { p.board[x.c].equip = src.equip; src.equip = null; log("Der Magnet zieht eine Rüstung an sich."); render(); }
+	}
+}
+const attack83 = doAttack;
+doAttack = function (tc, tr) {
+	const p = current(), e = enemy(), target = e.board[tc][tr];
+	const domino = (state.selectedCreatures || []).map((s) => p.board[s.c][s.r]).find((k) => k?.id === "dromedar");
+	const out = attack83.apply(this, arguments);
+	if (!target || [e.board[tc].front, e.board[tc].support].includes(target)) return out;
+	if (e.board[tc].trick === "notausgang") {
+		const i = state.discard.map((c) => c.id).lastIndexOf(target.id);
+		if (i >= 0) { state.discard.splice(i, 1); e.hand.push({ kind: "creature", id: target.id }); }
+		e.board[tc].trick = null; showPlay("trick", "notausgang", 1 - state.turn); state.discard.push({ kind: "trick", id: "notausgang" }); log("Notausgang: Die Kreatur entkommt auf die Hand."); render();
+	}
+	const behind = tr === "front" && (e.board[tc].front || e.board[tc].support);
+	if (domino && behind && !behind.hero && stats(domino, p.board.find((c) => c.front === domino || c.support === domino) || p.board[0]).a > stats(behind, e.board[tc]).d) {
+		remove(e, tc, e.board[tc].front === behind ? "front" : "support"); log("Domino! Auch die Kreatur dahinter fällt."); render();
+	}
+	return out;
+};
+const end83 = endTurn;
+endTurn = function () {
+	for (const l of state.loans || []) {
+		const at = spot(l.k); if (!at) continue;
+		const owner = state.players[l.from], dest = !owner.board[l.c][l.r] ? l : freeSlot(owner);
+		at.p.board[at.c][at.r] = null;
+		if (dest) owner.board[dest.c][dest.r] = l.k; else owner.hand.push({ kind: "creature", id: l.k.id });
+	}
+	state.loans = [];
+	return end83.apply(this, arguments);
+};
+const hero83 = ACT.hero;
+ACT.hero = function () {
+	const p = current(), id = p.hero.id;
+	if (p.hspent || !["pepe", "defi", "hilde"].includes(id)) return hero83.apply(this, arguments);
+	if (id === "hilde") return setMode("x:hilde", "Wähle eine gegnerische Kreatur unter Level 3.");
+	if (id === "pepe") { p.hspent = true; for (let i = 0; i < 3; i++) draw(p, true); p.placed = (p.placed || 0) - 1; return done("Pizza-Boss: 3 Karten geliefert."); }
+	const i = state.discard.map((c) => c.kind).lastIndexOf("creature"), dest = freeSlot(p);
+	if (i < 0 || !dest) return msg("Keine Kreatur in der Ablage oder kein freies Feld.");
+	const [card] = state.discard.splice(i, 1);
+	p.board[dest.c][dest.r] = { id: card.id, level: def(card.id).min || 0, summonedTurn: -1 };
+	p.hspent = true; done("Defi-Dieter belebt " + def(card.id).name + " wieder.");
+};
+/* Computer: neue Zielzauber und Zielfähigkeiten lässt er vorerst liegen */
+const ai83 = aiStep;
+aiStep = function () {
+	if (!AI || state.turn !== 1) return ai83.apply(this, arguments);
+	const p = current(), held = p.hand.filter((c) => MINE[c.id]), skip = ["defi", "hilde"].includes(p.hero?.id) && !p.hspent;
+	p.hand = p.hand.filter((c) => !MINE[c.id]); if (skip) p.hspent = true;
+	try { return ai83.apply(this, arguments); } finally { current() === p && p.hand.push(...held); if (skip) p.hspent = false; if (!current() || current() !== p) p.hand.push(...held); magnet(); }
+};
+
+/* v85 */
+{ const d = defs.find((x) => x.id === "schnabeltier"); if (d) d.levels[3] = { ...d.levels[3], a: d.levels[3].a + 1 }; }
+const hero84 = ACT.hero;
+ACT.hero = function () {
+	const p = current(), toast = p.hero?.id === "turbo" && !p.hspent, before = p.res;
+	const out = hero84.apply(this, arguments);
+	if (toast && p.hspent && p.res === before + 1 && p.res < 5) { p.res += 1; render(); }
+	return out;
+};
+/* Bilder auch für die neuen Karten und Helden laden */
+for (const id of ["magnet", "papagei", "matrjoschka", "chamaeleon", "dromedar", "rettich", "frettchen", "leihgabe", "nachschlag", "umschulung", "notausgang", "feder", "ausflug", "h_defi", "h_hilde"]) {
+	const im = new Image();
+	im.onload = () => { EMO[id] = '<img class="art" src="bilder/' + id + '.png" alt="">'; if (state) render(); };
+	im.src = "bilder/" + id + ".png";
+}
+
+/* v86: Computer nutzt Leihgabe, Nachschlag, Umschulung, Defi-Dieter und Hypno-Hilde */
+window.aiUsed = {};
+function aiNew() {
+	const p = current(), foe = enemy(), me = state.turn, them = 1 - me;
+	const list = (pl) => pl.board.flatMap((col, c) => ["front", "support"].filter((r) => col[r]).map((r) => ({ c, r, k: col[r], v: stats(col[r], col) })));
+	const best = (a) => a.sort((x, y) => y.v.a + y.v.d - x.v.a - x.v.d)[0];
+	const free = ["front", "support"].some((r) => p.board.some((col) => !col[r]));
+	const act = (id, title, run) => {
+		run();
+		state.mode = "play"; state.selectedCard = null; state.selectedCreatures = [];
+		window.aiUsed[id] = (window.aiUsed[id] || 0) + 1;
+		state.busy = true; render(); showAi(title, "");
+		return true;
+	};
+	const cast = (id, pi, t, title) => act(id, title, () => { state.selectedCard = p.hand.findIndex((c) => c.id === id); state.mode = "x:" + id; onSlot(pi, t.c, t.r); });
+	const has = (id) => p.hand.some((c) => c.id === id);
+	const hero = !p.hspent && p.hero?.id;
+	if (hero === "hilde" && free) {
+		const t = best(list(foe).filter((x) => !x.k.hero && x.k.level < 3));
+		if (t) return act("hilde", "Hypno-Hilde übernimmt eine Kreatur", () => { state.mode = "x:hilde"; onSlot(them, t.c, t.r); });
+	}
+	if (hero === "defi" && free) {
+		const last = [...state.discard].reverse().find((c) => c.kind === "creature");
+		if (last) return act("defi", "Defi-Dieter belebt eine Kreatur wieder", () => ACT.hero());
+	}
+	if (has("leihgabe") && free) {
+		const all = list(foe), t = best(all.filter((x) => !x.k.hero));
+		if (t && all.every((x) => x === t || t.v.a > x.v.d || list(p).some((o) => o.v.a > x.v.d))) return cast("leihgabe", them, t, "Spielt den Zauber Leihgabe");
+	}
+	if (has("nachschlag")) {
+		const fronts = list(foe).filter((x) => x.r === "front" || !foe.board[x.c].front);
+		const t = best(list(p).filter((x) => x.k.atkN && !x.k.hero && (x.r === "front" || !p.board[x.c].front) && (!fronts.length || fronts.some((f) => x.v.a > f.v.d))));
+		if (t) return cast("nachschlag", me, t, "Spielt den Zauber Nachschlag");
+	}
+	if (has("umschulung")) {
+		const t = best(list(p).filter((x) => !x.k.hero && !hasSyn(p.board, x.c, x.r) && [x.c - 1, x.c + 1].some((c) => p.board[c]?.[x.r])));
+		if (t) return cast("umschulung", me, t, "Spielt den Zauber Umschulung");
+	}
+	return false;
+}
+const ai85 = aiStep;
+aiStep = function () {
+	if (AI && state.turn === 1 && !state.gameOver && aiNew()) return;
+	return ai85.apply(this, arguments);
+};
 </script></body></html>
