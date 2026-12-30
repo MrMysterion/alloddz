@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.89</title>
+<title>All Oddz – Prototyp 0.90</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5732,7 +5732,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v89 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v90 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -6703,7 +6703,7 @@ function magnet() {
 		if (x.k.id === "papagei" && !x.k.seenOpp) { x.k.seenOpp = true; const o = state.players[1 - pi].board[x.c].front; if (o) x.k.copy = def(o.id).ability; }
 		if (x.k.id !== "magnet" || x.k.pulled) continue;
 		x.k.pulled = true;
-		const src = state.players[1 - pi].board.find((col) => col.equip);
+		const cols = state.players[1 - pi].board, any = cols.filter((col) => col.equip), src = cols[x.c].equip ? cols[x.c] : any[Math.floor(Math.random() * any.length)];
 		if (src && !p.board[x.c].equip) { p.board[x.c].equip = src.equip; src.equip = null; log("Der Magnet zieht eine Rüstung an sich."); render(); }
 	}
 }
@@ -6721,7 +6721,7 @@ doAttack = function (tc, tr) {
 	}
 	const behind = tr === "front" && (e.board[tc].front || e.board[tc].support);
 	if (domino && behind && !behind.hero) {
-		remove(e, tc, e.board[tc].front === behind ? "front" : "support"); log("Domino! Auch die Kreatur dahinter fällt."); render(); effect87("dominoFx", 1 - state.turn, tc);
+		dominoFall(e, tc, behind);
 	}
 	return out;
 };
@@ -6903,4 +6903,34 @@ init = function () {
 	for (let i = defs.length - 1; i >= 0; i--) if (defs[i].id.includes("~")) defs.splice(i, 1);
 	return init87.apply(this, arguments);
 };
+
+/* v90: Domino zeitversetzt */
+function dominoFall(e, tc, behind) {
+	const pi = state.players.indexOf(e), game = state.players;
+	const block = document.createElement("div"); block.style.cssText = "position:fixed;inset:0;z-index:300"; document.body.appendChild(block);
+	/* liegt ein Trick dazwischen, erst dessen Karten abwarten */
+	const wait = document.querySelector(".playcard") ? 2200 : 700;
+	setTimeout(() => {
+		if (state.players !== game) return block.remove();
+		effect87("dominoFx", pi, tc);
+		setTimeout(() => {
+			block.remove();
+			if (state.players !== game) return;
+			const row = e.board[tc].front === behind ? "front" : e.board[tc].support === behind ? "support" : "";
+			if (!row) return;
+			remove(e, tc, row); log("Domino! Auch die Kreatur dahinter fällt."); render();
+		}, 1300);
+	}, wait);
+}
+/* Bild bzw. Symbol im Infofenster auch für neue Karten */
+{
+	const big = $("ibig"), title = $("ititle");
+	const fill = () => {
+		const t = title.textContent || "";
+		const hit = [...defs, ...specials].filter((x) => !x.id.includes("~") && t.includes(x.name)).sort((a, b) => b.name.length - a.name.length)[0];
+		const art = hit && EMO[hit.id];
+		if (art && (String(art).startsWith("<") ? !big.querySelector("img") || !big.innerHTML.includes("/" + hit.id + ".png") : !big.textContent.trim())) { big.hidden = false; big.innerHTML = art; }
+	};
+	new MutationObserver(() => setTimeout(fill, 0)).observe(title, { childList: true, characterData: true, subtree: true });
+}
 </script></body></html>
