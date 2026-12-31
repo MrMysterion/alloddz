@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.90</title>
+<title>All Oddz – Prototyp 0.92</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -832,6 +832,8 @@ body.meu .slot[data-r="front"] .creature { animation: none !important; filter: n
 .herocard .hl b:has(.blink70), .herocard b:has(.blink70) { overflow: visible !important; }
 
 .floatfx.big87 { font-size: 22px; color: #303b4a; animation-duration: 2s; }
+
+.card .cname.klein { font-size: 11px !important; line-height: 1.2; }
 </style></head><body>
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
@@ -1384,7 +1386,7 @@ const specials = [
 	{ id: "regen", name: "Plötzlicher Nieselregen", kind: "event", desc: "Ereignis: Beide Helden verlieren 1 LP." },
 ];
 const HEROES = [
-	{ id: "hildegard", name: "Pflaster-Pinguin", hp: 6, desc: "Einmal pro Spiel: heilt 3 LP." },
+	{ id: "hildegard", name: "Pflaster-Pinguin", hp: 6, desc: "Einmal pro Spiel: heilt 2 LP." },
 	{
 		id: "quack",
 		name: "Zirkus-Zwiebel",
@@ -4522,7 +4524,7 @@ const ACT = {
 			id = p.hero.id,
 			s = SEL();
 		if (id === "hildegard") {
-			p.hp = Math.min(p.maxhp, p.hp + 3);
+			p.hp = Math.min(p.maxhp, p.hp + 2);
 			p.hspent = true;
 		} else if (id === "quack") {
 			state.discard.push(p.hand.shift());
@@ -5732,7 +5734,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v90 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v92 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -5967,6 +5969,7 @@ function play(frames, o) {
 		const start = arrow ? 900 : 0, lead = cards.length ? start + cards.length * 1900 : 0;
 		
 		if (arrow && !f.ev.some((e) => e.fx)) { const at = attackerRects(arrow.arrow); setTimeout(() => replaying && at.forEach(blocked), lead); }
+		if (!box.innerHTML) box.innerHTML = "Die Supportkreatur rückt nach.";
 		cards.forEach((e, n) => setTimeout(() => {
 			if (!replaying) return;
 			const [kind, id] = e.card;
@@ -6641,7 +6644,7 @@ const ROWS = ["front", "support"];
 const entries = (p) => p.board.flatMap((col, c) => ROWS.filter((r) => col[r]).map((r) => ({ c, r, k: col[r] })));
 const freeSlot = (p) => ROWS.flatMap((r) => [0, 1, 2].map((c) => ({ c, r }))).find((s) => !p.board[s.c][s.r]);
 const spot = (k) => { for (const p of state.players) for (const e of entries(p)) if (e.k === k) return { p, ...e }; };
-const done = (text) => { state.mode = "play"; log(text); render(); };
+const done = (text) => { state.mode = "play"; retrain(); chameleon(); log(text); render(); };
 
 const ab83 = ab;
 ab = function (k) {
@@ -6933,4 +6936,61 @@ function dominoFall(e, tc, behind) {
 	};
 	new MutationObserver(() => setTimeout(fill, 0)).observe(title, { childList: true, characterData: true, subtree: true });
 }
+
+/* v91: Nachrücken erst zeigen, wenn Angriff, Tricks und Kontertricks abgeschlossen sind */
+window.noop87 = () => {};
+let holds = [];
+const render90 = render;
+render = function () {
+	if (replaying || !holds.length) return render90.apply(this, arguments);
+	const moved = holds.filter((h) => h.col.front === h.k && !h.col.support);
+	moved.forEach((h) => { h.col.front = null; h.col.support = h.k; });
+	try { return render90.apply(this, arguments); } finally { moved.forEach((h) => { h.col.support = null; h.col.front = h.k; }); }
+};
+const attack90 = doAttack;
+doAttack = function () {
+	const behind = state.players.flatMap((p) => p.board.filter((col) => col.front && col.support).map((col) => ({ col, k: col.support })));
+	holds = behind;
+	const out = attack90.apply(this, arguments);
+	holds = behind.filter((h) => h.col.front === h.k);
+	if (!holds.length) return out;
+	const mine = holds, start = Date.now();
+	const release = () => {
+		if (holds !== mine) return;
+		/* warten, bis die Trickkarten weg sind */
+		if (Date.now() - start < 1500 || document.querySelector(".playcard")) return void setTimeout(release, 300);
+		holds = [];
+		if (!AI) rec({ fx: ["noop87", []] });
+		render();
+	};
+	setTimeout(release, 300);
+	return out;
+};
+const end90 = endTurn;
+endTurn = function () { holds = []; return end90.apply(this, arguments); };
+
+/* v92: Helden bis 6 LP heilbar; Schwarzer Humor sichtbar */
+const log91 = log;
+log = function (t) {
+	const m = String(t).match(/^Schwarzer Humor: Der Gegner muss (.+) ablegen\./);
+	const card = m && state.discard[state.discard.length - 1];
+	const out = log91.apply(this, arguments);
+	if (m && !replaying) setTimeout(() => {
+		/* die abgelegte Karte liegt in der Ablage ganz oben */
+		const i = state.discard.indexOf(card);
+		if (i >= 0) { state.discard.splice(i, 1); state.discard.push(card); render(); }
+		let w = $("warn");
+		if (!w) { w = document.createElement("div"); w.id = "warn"; document.body.appendChild(w); }
+		w.textContent = AI && state.turn === 1 ? "Schwarzer Humor: Du legst " + m[1] + " ab." : "Schwarzer Humor: Der Gegner legt " + m[1] + " ab.";
+		w.hidden = false; clearTimeout(warnT); warnT = setTimeout(() => (w.hidden = true), 3500);
+	}, 0);
+	return out;
+};
+const render91 = render;
+render = function () {
+	for (const p of state?.players || []) if (p.hero && p.maxhp < 6) p.maxhp = 6;
+	const out = render91.apply(this, arguments);
+	for (const el of document.querySelectorAll(".card .cname")) el.classList.toggle("klein", el.textContent.replace(/\u00AD/g, "").includes("Gartenzwerg"));
+	return out;
+};
 </script></body></html>
