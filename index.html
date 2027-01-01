@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.92</title>
+<title>All Oddz – Prototyp 0.93</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -838,7 +838,7 @@ body.meu .slot[data-r="front"] .creature { animation: none !important; filter: n
 <header><button id="menuBtn" title="Menü">☰ <b>All Oddz</b></button><span class="rnd" id="roundLbl"></span><div class="actions"><button id="endTurn" class="primary">Zug beenden</button></div></header>
 <div id="fxbox"></div>
 <div id="rules" hidden><div class="rbox"><h2 style="margin:0">Kurzregeln</h2>
-<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 3. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer im allerersten Zug der Partie.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li><b>Trostkekse:</b> Für jeden verlorenen LP erhältst du sofort 1 Keks (höchstens 5).</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
+<h3>Ziel</h3><ul><li>Bringe den gegnerischen Helden auf <b>0 LP</b>. Er kommt dann als Kreatur in die Supportreihe. <b>Besiegst du ihn im Kampf, gewinnst du.</b></li></ul><h3>Vor dem Spiel</h3><ul><li>Jeder wählt 1 von 3 Helden. Jeder Held hat eigene LP und eine Fähigkeit.</li><li>Wer beginnt, wird ausgelost. Wer als Zweiter startet, zieht in seinem ersten Zug keine Karte.</li></ul><h3>Dein Zug</h3><ul><li>Du bekommst 1 Keks (höchstens 5) und ziehst 1 Karte, bei leerer Hand 5. Höchstens 7 Handkarten.</li><li>Dann spielst du Karten, entwickelst Kreaturen und greifst an, in beliebiger Reihenfolge.</li><li>Zum Schluss: „Zug beenden“.</li></ul><h3>Karten</h3><ul><li><b>Kreaturen</b> kosten so viele Kekse wie ihr Einstiegslevel. Höchstens 2 pro Zug. Jedes weitere Level kostet 1 Keks.</li><li><b>Zauber</b> wirken sofort und kosten nichts.</li><li><b>Tricks</b> legst du verdeckt in eine Spalte. Sie lösen aus, wenn diese angegriffen wird, und kosten nichts.</li><li><b>Rüstungen</b> geben der Spalte Bonuswerte.</li><li><b>Ereignisse</b> wirken sofort, wenn du sie ziehst.</li></ul><h3>Spielfeld</h3><ul><li>3 Spalten, jede mit Front, Support, 1 Rüstung und 1 Trick.</li><li>Der Vordermann schützt: Die Supportkreatur kann erst angreifen und angegriffen werden, wenn vorne niemand steht.</li><li>Mit ⇅ tauschst du Vorder- und Hintermann (1× pro Zug).</li></ul><h3>Angriff</h3><ul><li>1 oder 2 Kreaturen greifen an, ihre ATK werden addiert.</li><li>ATK höher als DEF: Ziel besiegt. Gleich: beide verlieren dauerhaft 1 DEF. Niedriger: nichts passiert.</li><li>Neue Kreaturen dürfen sofort angreifen, außer im allerersten Zug der Partie.</li></ul><h3>Held angreifen</h3><ul><li>Nur wenn das gegnerische Feld leer ist. Fliegende Kreaturen dürfen immer.</li><li>Jeder Angreifer kostet 1 LP, egal wie stark.</li><li><b>Trostkekse:</b> Für jeden verlorenen LP erhältst du sofort 1 Keks (höchstens 5).</li><li>Zauber können einen Helden auf dem Feld nicht besiegen.</li></ul><h3>Typen und Synergie</h3><ul><li>Pro Partie sind 3 zufällige Typen im Stapel, dazu Freigeister.</li><li>Stehen zwei Kreaturen gleichen Typs direkt nebeneinander, erhalten beide ATK +1 und DEF +1.</li></ul><h3>Fähigkeiten</h3><ul><li>✦ zeigt eine Fähigkeit. Tippe die Karte an, um sie zu lesen und gegebenenfalls zu nutzen.</li><li>Manche wirken von selbst, zum Beispiel: Beschützer stärken aus der Supportreihe den Vordermann, die Blubberblase platzt nach einem Countdown (ein Reihenwechsel setzt ihn zurück), die Unendliche Schnecke kehrt auf die Hand zurück.</li></ul><h3>Lange Partien</h3><ul><li><b>Endspurt:</b> Ab Runde 25 haben alle Kreaturen ATK +1. Alle 2 Runden kommt 1 dazu.</li><li>Ist der Stapel leer, wird die Ablage neu gemischt.</li></ul>
 <button id="rulesClose" class="primary" style="margin-top:12px">Schließen</button></div></div>
 <div id="modeSel" hidden><div class="rbox"><h1 class="brand">All Oddz</h1><h2 class="subt">Spielmodus wählen</h2><button class="primary" data-m="" style="display:block;width:100%;margin:6px 0">2 Spieler (am selben Bildschirm)</button><button class="primary" data-m="normal" style="display:block;width:100%;margin:6px 0">Gegen Computer – mittel</button><button class="primary" data-m="hard" style="display:block;width:100%;margin:6px 0">Gegen Computer – schwer</button></div></div>
 <div id="aiBox" hidden><div id="aiT"></div><button id="aiBtn" class="primary" title="Weiter">▶</button></div>
@@ -2108,7 +2108,7 @@ specials.push(
 		id: "hoehle",
 		name: "Höhlenkomfort",
 		kind: "spell",
-		desc: "Alle deine Unterwelt-Kreaturen in der Supportreihe erhalten dauerhaft DEF +1.",
+		desc: "Alle deine Unterwelt-Kreaturen erhalten dauerhaft DEF +1.",
 	},
 	{
 		id: "rutsche",
@@ -3413,13 +3413,10 @@ if (c.id === "apokalypse") { if (spellBlocked(c)) return;
 	}
 	if (c.id === "hoehle") {
 		let n = 0;
-		p.board.forEach((col) => {
-			if (col.support && def(col.support.id).type === "Unterwelt") {
-				col.support.defBonus = (col.support.defBonus || 0) + 1;
-				n++;
-			}
-		});
-		if (!n) return msg("Keine Unterwelt-Kreatur in deiner Supportreihe.");
+		p.board.forEach((col) => [col.front, col.support].forEach((k) => {
+			if (k && def(k.id).type === "Unterwelt") { k.defBonus = (k.defBonus || 0) + 1; n++; }
+		}));
+		if (!n) return msg("Keine Unterwelt-Kreatur auf deinem Feld.");
 		log("Höhlenkomfort: " + n + " Kreatur(en) DEF +1.");
 	}
 	if (c.id === "rutsche") {
@@ -3898,7 +3895,7 @@ function endTurn() {
 	state.players.forEach((pl) => {
 		if (pl.hero && pl.hero.id === "schirm") pl.hspent = false;
 	});
-	let nk = n.hand.length === 0 ? 3 : 1;
+	let nk = n.hand.length === 0 ? 5 : 1;
 	if (!n.seen) {
 		n.seen = true;
 		if (nk === 1) nk = 0;
@@ -5734,7 +5731,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v92 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v93 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -6991,6 +6988,23 @@ render = function () {
 	for (const p of state?.players || []) if (p.hero && p.maxhp < 6) p.maxhp = 6;
 	const out = render91.apply(this, arguments);
 	for (const el of document.querySelectorAll(".card .cname")) el.classList.toggle("klein", el.textContent.replace(/\u00AD/g, "").includes("Gartenzwerg"));
+	return out;
+};
+
+/* v93: Starthand mit mindestens 2 Kreaturen */
+const init92 = init;
+init = function () {
+	const out = init92.apply(this, arguments);
+	for (const p of state.players) {
+		while (p.hand.filter((c) => c.kind === "creature").length < 2) {
+			const from = state.deck.map((c, i) => (c.kind === "creature" ? i : -1)).filter((i) => i >= 0);
+			const k = p.hand.findIndex((c) => c.kind !== "creature");
+			if (!from.length || k < 0) break;
+			const j = from[Math.floor(Math.random() * from.length)];
+			[state.deck[j], p.hand[k]] = [p.hand[k], state.deck[j]];
+		}
+	}
+	if (typeof render === "function") render();
 	return out;
 };
 </script></body></html>
