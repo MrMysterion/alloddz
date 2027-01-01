@@ -1,5 +1,5 @@
 /* All Oddz – Offline-Zwischenspeicher. Bei jeder neuen Version die Zahl bei CACHE erhöhen. */
-const CACHE = "all-oddz-v92";
+const CACHE = "all-oddz-v93";
 const DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./appicon-192.png", "./appicon-512.png", "./apple-touch-appicon.png"];
 
 self.addEventListener("install", (e) => {
