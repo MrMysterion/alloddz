@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>All Oddz – Prototyp 0.93</title>
+<title>All Oddz – Prototyp 0.94</title>
 <link rel="preload" as="image" href="bilder/logo_big.png">
 <meta name="claude:search" content="All Oddz ist ein humorvolles Sammelkartenspiel für zwei Spieler oder gegen den Computer. Man wählt einen Helden, legt absurde Kreaturen, Zauber, Tricks und Rüstungen auf ein Feld aus drei Spalten und besiegt den gegnerischen Helden. Heller, verspielter Comic-Look mit Pastellfarben, Prototyp.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2564,7 +2564,7 @@ const ABX = {
 	mirror: ABT.mirror,
 	tribute: ABT.tribute,
 };
-Object.assign(ABT, ABX); ABT.loop = "Wird sie besiegt, kommt sie auf deine Hand zurück.";
+Object.assign(ABT, ABX); ABT.loop = "Wird sie im Kampf besiegt, kommt sie auf deine Hand zurück.";
 const FLX = Object.assign({}, FL, {
 	tiefenwaechter: "Ein Felsbrocken, der genau weiß, wo er liegt.",
 	ritter: "Helm verkehrt herum – angeblich Absicht.",
@@ -3196,7 +3196,7 @@ const HYC = ["Überraschungs","Stolper","Steuer","Rutsch","Schatz","Rücken","Sp
 	"all",
 ].sort((a, b) => b.length - a.length);
 function bubCount(k) { const moved = k.bubRow && !state.players.some((pl) => pl.board.some((c) => c[k.bubRow] === k)); return '<b class="bubc">' + (moved ? 2 : (k.bubN ?? 2)) + "</b>"; }
-function toPile(pl, k) { if (k.id === "schnecke" && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Unendliche Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
+function toPile(pl, k) { if (k.id === "schnecke" && window.fight === k && pl.hand.length < 7) { pl.hand.push({ kind: "creature", id: k.id }); log("Unendliche Schnecke kriecht zurück auf die Hand."); } else state.discard.push({ kind: "creature", id: k.id }); }
 function HY(n) {
 	return String(n).replace(/[A-Za-zÄÖÜäöüß]{10,}/g, (w) => {
 		const c = HYC.find((x) => w.startsWith(x) && w.length > x.length + 3);
@@ -3503,7 +3503,8 @@ function doAttack(tc, tr) {
 }
 	let TT = [];
 	e.board.forEach((col) => {
-		if (col.front && ab(col.front) === "taunt") TT.push(col.front);
+		const first = col.front || col.support;
+		if (first && ab(first) === "taunt") TT.push(first);
 	});
 	if (TT.length && ab(tg) !== "taunt" && !atk.every((a) => ab(a) === "flySupport" || a.reach))
 		return msg("Provokation: Zuerst muss eine provozierende Kreatur angegriffen werden.");
@@ -4176,7 +4177,7 @@ function targetOK(e, ci, row) {
 		col = e.board[ci];
 	if (row === "support" && e.shield) return false;
 	if (row === "support" && col.front && !fly) return false;
-	if (ab(col[row]) !== "taunt" && !fly && e.board.some((x) => x.front && ab(x.front) === "taunt")) return false;
+	if (ab(col[row]) !== "taunt" && !fly && e.board.some((x) => (x.front || x.support) && ab(x.front || x.support) === "taunt")) return false;
 	return true;
 }
 function applyLayout() {
@@ -5318,7 +5319,7 @@ if (c.id === "apokalypse" && EC.length - myN >= 2 && cast()) return nx();
 				let best = null;
 				for (const cb of combos) {
 					const atk = cb.reduce((x, a) => x + stats(p.board[a.c][a.r], p.board[a.c]).a, 0);
-					const TT = EC.filter((z) => ab(z.k) === "taunt" && z.r === "front");
+					const TT = EC.filter((z) => ab(z.k) === "taunt" && (z.r === "front" || !state.players.some((pl) => pl.board.some((c) => c.support === z.k && c.front))));
 					for (const t of EC) {
 						if (
 							TT.length &&
@@ -5731,7 +5732,7 @@ endTurn = function () {
 /* Protokoll: laufende und letzte Partie dauerhaft sichern */
 function logText() {
 	const heroes = state.players.map((p) => p.hero?.name || "?").join(" / ");
-	return "All Oddz v93 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
+	return "All Oddz v94 · " + (AI ? "Computer (" + AI + ")" : "2 Spieler") + " · " + TYP.join(", ") + " · Blau/Rot: " + heroes + "\n" + (state.full || []).join("\n");
 }
 function saveLog() {
 	try {
@@ -7006,5 +7007,37 @@ init = function () {
 	}
 	if (typeof render === "function") render();
 	return out;
+};
+
+/* v94 */
+const attack93 = doAttack;
+doAttack = function (tc, tr) {
+	window.fight = enemy().board[tc]?.[tr];
+	try { return attack93.apply(this, arguments); } finally { window.fight = null; }
+};
+HYC.push("Nacht");
+/* Computer deckt zuerst seinen Helden */
+function aiGuard() {
+	const p = current(), me = state.turn;
+	const c = p.board.findIndex((col) => col.front?.hero || (col.support?.hero && !col.front));
+	if (c < 0) return false;
+	const col = p.board[c], say = (text) => { state.busy = true; state.mode = "play"; state.selectedCard = null; state.selectedCreatures = []; render(); showAi(text, ""); return true; };
+	const swap = () => { state.selectedCreatures = [{ c, r: "support" }]; ACT.swap(); return col.support?.hero; };
+	if (col.front?.hero && col.support) return swap() ? say("Zieht seinen Helden hinter eine Kreatur") : false;
+	const row = col.front ? "support" : "front";
+	const hand = p.hand.map((x, i) => ({ x, i })).filter((o) => o.x.kind === "creature").sort((a, b) => def(b.x.id).levels[def(b.x.id).min || 0].d - def(a.x.id).levels[def(a.x.id).min || 0].d);
+	for (const o of hand) {
+		state.selectedCard = p.hand.indexOf(o.x); state.mode = "play";
+		if (def(o.x.id).ability === "tribute") window.doseOk = state.turnNo + ":" + me;
+		onSlot(me, c, row);
+		if (col[row]) { if (col.front?.hero) swap(); return say("Schützt seinen Helden"); }
+	}
+	state.selectedCard = null;
+	return false;
+}
+const ai93 = aiStep;
+aiStep = function () {
+	if (AI && state.turn === 1 && !state.gameOver && aiGuard()) return;
+	return ai93.apply(this, arguments);
 };
 </script></body></html>
